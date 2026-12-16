@@ -480,6 +480,8 @@
           <input type="date" id="assessmentDateInput" style="width:auto;" onchange="renderStudentTable()">
           <select id="classSelect" style="width:auto; font-weight:700;" onchange="onClassOrSubjectChange()"></select>
           <input type="text" id="studentSearch" placeholder="Tìm tên hoặc mã HS..." style="width:180px;" oninput="renderStudentTable()">
+          <button class="btn-outline" onclick="openAddClassModal()">+ Thêm lớp</button>
+          <button class="btn-outline" onclick="removeCurrentClass()">- Bớt lớp</button>
           <button class="btn" onclick="openAddStudentModal()">+ Thêm HS</button>
           <button class="btn-green" onclick="saveStudentAssessmentsExplicit()">💾 Lưu nhận xét & điểm</button>
           <button class="btn-outline" onclick="exportClassCSV()">⬇️ Xuất CSV</button>
@@ -769,6 +771,37 @@
   </section>
 </div>
 
+
+<!-- MODAL: THÊM LỚP MỚI -->
+<div id="addClassModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAddClassModal()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 style="font-size:17px; font-weight:800;">🏫 Thêm Lớp Học Mới</h3>
+      <button class="btn-outline btn-sm" onclick="closeAddClassModal()">✕ Đóng</button>
+    </div>
+    <div class="form-group">
+      <label>Tên lớp (ví dụ: 3D, 4E, 5C...)</label>
+      <input type="text" id="newClassNameInput" placeholder="Nhập tên lớp...">
+    </div>
+    <div class="form-group">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="newClassIntlCheckbox" style="width:auto;">
+        <span>Có dạy môn <strong>Tin học Quốc tế</strong></span>
+      </label>
+    </div>
+    <div class="form-group">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="newClassTechCheckbox" style="width:auto;" checked>
+        <span>Có dạy môn <strong>Công nghệ</strong></span>
+      </label>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+      <button class="btn-outline" onclick="closeAddClassModal()">Hủy</button>
+      <button class="btn-green" onclick="createNewClass()">💾 Lưu lớp mới</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL: THÊM HỌC SINH KHI CÓ BIẾN ĐỘNG -->
 <div id="studentModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeStudentModal()">
   <div class="modal-card">
@@ -885,13 +918,29 @@
 
 <script>
 const DEFAULT_STUDENTS_DATA = {"3A": [[1, "7784269555.0", "Phạm Hà An", "02/11/2018", "Nữ", "363333737.0"], [2, "7584269330.0", "Lê Diệp Anh", "21/10/2018", "Nữ", "967967736.0"], [3, "7784222095.0", "Đồng Kim Ánh", "11/04/2018", "Nữ", "973709043.0"], [4, "7783996270.0", "Dương Gia Bảo", "29/07/2018", "Nam", "903554927.0"], [5, "7783989773.0", "Nguyễn Ngọc Linh Chi", "25/03/2018", "Nữ", "337270525.0"], [6, "7783989775.0", "Nguyễn Au Di", "19/06/2018", "Nam", "855596656.0"], [7, "7738162367.0", "Đỗ Ngọc Gia Hân", "15/07/2018", "Nữ", "369430715.0"], [8, "7738162376.0", "Trịnh Gia Hân", "22/02/2018", "Nữ", "987393862.0"], [9, "7783989781.0", "Lê Nguyễn Minh Hùng", "02/03/2018", "Nam", "908660592.0"], [10, "7784012924.0", "Trần Minh Huy", "16/10/2018", "Nam", "329658005.0"], [11, "7784128967.0", "Phạm Khánh Huyền", "13/02/2018", "Nữ", "963878345.0"], [12, "7782218456.0", "Nguyễn Bá Khải", "04/10/2018", "Nam", "394331869.0"], [13, "7783989782.0", "Bùi Minh Khang", "08/10/2018", "Nam", "389913521.0"], [14, "7784068353.0", "Ngô Lê Minh Khang", "12/09/2018", "Nam", "963531507.0"], [15, "7783989789.0", "Nguyễn Hoàng Long", "17/09/2018", "Nam", "914261435.0"], [16, "7783989791.0", "Trần Lê Minh", "13/08/2018", "Nam", "384615772.0"], [17, "7784269122.0", "Trần Bảo Nam", "27/04/2018", "Nam", "979378892.0"], [18, "7784012928.0", "Đỗ Kim Ngân", "08/09/2018", "Nữ", "386853549.0"], [19, "7784012930.0", "Nguyễn Ngọc Kim Ngân", "26/07/2018", "Nữ", "764289836.0"], [20, "7738173672.0", "Hà Thảo Nguyên", "31/07/2018", "Nữ", "949989799.0"], [21, "9484419622.0", "Tô Thanh Nhàn", "12/01/2018", "Nam", "907244256.0"], [22, "7771707390.0", "Nguyễn Hậu Nhiên", "18/07/2016", "Nam", "343948818.0"], [23, "7783989799.0", "Lưu Quang Phát", "01/05/2018", "Nam", "917790399.0"], [24, "5260401050.0", "Nguyễn Hoàng Phát", "08/08/2018", "Nam", "988456921.0"], [25, "7783989800.0", "Trương Nhã San", "21/06/2018", "Nữ", "988998872.0"], [26, "7784269792.0", "Phạm Thiên Thanh", "20/09/2018", "Nữ", "966533122.0"], [27, "7784268692.0", "Phan Võ Minh Thanh", "29/08/2018", "Nữ", "977128556.0"], [28, "7768107761.0", "Trần Thụy Thu Thảo", "09/06/2018", "Nữ", "966903479.0"], [29, "6083992252.0", "Lương Hoàng Bảo Thư", "04/04/2018", "Nữ", "393583877.0"], [30, "4983996285.0", "Bùi Thị Bảo Trâm", "18/07/2018", "Nữ", "964212082.0"], [31, "3783989801.0", "Bùi Minh Trí", "18/08/2018", "Nam", "387216752.0"], [32, "4983989803.0", "Văn Võ Minh Tuệ", "25/06/2018", "Nữ", "935753821.0"], [33, "4465912215.0", "Nguyễn Quang Tùng", "11/01/2018", "Nam", "917351222.0"], [34, "7784012947.0", "Nguyễn Vũ Như Ý", "06/02/2018", "Nữ", "977802598.0"], [35, "5478935939.0", "Lê Hoàng Bảo Ngọc", "30/12/2018", "Nữ", "989713763.0"]], "3B": [[1, "9184012910.0", "Phạm Mỹ Ái", "19/01/2018", "Nữ", "916788787.0"], [2, "7784129462.0", "Bùi Kiến An", "28/09/2018", "Nam", "326709532.0"], [3, "9283851674.0", "Đặng Trâm Anh", "10/08/2018", "Nữ", "988554521.0"], [4, "7784213520.0", "Nguyễn Hà Thế Anh", "03/12/2018", "Nam", "938436640.0"], [5, "4483996266.0", "Nguyễn Ngọc Kim Anh", "29/10/2018", "Nữ", "983690906.0"], [6, "8384129164.0", "Nguyễn Ngọc Kim Ánh", "15/11/2018", "Nữ", "988105759.0"], [7, "7783996271.0", "Ngô Bảo Châu", "13/09/2018", "Nữ", "399414015.0"], [8, "9483996272.0", "Nguyễn Thị Đông Đào", "25/12/2018", "Nữ", "337761749.0"], [9, "9183989778.0", "Trần Hoài Đô", "04/10/2018", "Nam", "816777772.0"], [10, "8984129592.0", "Nguyễn Bảo Hân", "07/12/2018", "Nữ", "908668082.0"], [11, "4270011187.0", "Phạm Trần Đăng Khoa", "01/03/2018", "Nam", "965438788.0"], [12, "9183996315.0", "Nguyễn Thiên Kim", "07/02/2018", "Nữ", "987730446.0"], [13, "7775916446.0", "Phạm Khánh Kỳ", "25/06/2018", "Nam", "908028129.0"], [14, "3865329128.0", "Nguyễn Thị Hà Linh", "19/06/2018", "Nữ", "332103386.0"], [15, "7784012927.0", "Phan Quang Minh", "05/08/2018", "Nam", "901678249.0"], [16, "7285343610.0", "Phạm Ngọc Hà My", "26/04/2018", "Nữ", "961146614.0"], [17, "3783398985.0", "Phan Trần Hà My", "26/02/2018", "Nữ", "367388041.0"], [18, "9178044181.0", "Lê Thành Nhân", "27/10/2016", "Nam", "857423036.0"], [19, "9184012933.0", "Phạm Phan Quỳnh Như", "07/05/2018", "Nữ", "967420144.0"], [20, "7784012935.0", "Nguyễn Hoàng Phát", "25/09/2018", "Nam", "857897575.0"], [21, "7760224746.0", "Trần Hữu Phú", "14/06/2018", "Nam", "343262234.0"], [22, "7777770842.0", "Lê Minh Phúc", "16/10/2017", "Nam", "398037035.0"], [23, "9675927855.0", "Trần Lê Phương Quỳnh", "29/03/2018", "Nữ", "853738678.0"], [24, "9384012937.0", "Huỳnh Thị Đan Thi", "13/11/2018", "Nữ", "326039077.0"], [25, "7751345778.0", "Nguyễn Dương Khánh Tiên", "08/10/2018", "Nữ", "948805530.0"], [26, "8784012940.0", "Đinh Thị Thanh Trà", "27/08/2018", "Nữ", "914613236.0"], [27, "3884012943.0", "Trịnh Anh Tuấn", "09/11/2018", "Nam", "327398128.0"], [28, "7738153458.0", "Ngô Võ Khánh Vy", "16/05/2018", "Nữ", "837764558.0"], [29, "9177770851.0", "Danh Thị Như Ý", "22/04/2017", "Nữ", "344944717.0"], [30, "9167886850.0", "Mã Ngọc Như Ý", "27/07/2014", "Nữ", "346940258.0"], [31, "6084214695.0", "Trịnh Lê Hải Yến", "11/10/2018", "Nữ", "862705344.0"], [32, "9185626119.0", "Danh Gia Hân", "06/01/2018", "Nữ", "948199172.0"], [33, "9294249803.0", "Ngô Huỳnh Bích Tiền", "24/08/2018", "Nữ", "812761617.0"]], "3C": [[1, "7783989134.0", "Lê Trúc Bảo An", "18/02/2018", "Nữ", "961764123.0"], [2, "4084221889.0", "Lê Thị Phương Anh", "21/05/2018", "Nữ", "973382320.0"], [3, "8383996268.0", "Nguyễn Hồ Nhựt Anh", "28/12/2018", "Nam", "984323900.0"], [4, "4483996267.0", "Nguyễn Phạm Phương Anh", "12/10/2018", "Nữ", "912482382.0"], [5, "4484070136.0", "Nguyễn Phạm Quỳnh Anh", "12/10/2018", "Nữ", "837208774.0"], [6, "7784211094.0", "Nguyễn Võ Trung Anh", "01/04/2018", "Nam", "918843990.0"], [7, "7784067895.0", "Nguyễn Phạm Thiên Ân", "28/01/2018", "Nam", "906675657.0"], [8, "7784129324.0", "Nguyễn Tri Ân", "12/05/2018", "Nam", "368146414.0"], [9, "4084063873.0", "Đinh Quang Hải", "11/07/2018", "Nam", "396178557.0"], [10, "7784213942.0", "Bùi Gia Huy", "08/07/2018", "Nam", "396999357.0"], [11, "7783996275.0", "Nguyễn Gia Hưng", "03/05/2018", "Nam", "934003737.0"], [12, "7784072127.0", "Nguyễn Cao Thiên Khôi", "06/11/2018", "Nam", "964951527.0"], [13, "7784221521.0", "Nguyễn Đình Minh Khôi", "20/02/2018", "Nam", "971879386.0"], [14, "7783996278.0", "Đoàn Nhật Minh", "26/11/2018", "Nam", "944001400.0"], [15, "6455946040.0", "Đỗ Trà My", "23/10/2017", "Nữ", "376169316.0"], [16, "8355074921.0", "Phan Huỳnh Diễm My", "10/06/2018", "Nữ", "938298829.0"], [17, "7768108242.0", "Thị Song Nga", "07/12/2018", "Nữ", "354179917.0"], [18, "7783989796.0", "Nguyễn Thu Ngân", "01/10/2018", "Nữ", "962224831.0"], [19, "7784070679.0", "Thạch Trương Bảo Ngân", "02/05/2018", "Nữ", "916688864.0"], [20, "7783989798.0", "Lê Tuấn Ngọc", "27/05/2018", "Nam", "967572801.0"], [21, "7783996279.0", "Đỗ Khôi Nguyên", "21/05/2018", "Nam", "842947077.0"], [22, "7760632502.0", "Nguyễn Thành Nhân", "17/10/2018", "Nam", "779431545.0"], [23, "9332348175.0", "Nguyễn Phi Phong", "07/01/2017", "Nam", "984156270.0"], [24, "9166420213.0", "Nguyễn Phạm Thiên Phú", "18/01/2018", "Nam", "934600557.0"], [25, "9268027350.0", "Trần Ngọc Lan Phương", "11/09/2018", "Nữ", "913918540.0"], [26, "7983996281.0", "Trương Thành Tâm", "22/03/2018", "Nam", "908367946.0"], [27, "7784012936.0", "Bùi Nhật Thành", "15/11/2018", "Nam", "373856770.0"], [28, "9384375121.0", "Huỳnh Phúc Thịnh", "30/10/2018", "Nam", "772135338.0"], [29, "9283996283.0", "Nguyễn Ngọc Anh Thơ", "11/04/2018", "Nữ", "868867134.0"], [30, "7783996284.0", "Phạm Nguyễn Đông Trà", "19/09/2018", "Nữ", "984222525.0"], [31, "7753300727.0", "Nguyễn Võ Quỳnh Trâm", "14/09/2018", "Nữ", "965017508.0"], [32, "7753565975.0", "Ngô Thanh Trúc", "25/11/2018", "Nữ", "969695670.0"]], "4A": [[1, "7777639392.0", "Lưu Phương Bảo Anh", "26/10/2017", "Nữ", "912120531.0"], [2, "7709386521.0", "Nguyễn Hiền Anh", "17/02/2017", "Nữ", "983093556.0"], [3, "7777772290.0", "Nguyễn Minh Anh", "16/08/2017", "Nữ", "948872773.0"], [4, "3877753830.0", "Trần Phạm Ngọc Ân", "02/04/2017", "Nữ", "975420042.0"], [5, "9277753826.0", "Nguyễn Ngọc Bảo Châu", "01/09/2017", "Nữ", "939508322.0"], [6, "9277753833.0", "Nguyễn Tiến Dũng", "27/10/2017", "Nam", "978673042.0"], [7, "7777770831.0", "Nguyễn Hoàng Duy", "05/04/2017", "Nam", "919890811.0"], [8, "7777770829.0", "Hoàng Trịnh Ánh Dương", "21/03/2017", "Nữ", "983984165.0"], [9, "7777753834.0", "Nguyễn Thành Đạt", "25/12/2017", "Nam", "965775587.0"], [10, "4077754229.0", "Phạm Quang Khân", "21/10/2017", "Nam", "379355907.0"], [11, "7750981282.0", "Đặng Bảo Lâm", "24/01/2017", "Nam", "974718981.0"], [12, "7777212482.0", "Lê Xích Long", "05/09/2017", "Nam", "945678571.0"], [13, "7777770838.0", "Nguyễn Nhật Minh", "01/01/2017", "Nam", "972246493.0"], [14, "9459329186.0", "Nguyễn Thị Đông Nghi", "27/07/2014", "Nữ", "337761749.0"], [15, "7732324000.0", "Đỗ Khánh Ngọc", "06/10/2017", "Nữ", "969890404.0"], [16, "8668087295.0", "Nguyễn Ngọc Thảo Nguyên", "02/01/2017", "Nữ", "932189422.0"], [17, "7731380905.0", "Phạm Phương Nhi", "04/10/2017", "Nữ", "979253530.0"], [18, "9377754542.0", "Trần Ngọc Nhi", "24/10/2017", "Nữ", "933268325.0"], [19, "9475790833.0", "Nguyễn Quỳnh Như", "03/06/2017", "Nữ", "932178033.0"], [20, "7777754241.0", "Bùi Gia Phú", "01/11/2017", "Nam", "964696044.0"], [21, "7777753852.0", "Nguyễn Thiên Phú", "10/03/2017", "Nam", "369232012.0"], [22, "7777770843.0", "Kim Gia Phúc", "22/01/2017", "Nam", "944700108.0"], [23, "7751019875.0", "Nguyễn Lê Hồng Phúc", "07/04/2017", "Nam", "972348778.0"], [24, "4077754243.0", "Tào Hồng Phúc", "09/10/2017", "Nam", "933415292.0"], [25, "7777754246.0", "Nguyễn Trọng Quý", "24/09/2017", "Nam", "989967657.0"], [26, "7750981258.0", "Hoàng Phương Thảo", "12/11/2017", "Nữ", "985999167.0"], [27, "3877753858.0", "Trần Phạm Phúc Thiên", "02/04/2017", "Nam", "975420042.0"], [28, "7731464437.0", "Lã Vinh Hoàng", "14/03/2017", "Nam", "395773202.0"]], "4B": [[1, "9277753832.0", "Phạm Gia Bảo", "17/07/2017", "Nam", "914141230.0"], [2, "7978270856.0", "Lê Văn Tuệ Cát", "27/10/2017", "Nữ", "909606605.0"], [3, "7751019867.0", "Phan Nhật Duy", "20/07/2017", "Nam", "986534588.0"], [4, "7777754225.0", "Bùi Duy Hải", "12/02/2017", "Nam", "989446112.0"], [5, "7777770833.0", "Nguyễn Phùng Hào", "10/07/2017", "Nam", "911770935.0"], [6, "7972551778.0", "Ngô Khã Hân", "24/12/2017", "Nữ", "972837990.0"], [7, "9477753838.0", "Ngô Mộc Hiền", "23/06/2017", "Nam", "704048587.0"], [8, "7777770835.0", "Lại Quang Huy", "26/10/2017", "Nam", "988097488.0"], [9, "7777754230.0", "Nguyễn Duy Khang", "29/07/2017", "Nam", "378202488.0"], [10, "9177770836.0", "Nguyễn Quốc Khánh", "12/10/2016", "Nam", "372258608.0"], [11, "5271888088.0", "Trần La Nhật Khôi", "09/12/2017", "Nam", "977713139.0"], [12, "9377770837.0", "Trần Lê Thiên Kim", "27/01/2017", "Nữ", "939005750.0"], [13, "7777754233.0", "Nguyễn Hoàng Gia Minh", "01/12/2017", "Nam", "918191985.0"], [14, "8763773606.0", "Trần Ái My", "07/03/2017", "Nữ", "329221343.0"], [15, "7777754234.0", "Võ Ngọc An Na", "25/10/2017", "Nữ", "972557992.0"], [16, "7777754235.0", "Kim Thị Nga", "02/06/2017", "Nữ", "974647265.0"], [17, "7777754237.0", "Lê Bảo Ngọc", "15/08/2017", "Nữ", "961343585.0"], [18, "7777754238.0", "Nguyễn Đại Nhân", "27/07/2017", "Nam", "327284443.0"], [19, "7771701597.0", "Trương Văn Thiện Nhân", "03/02/2016", "Nam", "857423036.0"], [20, "4278664336.0", "Lê An Nin", "28/08/2017", "Nam", "917784746.0"], [21, "7777754242.0", "Võ Minh Phúc", "06/01/2017", "Nam", "969886262.0"], [22, "7777754244.0", "Trần Bích Phương", "20/10/2017", "Nữ", "917077622.0"], [23, "7977753853.0", "Lê Bảo Sơn", "30/06/2014", "Nam", "901555243.0"], [24, "7777753859.0", "Hồ Kim Anh Thư", "27/09/2017", "Nữ", "346671375.0"], [25, "9182579532.0", "Lê Ngọc Trâm", "23/02/2017", "Nữ", "328214395.0"], [26, "9477753856.0", "Nguyễn Minh Tuyết", "27/03/2017", "Nữ", "975633347.0"], [27, "7762479903.0", "Nguyễn Ngọc Như Ý", "20/09/2016", "Nữ", "362136430.0"], [28, "7774946182.0", "Huỳnh Bảo Ngọc", "17/09/2017", "Nữ", "961195455.0"], [29, "7777753857.0", "Nguyễn Cát Tường", "17/12/2017", "Nữ", "906323640.0"]], "4C": [[1, "3677753828.0", "Lương Khánh An", "01/06/2017", "Nữ", "973421425.0"], [2, "4077639009.0", "Nguyễn Ngọc Châu Anh", "09/07/2017", "Nữ", "916571080.0"], [3, "7777770825.0", "Trương Tú Anh", "02/04/2017", "Nữ", "917121980.0"], [4, "7768749520.0", "Phạm Thái Thiên Ân", "27/03/2017", "Nam", "912810918.0"], [5, "7777753831.0", "Nguyễn Ngọc Bảo", "04/11/2017", "Nam", "965129234.0"], [6, "7777770830.0", "Lê Minh Duy", "12/06/2017", "Nam", "909110662.0"], [7, "4077753835.0", "Ngô Xuân Đạt", "01/09/2017", "Nam", "961570148.0"], [8, "7738162397.0", "Lê Hải Đăng", "26/05/2017", "Nam", "386955333.0"], [9, "7775886686.0", "Võ Trân Hảo", "16/10/2017", "Nữ", "913324618.0"], [10, "5277753836.0", "Thạch Ngọc Gia Hân", "01/01/2017", "Nữ", "937756413.0"], [11, "7738162418.0", "Trần Bảo Hân", "28/04/2016", "Nữ", "981879509.0"], [12, "7731380900.0", "Trịnh Ngọc Gia Hân", "25/09/2017", "Nữ", "979154515.0"], [13, "7750981280.0", "Nguyễn Dương Gia Huy", "29/04/2017", "Nam", "969633742.0"], [14, "7077753842.0", "Đinh Trọng Minh Khôi", "17/01/2017", "Nam", "338898098.0"], [15, "7777754231.0", "Nguyễn Anh Khôi", "01/01/2017", "Nam", "968617992.0"], [16, "7777754232.0", "Hoàng Hạnh Lâm", "20/07/2017", "Nữ", "977953418.0"], [17, "7738153481.0", "Nguyễn Minh Nhật", "04/12/2017", "Nam", "919093113.0"], [18, "7777754239.0", "Nguyễn Thị Yến Nhi", "18/12/2017", "Nữ", "965927622.0"], [19, "4077754240.0", "Nguyễn Ngọc An Nhiên", "09/05/2017", "Nữ", "379275862.0"], [20, "7778288059.0", "Phạm Hữu Phước", "23/05/2017", "Nam", "933084542.0"], [21, "7777770845.0", "Nguyễn Minh Tâm", "30/04/2017", "Nữ", "961132379.0"], [22, "7738153476.0", "Đinh Bảo Thanh", "21/11/2017", "Nữ", "967660998.0"], [23, "7738162410.0", "Võ Nguyễn Gia Thịnh", "15/03/2017", "Nam", "369135999.0"], [24, "7732324013.0", "Nguyễn Long Vũ", "15/12/2017", "Nam", "838221122.0"], [25, "7777770850.0", "Trương Thiên Vỹ", "09/04/2017", "Nam", "786762586.0"], [26, "7732348171.0", "Nguyễn Hoàng Hải Yến", "16/06/2017", "Nữ", "335701080.0"], [27, "7977638610.0", "Lê Thị Bảo An", "10/05/2017", "Nữ", "866149194.0"]], "4D": [[1, "4232323972.0", "Võ Huỳnh Anh", "11/08/2017", "Nam", "778504330.0"], [2, "7777770824.0", "Lâm Nguyễn Thiện Ân", "19/07/2017", "Nữ", "907060905.0"], [3, "7777771182.0", "Nguyễn Trịnh Bảo Bình", "27/02/2017", "Nữ", "974788096.0"], [4, "3877770827.0", "Phạm Văn Bình", "05/02/2017", "Nam", "979097069.0"], [5, "3877770828.0", "Lê Nguyễn Diệp Chi", "01/01/2017", "Nữ", "912608484.0"], [6, "7750981271.0", "Huỳnh Khánh Di", "05/08/2017", "Nữ", "772930495.0"], [7, "7731380903.0", "Nguyễn Đình Quốc Đạt", "21/09/2017", "Nam", "974451839.0"], [8, "7751019865.0", "Trần Quỳnh Giao", "24/09/2017", "Nữ", "336555986.0"], [9, "4077754227.0", "Trần Khánh Hòa", "22/07/2017", "Nữ", "979607638.0"], [10, "7777754228.0", "Nguyễn Thái Hoàng", "16/12/2017", "Nam", "966502633.0"], [11, "7777770834.0", "Đồng Đức Hùng", "03/06/2017", "Nam", "787838179.0"], [12, "7777753840.0", "Nguyễn Gia Khang", "24/11/2017", "Nam", "983047678.0"], [13, "7777753841.0", "Nguyễn Duy Khôi", "18/03/2017", "Nam", "399883861.0"], [14, "6677753843.0", "Nguyễn Gia Linh", "05/01/2017", "Nữ", "983050102.0"], [15, "9351681060.0", "Lâm Út Mãi", "12/05/2015", "Nam", "337319133.0"], [16, "6677753845.0", "Lê Nhất Nam", "11/12/2017", "Nam", "344477882.0"], [17, "9277753972.0", "Phương Khánh Nghĩa", "16/05/2017", "Nam", "932714504.0"], [18, "3677770839.0", "Nguyễn Anh Nhật", "12/10/2017", "Nam", "919769990.0"], [19, "177753849.0", "Nguyễn An Nhiên", "23/08/2017", "Nữ", "972490576.0"], [20, "7751019861.0", "Danh Đình Phước", "18/12/2017", "Nam", "378300998.0"], [21, "7750981276.0", "Trương Phước Sơn", "21/07/2017", "Nam", "984888899.0"], [22, "7709386518.0", "Vũ Bùi Mai Thảo", "25/02/2017", "Nữ", "982343412.0"], [23, "4077753860.0", "Nguyễn Viết Minh Triết", "23/02/2017", "Nam", "359643269.0"], [24, "6877753854.0", "Phạm Hoàng Tuấn Tú", "10/02/2017", "Nam", "966642841.0"], [25, "7777753855.0", "Phạm Anh Tuấn", "05/04/2017", "Nam", "332257697.0"], [26, "7709386540.0", "Bùi Dương Tú Uyên", "04/09/2017", "Nữ", "784221095.0"], [27, "7777770849.0", "Huỳnh Cát Tường Vy", "07/10/2017", "Nữ", "967611552.0"], [28, "4077754249.0", "Lương Thị Thanh Vân", "19/07/2017", "Nữ", "376568715.0"]], "5A": [[1, "9456787614.0", "Nguyễn Duy An", "15/06/2015", "Nam", "765870631.0"], [2, "7771677832.0", "Trương Trần Bảo An", "08/06/2016", "Nữ", "941872737.0"], [3, "9154206501.0", "Đỗ Thiên Ân", "16/10/2016", "Nam", "353416414.0"], [4, "7771328509.0", "Nguyễn Gia Bảo", "04/08/2016", "Nam", "335208451.0"], [5, "7771222501.0", "Phạm Lê Hoài Bảo", "05/01/2016", "Nam", "908362652.0"], [6, "8659514173.0", "Lương Nhật Duy", "16/04/2015", "Nam", "389722627.0"], [7, "7771223352.0", "Võ Trường Đan", "08/08/2016", "Nam", "388644050.0"], [8, "8290553686.0", "Nguyễn Thị Ngọc Hân", "06/03/2013", "Nữ", "357686744.0"], [9, "7731464440.0", "Nguyễn Ngọc Hiền", "29/12/2016", "Nữ", "961421014.0"], [10, "7771633909.0", "Nguyễn Trọng Huy Hoàng", "16/03/2016", "Nam", "966932902.0"], [11, "7753287527.0", "Ngô Ngọc Huy", "04/07/2016", "Nam", "961776370.0"], [12, "7771550561.0", "Lê Ngọc Huyền", "31/10/2016", "Nữ", "919889085.0"], [13, "8671551162.0", "Huỳnh Ngọc Khang", "04/12/2015", "Nam", "981150779.0"], [14, "7765459315.0", "Nguyễn Thị Hà My", "10/05/2015", "Nữ", "332807013.0"], [15, "5177855905.0", "Bùi Nguyễn Bảo Ngọc", "04/08/2015", "Nữ", "776658681.0"], [16, "7768226600.0", "NGUYỄN HÀ HỒNG NHUNG", "27/09/2016", "Nữ", "938436640.0"], [17, "6008520015.0", "Trần Võ Anh Nhựt", "15/08/2016", "Nam", "335350624.0"], [18, "7771614755.0", "Lê Hữu Phước", "16/06/2016", "Nam", "986488569.0"], [19, "7771671633.0", "Hồ Nguyễn Thành Tài", "16/04/2016", "Nam", "987100088.0"], [20, "7771706192.0", "Trần Bảo Thi", "19/12/2016", "Nữ", "961071218.0"], [21, "7761592457.0", "Huỳnh Thủy Tiên", "24/08/2015", "Nữ", "358294662.0"], [22, "7771673965.0", "Nguyễn Phùng Toàn", "30/11/2016", "Nam", "933284454.0"], [23, "7771674846.0", "Bùi Hồng Bảo Trân", "14/10/2016", "Nữ", "399662353.0"], [24, "7761335227.0", "Trần Bảo Trân", "22/02/2015", "Nữ", "855926150.0"], [25, "7750981306.0", "Nguyễn Minh Trí", "27/06/2016", "Nam", "966912096.0"], [26, "7753287529.0", "Mai Khánh Vy", "08/04/2016", "Nữ", "328220826.0"], [27, "7738162475.0", "Nguyễn Hồng Khánh Vy", "18/09/2015", "Nữ", "393437346.0"], [28, "7771626064.0", "Nguyễn Lê Quỳnh Vy", "13/01/2016", "Nữ", "945643904.0"], [29, "9174056317.0", "Lê Ngọc Giàu", "27/10/2015", "Nữ", "971425040.0"]], "5B": [[1, "7709756219.0", "Trần Tuấn Anh", "22/07/2016", "Nam", "944157393.0"], [2, "3771222802.0", "Trần Nguyên Bảo", "16/08/2016", "Nam", "336857885.0"], [3, "7771694621.0", "Trần Ngọc Cẩm", "28/06/2016", "Nữ", "827676700.0"], [4, "7771632043.0", "Phan Nguyễn Thành Đạt", "02/11/2016", "Nam", "906490449.0"], [5, "7771696362.0", "Phạm Hải Đăng", "14/06/2016", "Nam", "918535233.0"], [6, "7771697259.0", "Huỳnh Thị Tâm Đoan", "15/06/2016", "Nữ", "814829887.0"], [7, "7771329341.0", "Đặng Ngọc Hân", "19/09/2016", "Nữ", "389535469.0"], [8, "7771679141.0", "Bùi Thị Cẩm Hiền", "01/11/2016", "Nữ", "937994319.0"], [9, "7771680719.0", "Trần Huy Hoàng", "20/10/2015", "Nam", "795878719.0"], [10, "7738162429.0", "Đỗ Thị Ngọc Huyền", "13/10/2016", "Nữ", "327724172.0"], [11, "7771688245.0", "Lê Nguyễn Đăng Khoa", "01/01/2016", "Nam", "972798696.0"], [12, "7771552355.0", "Lương Anh Kiệt", "29/02/2016", "Nam", "772888429.0"], [13, "7768108343.0", "Đào Khánh Nam", "26/07/2016", "Nam", "387796756.0"], [14, "7708472013.0", "Nguyễn Đại Nam", "16/10/2016", "Nam", "336190164.0"], [15, "8972841776.0", "Lê Thị Khánh Ngân", "23/04/2016", "Nữ", "961003961.0"], [16, "7738162432.0", "Châu Lê Khánh Ngọc", "02/08/2016", "Nữ", "949603000.0"], [17, "7709530254.0", "Hoàng Bảo Ngọc", "13/11/2016", "Nữ", "982047051.0"], [18, "7771638057.0", "Nguyễn Lê Hồng Ngọc", "02/04/2016", "Nữ", "919371388.0"], [19, "3023946084.0", "Nguyễn Diệu Nhi", "28/05/2016", "Nữ", "372294309.0"], [20, "7732348125.0", "Huỳnh Nguyễn Yến Như", "18/11/2016", "Nữ", "398172187.0"], [21, "8962844811.0", "Võ Hoài Thanh", "08/06/2016", "Nam", "339149741.0"], [22, "9382907687.0", "Nguyễn Hoàng Thái Thịnh", "06/07/2016", "Nam", "981647393.0"], [23, "7771706815.0", "Lê Hồ Anh Thư", "05/07/2016", "Nữ", "937164192.0"], [24, "7771624008.0", "Quách Nhã Trúc", "02/10/2016", "Nữ", "981939695.0"], [25, "2769745123.0", "Nguyễn Việt Trung", "02/03/2016", "Nam", "946530792.0"], [26, "7762844789.0", "Hồ Nguyễn Nhã Uyên", "28/10/2016", "Nữ", "868982052.0"], [27, "7771627126.0", "Nguyễn Ngọc Tường Vy", "11/09/2016", "Nữ", "857897575.0"], [28, "7771779521.0", "Phạm Tường Lan Vy", "09/12/2016", "Nữ", "966604020.0"], [29, "9530827756.0", "Châu Ngọc Nhi", "23/08/2016", "Nữ", "782252990.0"]], "5D": [[1, "9272394139.0", "Lưu Thị Thảo An", "04/07/2016", "Nữ", "349968552.0"], [2, "7753404010.0", "Nguyễn Ngọc Kim Anh", "14/12/2016", "Nữ", "987807138.0"], [3, "7708487268.0", "Nguyễn Phan Anh", "03/03/2016", "Nam", "918963334.0"], [4, "7750981288.0", "Nguyễn Văn Thái Anh", "18/08/2016", "Nam", "386706303.0"], [5, "7771673009.0", "Nguyễn Minh Ánh", "03/03/2016", "Nữ", "963737319.0"], [6, "7709544089.0", "Trương Trần Thái Bảo", "13/09/2016", "Nam", "835696928.0"], [7, "7708472300.0", "Nguyễn Hà Linh Chi", "24/11/2016", "Nữ", "971013687.0"], [8, "8656545015.0", "Trần Huy Cường", "24/11/2016", "Nam", "913918540.0"], [9, "7762844815.0", "Nguyễn Võ Chí Dũng", "17/03/2016", "Nam", "942718957.0"], [10, "7708519798.0", "Trịnh Long Hải", "21/06/2016", "Nam", "396754369.0"], [11, "7750981305.0", "Trần Thị Ngọc Hân", "28/06/2016", "Nữ", "799904822.0"], [12, "7771550457.0", "Nguyễn Đức Huy", "04/11/2016", "Nam", "394062155.0"], [13, "7770808395.0", "Bùi Duy Khải", "06/10/2016", "Nam", "945724521.0"], [14, "7778029332.0", "La Nhật Khanh", "10/12/2016", "Nam", "964051807.0"], [15, "5262847378.0", "Võ Nguyễn Ngân Khánh", "23/05/2016", "Nữ", "982475536.0"], [16, "7771551777.0", "Kiều Trần Anh Khoa", "02/10/2016", "Nam", "982581840.0"], [17, "7771552178.0", "Nguyễn An Khôi", "22/05/2016", "Nam", "889676067.0"], [18, "7709557064.0", "Lê Tuệ Lâm", "14/04/2016", "Nữ", "933526866.0"], [19, "3638173755.0", "Lương Phương Khánh Linh", "06/02/2016", "Nữ", "347677688.0"], [20, "7708472310.0", "Phạm Hà My", "01/10/2016", "Nữ", "967085694.0"], [21, "7771613706.0", "Đồng Minh Nhân", "18/07/2016", "Nam", "859467053.0"], [22, "7771698287.0", "Nguyễn Thiện Nhân", "19/08/2016", "Nam", "886741131.0"], [23, "3134611836.0", "Lê Hoàng Linh Nhi", "29/07/2016", "Nữ", "965555119.0"], [24, "7771638535.0", "Trần Ngọc Nhung", "05/01/2016", "Nữ", "388673684.0"], [25, "7709544087.0", "Lý Trần Thiên Phúc", "05/08/2016", "Nam", "977246216.0"], [26, "7762844807.0", "Phạm Quốc Thái", "19/05/2016", "Nam", "925491391.0"], [27, "9474991035.0", "Lâm Thị Thanh Thảo", "17/02/2016", "Nữ", "333599168.0"], [28, "7753287535.0", "Đỗ Anh Nhất Thiên", "02/06/2016", "Nam", "935791189.0"]], "5K": [[1, "7753287531.0", "Lê Vũ Thúy An", "16/08/2016", "Nữ", "963048510.0"], [2, "7731464453.0", "Vũ Thành An", "13/10/2016", "Nam", "973695991.0"], [3, "7771222077.0", "Đinh Quang Anh", "01/01/2016", "Nam", "981098788.0"], [4, "7771678463.0", "Nguyễn Ngọc Thùy Anh", "25/01/2016", "Nữ", "337270525.0"], [5, "7771670670.0", "Trần Huỳnh Anh", "01/02/2016", "Nữ", "374494561.0"], [6, "7708472132.0", "Nguyễn Trần Nhật Ánh", "02/11/2016", "Nữ", "943144041.0"], [7, "7753287593.0", "Vũ Gia Bảo", "14/12/2016", "Nam", "888175678.0"], [8, "7771328331.0", "Trần Thị Ngọc Diệp", "29/09/2016", "Nữ", "912888540.0"], [9, "9438173814.0", "Nhâm Đức Trọng Dũng", "15/04/2015", "Nam", "797744177.0"], [10, "7709557055.0", "Thái Hoàng Bảo Đại", "01/03/2016", "Nam", "333551192.0"], [11, "7753287589.0", "Nguyễn Võ Minh Đăng", "26/01/2016", "Nam", "788369789.0"], [12, "8977855692.0", "Trần Nguyễn Nhựt Đăng", "19/11/2016", "Nam", "329603458.0"], [13, "7738173750.0", "Nguyễn Văn Tuấn Hoàng", "01/08/2016", "Nam", "964649391.0"], [14, "7771700816.0", "Đoàn Hữu Minh Khanh", "15/10/2016", "Nam", "834190007.0"], [15, "7771686632.0", "Phan Công Khanh", "13/03/2016", "Nam", "332909447.0"], [16, "3032348187.0", "Bùi Đức Gia Khánh", "16/07/2016", "Nam", "868382138.0"], [17, "7709557068.0", "Nguyễn Anh Khoa", "15/04/2016", "Nam", "979562772.0"], [18, "7709530250.0", "Đỗ Anh Khôi", "23/11/2016", "Nam", "973411090.0"], [19, "7750981287.0", "Đỗ Nguyên Khôi", "09/08/2016", "Nam", "901687004.0"], [20, "7771635794.0", "Phan Duy Khôi", "14/04/2016", "Nam", "984827057.0"], [21, "7709540219.0", "Vương Đình Bảo Khôi", "07/10/2016", "Nam", "368924122.0"], [22, "7708487275.0", "Đỗ Bình Minh", "01/08/2016", "Nam", "969409909.0"], [23, "7771637824.0", "Nguyễn Ngọc Hạnh Ngân", "07/02/2016", "Nữ", "855373576.0"], [24, "7759186037.0", "Dương Yến Ngọc", "29/01/2016", "Nữ", "903554927.0"], [25, "7750981297.0", "Phạm Lê Thảo Nguyên", "05/11/2016", "Nữ", "979515390.0"], [26, "7709557061.0", "Lê Hoàng Yến Nhi", "12/01/2016", "Nữ", "979092502.0"], [27, "7771640108.0", "Đặng Võ Trúc Quỳnh", "06/06/2016", "Nữ", "368277779.0"], [28, "3032348192.0", "Nguyễn Tiến Thành", "12/10/2016", "Nam", "988105826.0"], [29, "7771712594.0", "Đinh Lâm Thiên Thư", "06/10/2016", "Nữ", "963876743.0"], [30, "7709557090.0", "Nguyễn Trần Anh Thư", "24/08/2016", "Nữ", "914720367.0"], [31, "7771674340.0", "Võ Nguyễn Bảo Trâm", "06/02/2016", "Nữ", "379869229.0"], [32, "7750981291.0", "Nguyễn Văn Chí Trung", "03/06/2016", "Nam", "986808178.0"], [33, "7732348164.0", "Nguyễn Bảo Việt", "25/03/2016", "Nam", "987909106.0"], [34, "7738162421.0", "Lưu Quang Vinh", "21/01/2016", "Nam", "917790399.0"]]};
-const ALL_CLASSES = ["3A","3B","3C","4A","4B","4C","4D","5A","5B","5D","5K"];
-const INTL_CLASSES = new Set(["3A","3C","4A","4C","4D","5D","5K"]);
+const DEFAULT_CLASSES_LIST = ["3A","3B","3C","4A","4B","4C","4D","5A","5B","5D","5K"];
+const DEFAULT_INTL_LIST = ["3A","3C","4A","4C","4D","5D","5K"];
+
+function getClassesList() {
+  return Array.isArray(state.classes) && state.classes.length ? state.classes : DEFAULT_CLASSES_LIST;
+}
+
+function isIntlClass(cls) {
+  const arr = Array.isArray(state.intlClasses) ? state.intlClasses : DEFAULT_INTL_LIST;
+  return arr.includes(cls);
+}
+
+function hasTechSubject(cls) {
+  if (state.techClasses && Object.prototype.hasOwnProperty.call(state.techClasses, cls)) {
+    return Boolean(state.techClasses[cls]);
+  }
+  return cls.startsWith("4") || ["5A","5B","5D"].includes(cls);
+}
 
 function getSubjectsForClass(cls) {
   const subs = ["Tin học"];
-  if (INTL_CLASSES.has(cls)) subs.push("Tin học Quốc tế");
-  if (cls.startsWith("4") || ["5A","5B","5D"].includes(cls)) subs.push("Công nghệ");
+  if (isIntlClass(cls)) subs.push("Tin học Quốc tế");
+  if (hasTechSubject(cls)) subs.push("Công nghệ");
   return subs;
 }
 
@@ -989,7 +1038,14 @@ function showToast(msg) {
 }
 
 function defaultState() {
+  const techMap = {};
+  DEFAULT_CLASSES_LIST.forEach(c => {
+    techMap[c] = c.startsWith("4") || ["5A","5B","5D"].includes(c);
+  });
   return {
+    classes: [...DEFAULT_CLASSES_LIST],
+    intlClasses: [...DEFAULT_INTL_LIST],
+    techClasses: techMap,
     students: JSON.parse(JSON.stringify(DEFAULT_STUDENTS_DATA)),
     grid: getDefaultGrid(),
     grades: {},
@@ -1013,6 +1069,9 @@ function loadState() {
     return {
       ...defaultState(),
       ...parsed,
+      classes: Array.isArray(parsed.classes) && parsed.classes.length ? parsed.classes : [...DEFAULT_CLASSES_LIST],
+      intlClasses: Array.isArray(parsed.intlClasses) ? parsed.intlClasses : [...DEFAULT_INTL_LIST],
+      techClasses: parsed.techClasses || {},
       students: parsed.students || JSON.parse(JSON.stringify(DEFAULT_STUDENTS_DATA)),
       grid: parsed.grid || getDefaultGrid(),
       assessmentLogs: Array.isArray(parsed.assessmentLogs) ? parsed.assessmentLogs : []
@@ -1023,7 +1082,8 @@ function loadState() {
 function saveState(autoCloud = true) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   updateTaskStats();
-  renderDistributionAndGrades();
+  syncTkbClassDropdown();
+renderDistributionAndGrades();
   if (autoCloud && state.fbUrl && state.fbPath) {
     pushToFirebaseSilent();
   }
@@ -1138,6 +1198,84 @@ function requestBrowserNotificationPermission() {
   Notification.requestPermission().then(perm => {
     showToast(perm === "granted" ? "✅ Đã bật thông báo trên thiết bị!" : "Thông báo vẫn hiển thị trực tiếp qua chuông & banner trong app.");
   });
+}
+
+
+function syncTkbClassDropdown() {
+  const sel = document.getElementById("editClassVal");
+  if (!sel) return;
+  const prev = sel.value;
+  const list = getClassesList();
+  sel.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join("");
+  if (list.includes(prev)) sel.value = prev;
+}
+
+function openAddClassModal() {
+  document.getElementById("newClassNameInput").value = "";
+  document.getElementById("newClassIntlCheckbox").checked = false;
+  document.getElementById("newClassTechCheckbox").checked = true;
+  document.getElementById("addClassModal").classList.remove("hidden");
+  setTimeout(() => document.getElementById("newClassNameInput").focus(), 40);
+}
+
+function closeAddClassModal() {
+  document.getElementById("addClassModal").classList.add("hidden");
+}
+
+function createNewClass() {
+  const rawName = document.getElementById("newClassNameInput").value.trim().toUpperCase();
+  if (!rawName) {
+    alert("Anh Quyết nhập tên lớp (vd: 3D, 4E) trước khi lưu nhé!");
+    return;
+  }
+  const list = getClassesList();
+  if (list.includes(rawName)) {
+    alert(`Lớp ${rawName} đã có trong danh sách!`);
+    return;
+  }
+  list.push(rawName);
+  state.classes = list;
+  if (!state.students[rawName]) state.students[rawName] = [];
+  if (!Array.isArray(state.intlClasses)) state.intlClasses = [...DEFAULT_INTL_LIST];
+  if (document.getElementById("newClassIntlCheckbox").checked && !state.intlClasses.includes(rawName)) {
+    state.intlClasses.push(rawName);
+  }
+  if (!state.techClasses) state.techClasses = {};
+  state.techClasses[rawName] = document.getElementById("newClassTechCheckbox").checked;
+
+  currentClass = rawName;
+  currentSubject = "Tin học";
+  saveState();
+  closeAddClassModal();
+  syncTkbClassDropdown();
+  renderClassSelector();
+  renderSubjectTabs();
+  loadSubjectCommentBoxes();
+  renderStudentTable();
+  document.getElementById("studentSaveStatus").textContent = `✅ Đã thêm lớp ${rawName} vào hệ thống.`;
+  showToast(`Đã thêm lớp ${rawName}!`);
+}
+
+function removeCurrentClass() {
+  const list = getClassesList();
+  if (list.length <= 1) {
+    alert("Cần giữ lại ít nhất 1 lớp trong hệ thống.");
+    return;
+  }
+  if (!confirm(`Xác nhận bớt / xóa lớp ${currentClass} khỏi danh sách lớp của anh?`)) return;
+  const removed = currentClass;
+  state.classes = list.filter(c => c !== removed);
+  state.intlClasses = (state.intlClasses || []).filter(c => c !== removed);
+  currentClass = state.classes[0];
+  currentSubject = getSubjectsForClass(currentClass)[0];
+  saveState();
+  syncTkbClassDropdown();
+  renderClassSelector();
+  renderSubjectTabs();
+  loadSubjectCommentBoxes();
+  renderStudentTable();
+  document.getElementById("studentSaveStatus").textContent = `✅ Đã bớt lớp ${removed}. Đang chọn lớp ${currentClass}.`;
+  showToast(`Đã bớt lớp ${removed}`);
 }
 
 /* ================= STUDENT ADD / DELETE ON VARIATION ================= */
@@ -1565,9 +1703,9 @@ function openClassFromSlot(cls, subject) {
 /* ================= 11 LỚP & NHẬN XÉT HỌC SINH (WITH TIMESTAMP) ================= */
 function renderClassSelector() {
   const sel = document.getElementById("classSelect");
-  sel.innerHTML = ALL_CLASSES.map(c => {
+  sel.innerHTML = getClassesList().map(c => {
     const n = (state.students[c] || []).length;
-    return `<option value="${c}" ${c === currentClass ? "selected" : ""}>Lớp ${c} (${n} HS)${INTL_CLASSES.has(c) ? " · TH Quốc tế" : ""}</option>`;
+    return `<option value="${c}" ${c === currentClass ? "selected" : ""}>Lớp ${c} (${n} HS)${isIntlClass(c) ? " · TH Quốc tế" : ""}</option>`;
   }).join("");
 }
 
@@ -1580,8 +1718,8 @@ function renderSubjectTabs() {
     return `<button type="button" class="subj-pill ${active}" onclick="selectSubject('${s}')">${icon} ${s}</button>`;
   }).join("");
 
-  document.getElementById("box-cmt-quocte").classList.toggle("hidden", !INTL_CLASSES.has(currentClass));
-  const hasTech = currentClass.startsWith("4") || ["5A","5B","5D"].includes(currentClass);
+  document.getElementById("box-cmt-quocte").classList.toggle("hidden", !isIntlClass(currentClass));
+  const hasTech = hasTechSubject(currentClass);
   document.getElementById("box-cmt-congnghe").classList.toggle("hidden", !hasTech);
 
   document.getElementById("classInfoBar").innerHTML =
@@ -1974,9 +2112,9 @@ function exportStudentReportCSV() {
 
 function renderDistributionAndGrades() {
   let adv = 0, std = 0;
-  ALL_CLASSES.forEach(c => {
+  getClassesList().forEach(c => {
     const n = (state.students[c] || []).length;
-    if (INTL_CLASSES.has(c)) adv += n; else std += n;
+    if (isIntlClass(c)) adv += n; else std += n;
   });
   const total = adv + std;
   document.getElementById("navTotalStudents").textContent = String(total);
@@ -2018,6 +2156,9 @@ async function pushToFirebaseSilent(showMsg = false) {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        classes: state.classes,
+        intlClasses: state.intlClasses,
+        techClasses: state.techClasses,
         students: state.students,
         grid: state.grid,
         grades: state.grades,
@@ -2050,6 +2191,9 @@ async function pullFromFirebase() {
     const res = await fetch(`${url}/${path}.json`);
     const d = await res.json();
     if (d) {
+      if (d.classes) state.classes = d.classes;
+      if (d.intlClasses) state.intlClasses = d.intlClasses;
+      if (d.techClasses) state.techClasses = d.techClasses;
       if (d.students) state.students = d.students;
       if (d.grid) state.grid = d.grid;
       if (d.grades) state.grades = d.grades;
@@ -2057,7 +2201,8 @@ async function pullFromFirebase() {
       if (d.subjectComments) state.subjectComments = d.subjectComments;
       if (d.tasks) state.tasks = d.tasks;
       saveState(false);
-      renderDistributionAndGrades();
+      syncTkbClassDropdown();
+renderDistributionAndGrades();
       renderTasks();
       loadSubjectCommentBoxes();
       renderStudentTable();
@@ -2079,6 +2224,7 @@ function exportBackupJSON() {
   a.click();
 }
 
+syncTkbClassDropdown();
 renderDistributionAndGrades();
 updateTaskStats();
 renderTimetable();
