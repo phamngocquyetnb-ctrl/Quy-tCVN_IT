@@ -2195,13 +2195,17 @@ async function pushToFirebaseSilent(showMsg = false) {
         updatedAt: new Date().toISOString()
       })
     });
+    const errText = !res.ok ? await res.text().catch(() => "") : "";
     if (showMsg) {
       document.getElementById("syncStatusMsg").textContent = res.ok
         ? "✅ Đã lưu cấu hình & đẩy toàn bộ dữ liệu lên Firebase!"
-        : "⚠️ Kiểm tra lại URL hoặc Rule Firebase Realtime Database.";
+        : `⚠️ Lỗi Firebase (${res.status}): ${errText || "Kiểm tra lại URL hoặc Rule Firebase Realtime Database."}`;
     }
   } catch (e) {
-    if (showMsg) document.getElementById("syncStatusMsg").textContent = "⚠️ Chưa kết nối được Firebase (dữ liệu vẫn lưu trên máy).";
+    if (showMsg) {
+      document.getElementById("syncStatusMsg").textContent =
+        `⚠️ Không gửi được lên Firebase từ trình duyệt (${e && e.message ? e.message : "mạng/CORS"}): dữ liệu vẫn lưu an toàn trên máy.`;
+    }
   }
 }
 
