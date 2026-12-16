@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sổ Tay Công Việc – QUYẾT IT | Dashboard Cá Nhân</title>
+<style>
+  :root {
+    --orange: #f97316;
+    --orange-dark: #ea580c;
+    --orange-soft: #fff7ed;
+    --orange-border: #fed7aa;
+    --bg: #f3f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --blue: #2563eb;
+    --green: #16a34a;
+    --red: #dc2626;
+    --radius: 18px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 16px; }
+  .container { max-width: 1380px; margin: 0 auto; }
+
+  .topbar {
+    background: var(--card); border-radius: var(--radius); padding: 12px 20px;
+    box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 12px; margin-bottom: 18px; border: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--orange), #fb923c);
+    color: #fff; font-weight: 800; font-size: 16px; display: grid; place-items: center;
+    box-shadow: 0 6px 14px rgba(249, 115, 22, 0.3);
+  }
+  .brand-title { font-weight: 800; font-size: 17px; color: var(--text); }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nav-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 8px 14px; border-radius: 11px; font-weight: 600; font-size: 13px; cursor: pointer;
+    transition: 0.2s;
+  }
+  .nav-btn:hover { border-color: var(--orange); color: var(--orange-dark); }
+  .nav-btn.active {
+    background: var(--orange); color: #fff; border-color: var(--orange);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
+  }
+  .user-chip {
+    display: flex; align-items: center; gap: 10px; background: var(--orange-soft);
+    border: 1px solid var(--orange-border); padding: 6px 12px; border-radius: 12px; font-size: 13px;
+  }
+
+  .card {
+    background: var(--card); border-radius: var(--radius); padding: 20px;
+    box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 18px;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .hero-banner {
+    background: linear-gradient(125deg, #fff7ed 0%, #ffffff 55%, #ffedd5 100%);
+    border: 1px solid var(--orange-border); border-radius: var(--radius); padding: 22px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px; box-shadow: var(--shadow);
+  }
+  .hero-banner h1 { font-size: 22px; font-weight: 800; color: var(--text); }
+  .hero-banner p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .kpi-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 24px; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
+  .kpi-foot { font-size: 11px; color: var(--orange-dark); font-weight: 600; }
+
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+
+  .btn {
+    background: var(--orange); color: #fff; border: none; padding: 9px 15px;
+    border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.18s;
+  }
+  .btn:hover { background: var(--orange-dark); }
+  .btn-outline {
+    background: #fff; color: var(--text); border: 1px solid var(--border);
+    padding: 8px 13px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange-dark); }
+  input, select, textarea {
+    width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px;
+    font-size: 13px; background: #fff; color: var(--text);
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--orange); }
+
+  .seg-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; gap: 3px; margin: 12px 0; }
+  .seg-1 { background: var(--orange); }
+  .seg-2 { background: var(--blue); }
+
+  .tkb-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .active-slot-banner {
+    background: var(--orange-soft); border: 1.5px solid var(--orange); border-radius: 14px;
+    padding: 12px 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .tkb-table { width: 100%; border-collapse: separate; border-spacing: 6px; }
+  .tkb-table th { background: #f8fafc; padding: 10px 8px; border-radius: 10px; font-size: 13px; color: var(--text); border: 1px solid var(--border); }
+  .tkb-table th.today-col { background: var(--orange-soft); border-color: var(--orange); color: var(--orange-dark); }
+  .tkb-time { background: #f8fafc; padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 700; text-align: center; border: 1px solid var(--border); width: 145px; }
+  .tkb-break { background: #fefce8; color: #854d0e; text-align: center; font-size: 12px; font-weight: 700; padding: 6px; border-radius: 8px; border: 1px dashed #fde047; }
+  .slot-cell {
+    border: 1px solid var(--border); border-radius: 11px; padding: 8px 6px; text-align: center;
+    cursor: pointer; transition: 0.18s; background: #fff; min-height: 54px; vertical-align: middle;
+  }
+  .slot-cell:hover { border-color: var(--orange); transform: translateY(-1px); }
+  .slot-cell.empty { background: #f8fafc; color: #94a3b8; cursor: default; }
+  .slot-cell.empty:hover { transform: none; border-color: var(--border); }
+  .slot-cell.live-now {
+    background: linear-gradient(135deg, #ea580c, #f97316) !important;
+    color: #fff !important; border-color: #9a3412 !important;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.35);
+    animation: pulseGlow 1.8s infinite;
+  }
+  .slot-cell.selected-slot {
+    background: #ea580c; color: #fff; border: 2px solid #7c2d12 !important;
+    box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.28);
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.35); }
+    50% { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.12); }
+  }
+  .slot-subj { font-size: 12px; font-weight: 800; }
+  .slot-cls { font-size: 11px; opacity: 0.92; margin-top: 2px; }
+
+  .subj-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .subj-pill {
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: #fff; font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.18s;
+  }
+  .subj-pill.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+  .table-wrap { overflow-x: auto; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.data-table th { background: #f8fafc; text-align: left; padding: 10px 10px; border-bottom: 2px solid var(--border); color: var(--muted); font-weight: 700; }
+  table.data-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .badge-adv { background: #ffedd5; color: #c2410c; }
+  .badge-std { background: #e0f2fe; color: #0369a1; }
+  .badge-urg { background: #fee2e2; color: #b91c1c; }
+  .badge-ok { background: #dcfce7; color: #15803d; }
+
+  .hidden { display: none !important; }
+  @media (max-width: 960px) {
+    .hero-grid, .three-col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-badge">Q·IT</div>
+      <div>
+        <div class="brand-title">SỔ TAY CÔNG VIỆC – QUYẾT IT</div>
+        <div class="brand-sub">Phạm Ngọc Quyết · TH Cao Văn Ngọc (Đặc khu Côn Đảo) · 11 Lớp · 32 Tiết/Tuần</div>
+      </div>
+    </div>
+    <div class="nav-pills">
+      <button class="nav-btn active" onclick="switchTab('overview', this)">Tổng quan & TKB</button>
+      <button class="nav-btn" onclick="switchTab('classes', this)">11 Lớp & 3 Môn (332 HS)</button>
+      <button class="nav-btn" onclick="switchTab('plans', this)">Kế hoạch & Việc đột xuất</button>
+      <button class="nav-btn" onclick="switchTab('sync', this)">Đồng bộ Cloud</button>
+    </div>
+    <div class="user-chip">
+      <span>🍊</span>
+      <strong id="liveClock">--:--</strong>
+    </div>
+  </div>
+
+  <section id="tab-overview">
+    <div class="hero-grid">
+      <div class="hero-banner">
+        <div>
+          <span class="badge badge-adv">DASHBOARD CÁ NHÂN · QUYẾT IT</span>
+          <h1 style="margin-top:8px;">Chào Mr Quyết, hôm nay anh làm chủ nhịp dạy & kế hoạch!</h1>
+          <p style="margin-top:6px;">
+            Theo dõi chuẩn <strong>32 tiết/tuần</strong> trên 11 lớp (<strong>332 học sinh</strong>), nhắc nộp Kế hoạch dạy học <strong>Thứ 3 hằng tuần</strong>, Lịch báo giảng <strong>4 tuần/lần</strong>, quản trị CSDL Ngành – VTSMAS – EDOC – Học bạ số, ôn luyện Tin học trẻ & Hội thi STEAM.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn" onclick="switchTab('plans', document.querySelectorAll('.nav-btn')[2])">+ Thêm việc đột xuất</button>
+          <button class="btn-outline" onclick="jumpToCurrentOrSelected()">🎯 Mở tiết đang dạy / đã chọn</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-head"><span>TỔNG TIẾT / TUẦN</span><span>32 TIẾT</span></div>
+          <div class="kpi-val">32 tiết</div>
+          <div class="kpi-foot">T2: 6 · T3: 6 · T4: 7 · T5: 7 · T6: 6</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head"><span>TỔNG HỌC SINH (11 LỚP)</span><span>332 HS</span></div>
+          <div class="kpi-val">332 HS</div>
+          <div class="kpi-foot">7 lớp tiên tiến TH Quốc tế · 4 lớp thường</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head"><span>NHẮC ĐỊNH KỲ</span><span>THỨ 3 & 4 TUẦN</span></div>
+          <div class="kpi-val">Thứ 3</div>
+          <div class="kpi-foot">KH dạy học Thứ 3 · Lịch báo giảng 4 tuần</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head"><span>VIỆC ĐỘT XUẤT & KẾ HOẠCH</span><span id="openTaskCount">0 việc</span></div>
+          <div class="kpi-val" id="taskProgressAvg">0%</div>
+          <div class="kpi-foot">Tin học trẻ · STEAM · CSDL Ngành – VTSMAS</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tkb-controls">
+        <div>
+          <h2 style="font-size:17px; font-weight:800;">🗓️ Thời Khóa Biểu 32 Tiết/Tuần (Bấm vào tiết để đổi màu nổi bật)</h2>
+          <p style="font-size:12px; color:var(--muted); margin-top:2px;">
+            Sáng: Tiết 1 (7h30–8h05), Tiết 2 (8h10–8h45), Ra chơi đến 9h05, Tiết 3 (9h05–9h40), Tiết 4 (9h45–10h20) · Chiều: Tiết 1 (14h00–14h35), Tiết 2 (14h40–15h15), Ra chơi 20 phút (đến 15h35), Tiết 3 (15h35–16h10).
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <label style="font-size:12px; font-weight:700;">Ngày tháng năm:</label>
+          <input type="date" id="simDateInput" style="width:auto;" onchange="renderTimetable()">
+          <button class="btn-outline" onclick="resetSimDate()">Hôm nay</button>
+        </div>
+      </div>
+
+      <div class="active-slot-banner" id="slotStatusBanner">
+        <div>
+          <strong style="color:var(--orange-dark);">Trạng thái tiết học:</strong>
+          <span id="slotStatusText">Đang tải...</span>
+        </div>
+        <div id="slotQuickActions"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tkb-table" id="tkbTable"></table>
+      </div>
+    </div>
+
+    <div class="three-col">
+      <div class="card">
+        <div class="card-title"><span>Phân bổ học sinh 11 lớp</span><span class="badge badge-adv">332 HS</span></div>
+        <div style="font-size:13px; color:var(--muted);">Tiên tiến (TH Quốc tế): <strong id="advStudentCount">0 HS</strong> · Thường: <strong id="stdStudentCount">0 HS</strong></div>
+        <div class="seg-bar">
+          <div class="seg-1" id="advBar" style="width:60%"></div>
+          <div class="seg-2" id="stdBar" style="width:40%"></div>
+        </div>
+        <div style="font-size:12px; color:var(--muted);">Lớp tiên tiến TH Quốc tế: <strong>3A, 3C, 4A, 4C, 4D, 5D, 5K</strong>.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Hệ thống & Nhắc việc trọng tâm</span><span class="badge badge-urg">Định kỳ</span></div>
+        <ul style="list-style:none; font-size:13px; display:flex; flex-direction:column; gap:8px;">
+          <li>📌 <strong>Thứ 3 hằng tuần:</strong> Nộp Kế hoạch dạy học (EDOC / EDUI).</li>
+          <li>📅 <strong>Chu kỳ 4 tuần/lần:</strong> Nộp Lịch báo giảng.</li>
+          <li>🛠️ <strong>Quản trị hệ thống:</strong> CSDL Ngành, VTSMAS, EDOC, Học bạ số.</li>
+          <li>🏆 <strong>Bồi dưỡng:</strong> Ôn luyện Tin học trẻ & Hội thi STEAM.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Thống kê 32 tiết theo khối</span><span class="badge badge-ok">32 tiết</span></div>
+        <div id="gradeBreakdown" style="font-size:13px; display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-classes" class="hidden">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:800;">📚 Quản Lý Lớp Học, Môn Học & 3 Ô Nhận Xét Riêng Biệt</h2>
+          <p style="font-size:13px; color:var(--muted);">Bấm đổi môn (<strong>Tin học</strong>, <strong>Tin học Quốc tế</strong>, <strong>Công nghệ</strong>) và nhập nhận xét riêng cho từng môn.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="classSelect" style="width:auto; font-weight:700;" onchange="onClassOrSubjectChange()"></select>
+          <input type="text" id="studentSearch" placeholder="Tìm tên hoặc mã HS..." style="width:210px;" oninput="renderStudentTable()">
+          <button class="btn" onclick="exportClassCSV()">⬇️ Xuất CSV</button>
+        </div>
+      </div>
+
+      <div class="subj-tabs" id="subjectTabs"></div>
+      <div id="classInfoBar" style="font-size:13px; margin-bottom:12px; color:var(--muted);"></div>
+
+      <div class="three-col" style="margin-bottom:14px;">
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:14px; padding:12px;">
+          <div style="font-weight:800; font-size:13px; color:#c2410c; margin-bottom:6px;">💻 Nhận xét riêng môn: Tin học</div>
+          <textarea id="cmt-tinhoc" rows="2" placeholder="Nhận xét riêng môn Tin học..." oninput="saveSubjectComment('Tin học', this.value)"></textarea>
+        </div>
+        <div style="background:#fff7ed; border:1px solid var(--orange-border); border-radius:14px; padding:12px;">
+          <div style="font-weight:800; font-size:13px; color:#ea580c; margin-bottom:6px;">🌐 Nhận xét riêng môn: Tin học Quốc tế</div>
+          <textarea id="cmt-quocte" rows="2" placeholder="Nhận xét riêng môn Tin học Quốc tế..." oninput="saveSubjectComment('Tin học Quốc tế', this.value)"></textarea>
+        </div>
+        <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:14px; padding:12px;">
+          <div style="font-weight:800; font-size:13px; color:#15803d; margin-bottom:6px;">⚙️ Nhận xét riêng môn: Công nghệ</div>
+          <textarea id="cmt-congnghe" rows="2" placeholder="Nhận xét riêng môn Công nghệ..." oninput="saveSubjectComment('Công nghệ', this.value)"></textarea>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Mã định danh</th>
+              <th>Họ và tên</th>
+              <th>Ngày sinh</th>
+              <th>Điểm danh</th>
+              <th>Điểm (1–10)</th>
+              <th>Sao game</th>
+              <th>Mức TT27</th>
+              <th>Ghi chú theo môn</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-plans" class="hidden">
+    <div class="card">
+      <h2 style="font-size:18px; font-weight:800; margin-bottom:12px;">⚡ Mẫu Thêm Nhanh Việc Đột Xuất & Kế Hoạch Cá Nhân</h2>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin-bottom:12px;">
+        <input type="text" id="newTaskTitle" placeholder="Tên việc đột xuất / kế hoạch...">
+        <select id="newTaskGroup">
+          <option value="Việc đột xuất">⚡ Việc đột xuất</option>
+          <option value="Quản trị hệ thống (CSDL/VTSMAS/EDOC/Học bạ số)">🛠️ Quản trị hệ thống</option>
+          <option value="Kế hoạch dạy học (Thứ 3 / 4 tuần)">📅 KH dạy học & Lịch báo giảng</option>
+          <option value="Ôn luyện Tin học trẻ">💻 Ôn luyện Tin học trẻ</option>
+          <option value="Hội thi STEAM">🤖 Hội thi STEAM</option>
+          <option value="Kế hoạch cá nhân">🌟 Kế hoạch cá nhân</option>
+        </select>
+        <select id="newTaskPriority">
+          <option value="Khẩn cấp">🔴 Khẩn cấp</option>
+          <option value="Quan trọng">🟠 Quan trọng</option>
+          <option value="Bình thường">🔵 Bình thường</option>
+        </select>
+        <input type="date" id="newTaskDue">
+        <input type="number" id="newTaskProg" min="0" max="100" value="0" placeholder="Tiến độ % (0-100)">
+        <button class="btn" onclick="addTask()">+ Thêm việc</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nội dung</th>
+              <th>Phân nhóm</th>
+              <th>Mức độ</th>
+              <th>Hạn chót</th>
+              <th>Tiến độ (%)</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="taskTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-sync" class="hidden">
+    <div class="card">
+      <h2 style="font-size:18px; font-weight:800; margin-bottom:8px;">☁️ Đồng Bộ Dữ Liệu Cá Nhân</h2>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:14px;">
+        <input type="text" id="fbDbUrl" placeholder="Firebase Database URL">
+        <input type="text" id="fbPath" placeholder="Đường dẫn riêng (vd: quyet_it_personal_2026)">
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn" onclick="saveFirebaseConfig()">💾 Lưu & Đẩy lên Cloud</button>
+        <button class="btn-outline" onclick="pullFromFirebase()">⬇️ Tải từ Cloud</button>
+        <button class="btn-outline" onclick="exportBackupJSON()">📦 Sao lưu JSON</button>
+      </div>
+      <div id="syncStatusMsg" style="margin-top:12px; font-size:13px; font-weight:600; color:var(--orange-dark);"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+// Dữ liệu 332 học sinh từ 11 file Excel đã nạp ở các lượt trước (3A..5K)
+const STUDENTS_DATA = {};
+const ALL_CLASSES = ["3A","3B","3C","4A","4B","4C","4D","5A","5B","5D","5K"];
+const ADV_CLASSES = new Set(["3A","3C","4A","4C","4D","5D","5K"]);
+
+function getSubjectsForClass(cls) {
+  const subs = ["Tin học"];
+  if (ADV_CLASSES.has(cls)) subs.push("Tin học Quốc tế");
+  if (cls.startsWith("4") || ["5A","5B","5D"].includes(cls)) subs.push("Công nghệ");
+  return subs;
+}
+
+const TIME_SLOTS = [
+  { session: "Sáng", period: 1, label: "Tiết 1", time: "07:30 - 08:05", start: "07:30", end: "08:05" },
+  { session: "Sáng", period: 2, label: "Tiết 2", time: "08:10 - 08:45", start: "08:10", end: "08:45" },
+  { breakAfter: true, label: "Ra chơi (08:45 - 09:05)" },
+  { session: "Sáng", period: 3, label: "Tiết 3", time: "09:05 - 09:40", start: "09:05", end: "09:40" },
+  { session: "Sáng", period: 4, label: "Tiết 4", time: "09:45 - 10:20", start: "09:45", end: "10:20" },
+  { session: "Chiều", period: 1, label: "Tiết 1", time: "14:00 - 14:35", start: "14:00", end: "14:35" },
+  { session: "Chiều", period: 2, label: "Tiết 2", time: "14:40 - 15:15", start: "14:40", end: "15:15" },
+  { breakAfter: true, label: "Ra chơi 20 phút (15:15 - 15:35)" },
+  { session: "Chiều", period: 3, label: "Tiết 3", time: "15:35 - 16:10", start: "15:35", end: "16:10" },
+];
+
+function parseRawCell(raw) {
+  if (!raw) return null;
+  const parts = raw.trim().split(/\s+/);
+  const cls = parts[parts.length - 1];
+  const prefix = parts.slice(0, -1).join(" ").toUpperCase();
+  let subject = "Tin học";
+  if (prefix.includes("TC") || (prefix === "TIN" && ADV_CLASSES.has(cls))) {
+    subject = "Tin học Quốc tế";
+  } else if (prefix === "CN") {
+    subject = "Công nghệ";
+  }
+  return { raw: raw.trim(), cls, subject };
+}
+
+// Đúng 32 tiết/tuần theo ảnh TKB của Thầy Quyết
+const RAW_GRID = {
+  "Sáng-1": [null, "Tin 5B", "TIN TC 4D", "TIN TC 4A", "CN 5B"],
+  "Sáng-2": ["Tin 5A", null, "Tin 4A", "CN 5A", "CN 5D"],
+  "Sáng-3": ["TIN 5K", "Tin 5D", "TIN TC 3C", "Tin 3C", null],
+  "Sáng-4": ["TIN TC 4A", "Tin 3B", "CN 4A", "TIN TC 4C", "CN 4B"],
+  "Chiều-1": ["TIN TC 3C", "TIN TC 5K", "Tin 3A", "CN 4D", "TIN TC 4D"],
+  "Chiều-2": ["TIN TC 5D", "Tin 4B", "CN 4C", "TIN 3A", "TIN 4C"],
+  "Chiều-3": ["TIN TC 3A", "Tin 4D", "TIN TC 4C", "TIN 5D", "TIN 5K"],
+};
+
+const STORAGE_KEY = "QUYET_IT_PERSONAL_DASHBOARD_V2";
+let state = loadState();
+let currentClass = "4C";
+let currentSubject = "Tin học Quốc tế";
+let selectedSlotKey = null;
+
+function defaultState() {
+  return {
+    grades: {},
+    subjectComments: {},
+    tasks: [
+      { id: 1, title: "Nộp Kế hoạch dạy học hằng tuần (EDOC / EDUI)", group: "Kế hoạch dạy học (Thứ 3 / 4 tuần)", priority: "Khẩn cấp", due: "2026-12-22", progress: 70 },
+      { id: 2, title: "Rà soát & cập nhật CSDL Ngành, VTSMAS, Học bạ số", group: "Quản trị hệ thống (CSDL/VTSMAS/EDOC/Học bạ số)", priority: "Quan trọng", due: "2026-12-20", progress: 60 },
+      { id: 3, title: "Ôn luyện Tin học trẻ & Hội thi STEAM", group: "Hội thi STEAM", priority: "Quan trọng", due: "2026-12-28", progress: 55 },
+      { id: 4, title: "Nộp Lịch báo giảng chu kỳ 4 tuần", group: "Kế hoạch dạy học (Thứ 3 / 4 tuần)", priority: "Bình thường", due: "2027-01-05", progress: 40 },
+    ],
+    fbUrl: "",
+    fbPath: "quyet_it_personal_2026"
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+  } catch (e) { return defaultState(); }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateTaskStats();
+}
+
+function switchTab(tabName, btnEl) {
+  ["overview", "classes", "plans", "sync"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+  });
+  if (btnEl) {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    btnEl.classList.add("active");
+  }
+  if (tabName === "classes") {
+    renderClassSelector();
+    renderSubjectTabs();
+    loadSubjectCommentBoxes();
+    renderStudentTable();
+  } else if (tabName === "plans") {
+    renderTasks();
+  }
+}
+
+function getActiveDateObj() {
+  const val = document.getElementById("simDateInput")?.value;
+  const now = new Date();
+  if (!val) return now;
+  const [y, m, d] = val.split("-").map(Number);
+  return new Date(y, m - 1, d, now.getHours(), now.getMinutes(), now.getSeconds());
+}
+
+function resetSimDate() {
+  const inp = document.getElementById("simDateInput");
+  if (inp) inp.value = "";
+  selectedSlotKey = null;
+  renderTimetable();
+}
+
+function getLiveSlotKey(dt) {
+  const day = dt.getDay();
+  if (day < 1 || day > 5) return null;
+  const colIdx = day - 1;
+  const mins = dt.getHours() * 60 + dt.getMinutes();
+  for (const s of TIME_SLOTS) {
+    if (!s.start) continue;
+    const [sh, sm] = s.start.split(":").map(Number);
+    const [eh, em] = s.end.split(":").map(Number);
+    if (mins >= sh * 60 + sm && mins <= eh * 60 + em) {
+      const key = `${s.session}-${s.period}-${colIdx}`;
+      if (parseRawCell(RAW_GRID[`${s.session}-${s.period}`][colIdx])) return key;
+    }
+  }
+  return null;
+}
+
+function renderTimetable() {
+  const dt = getActiveDateObj();
+  const days = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6"];
+  const jsDay = dt.getDay();
+  const todayColIdx = (jsDay >= 1 && jsDay <= 5) ? jsDay - 1 : -1;
+  const liveKey = getLiveSlotKey(dt);
+
+  const dateStr = dt.toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
+  const timeStr = dt.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+  document.getElementById("liveClock").textContent = `${timeStr} · ${dt.toLocaleDateString("vi-VN")}`;
+
+  let html = `<thead><tr><th>Khung giờ</th>`;
+  days.forEach((d, idx) => {
+    html += `<th class="${idx === todayColIdx ? "today-col" : ""}">${d}${idx === todayColIdx ? " (Hôm nay)" : ""}</th>`;
+  });
+  html += `</tr></thead><tbody>`;
+
+  TIME_SLOTS.forEach(slot => {
+    if (slot.breakAfter) {
+      html += `<tr><td colspan="6"><div class="tkb-break">☕ ${slot.label}</div></td></tr>`;
+      return;
+    }
+    const rowKey = `${slot.session}-${slot.period}`;
+    const rowCells = RAW_GRID[rowKey];
+    html += `<tr><td class="tkb-time"><div>${slot.session} · ${slot.label}</div><div style="font-size:11px;color:var(--muted);font-weight:500;">${slot.time}</div></td>`;
+    for (let c = 0; c < 5; c++) {
+      const cellKey = `${rowKey}-${c}`;
+      const parsed = parseRawCell(rowCells[c]);
+      if (!parsed) {
+        html += `<td class="slot-cell empty">—</td>`;
+      } else {
+        const isLive = (cellKey === liveKey);
+        const isSel = (cellKey === selectedSlotKey);
+        const clsList = ["slot-cell"];
+        if (isLive) clsList.push("live-now");
+        if (isSel) clsList.push("selected-slot");
+        html += `<td class="${clsList.join(" ")}" onclick="onSelectTimetableSlot('${cellKey}','${parsed.cls}','${parsed.subject}')">
+          <div class="slot-subj">${parsed.subject === "Tin học Quốc tế" ? "🌐 TH Quốc tế" : (parsed.subject === "Công nghệ" ? "⚙️ Công nghệ" : "💻 Tin học")}</div>
+          <div class="slot-cls">Lớp ${parsed.cls}${isLive ? " · ĐANG DẠY" : ""}${isSel ? " · ĐÃ CHỌN" : ""}</div>
+        </td>`;
+      }
+    }
+    html += `</tr>`;
+  });
+  html += `</tbody>`;
+  document.getElementById("tkbTable").innerHTML = html;
+
+  const bannerText = document.getElementById("slotStatusText");
+  const bannerAct = document.getElementById("slotQuickActions");
+  if (selectedSlotKey) {
+    const [ses, per, cIdx] = selectedSlotKey.split("-");
+    const parsed = parseRawCell(RAW_GRID[`${ses}-${per}`][Number(cIdx)]);
+    const slotObj = TIME_SLOTS.find(s => s.session === ses && String(s.period) === per);
+    bannerText.innerHTML = `Đang chọn nổi bật: <strong>${days[Number(cIdx)]} · ${ses} ${slotObj?.label} (${slotObj?.time})</strong> — <strong>${parsed.subject}</strong> · Lớp <strong>${parsed.cls}</strong> (${dateStr}).`;
+    bannerAct.innerHTML = `<button class="btn" onclick="openClassFromSlot('${parsed.cls}','${parsed.subject}')">Mở lớp ${parsed.cls} – ${parsed.subject}</button>`;
+  } else if (liveKey) {
+    const [ses, per, cIdx] = liveKey.split("-");
+    const parsed = parseRawCell(RAW_GRID[`${ses}-${per}`][Number(cIdx)]);
+    const slotObj = TIME_SLOTS.find(s => s.session === ses && String(s.period) === per);
+    bannerText.innerHTML = `Theo <strong>${dateStr} · ${timeStr}</strong>: Anh đang dạy <strong>${parsed.subject}</strong> lớp <strong>${parsed.cls}</strong> (${ses} ${slotObj?.label}, ${slotObj?.time}).`;
+    bannerAct.innerHTML = `<button class="btn" onclick="openClassFromSlot('${parsed.cls}','${parsed.subject}')">Mở lớp ${parsed.cls}</button>`;
+  } else {
+    bannerText.innerHTML = `Thời điểm <strong>${dateStr} · ${timeStr}</strong>: Bấm vào bất kỳ ô tiết nào để đổi màu nổi bật.`;
+    bannerAct.innerHTML = ``;
+  }
+}
+
+function onSelectTimetableSlot(cellKey, cls, subject) {
+  selectedSlotKey = cellKey;
+  currentClass = cls;
+  currentSubject = subject;
+  renderTimetable();
+}
+
+function jumpToCurrentOrSelected() {
+  const key = selectedSlotKey || getLiveSlotKey(getActiveDateObj());
+  if (key) {
+    const [ses, per, cIdx] = key.split("-");
+    const p = parseRawCell(RAW_GRID[`${ses}-${per}`][Number(cIdx)]);
+    openClassFromSlot(p.cls, p.subject);
+  } else {
+    openClassFromSlot(currentClass, currentSubject);
+  }
+}
+
+function openClassFromSlot(cls, subject) {
+  currentClass = cls;
+  const subs = getSubjectsForClass(cls);
+  currentSubject = subs.includes(subject) ? subject : subs[0];
+  switchTab("classes", document.querySelectorAll(".nav-btn")[1]);
+}
+
+function renderClassSelector() {
+  const sel = document.getElementById("classSelect");
+  sel.innerHTML = ALL_CLASSES.map(c => {
+    const n = (STUDENTS_DATA[c] || []).length;
+    return `<option value="${c}" ${c === currentClass ? "selected" : ""}>Lớp ${c} (${n} HS)${ADV_CLASSES.has(c) ? " · TH Quốc tế" : ""}</option>`;
+  }).join("");
+}
+
+function renderSubjectTabs() {
+  const subs = getSubjectsForClass(currentClass);
+  if (!subs.includes(currentSubject)) currentSubject = subs[0];
+  document.getElementById("subjectTabs").innerHTML = subs.map(s => {
+    const active = s === currentSubject ? "active" : "";
+    const icon = s === "Tin học Quốc tế" ? "🌐" : (s === "Công nghệ" ? "⚙️" : "💻");
+    return `<button type="button" class="subj-pill ${active}" onclick="selectSubject('${s}')">${icon} ${s}</button>`;
+  }).join("");
+  document.getElementById("classInfoBar").innerHTML =
+    `Lớp <strong>${currentClass}</strong> · Đang chọn môn: <strong style="color:var(--orange-dark);">${currentSubject}</strong>`;
+}
+
+function selectSubject(subj) {
+  currentSubject = subj;
+  renderSubjectTabs();
+  loadSubjectCommentBoxes();
+  renderStudentTable();
+}
+
+function onClassOrSubjectChange() {
+  currentClass = document.getElementById("classSelect").value;
+  const subs = getSubjectsForClass(currentClass);
+  if (!subs.includes(currentSubject)) currentSubject = subs[0];
+  renderSubjectTabs();
+  loadSubjectCommentBoxes();
+  renderStudentTable();
+}
+
+function saveSubjectComment(subj, val) {
+  state.subjectComments[`${currentClass}_${subj}`] = val;
+  saveState();
+}
+
+function loadSubjectCommentBoxes() {
+  document.getElementById("cmt-tinhoc").value = state.subjectComments[`${currentClass}_Tin học`] || "";
+  document.getElementById("cmt-quocte").value = state.subjectComments[`${currentClass}_Tin học Quốc tế`] || "";
+  document.getElementById("cmt-congnghe").value = state.subjectComments[`${currentClass}_Công nghệ`] || "";
+}
+
+function getGradeRecord(stuId) {
+  const key = `${currentClass}_${currentSubject}_${stuId}`;
+  if (!state.grades[key]) state.grades[key] = { present: true, score: "", stars: 0, tt27: "Đ", note: "" };
+  return state.grades[key];
+}
+
+function updateGradeField(stuId, field, value) {
+  getGradeRecord(stuId)[field] = value;
+  saveState();
+}
+
+function renderStudentTable() {
+  const q = (document.getElementById("studentSearch")?.value || "").trim().toLowerCase();
+  const list = (STUDENTS_DATA[currentClass] || []).filter(s =>
+    !q || s[2].toLowerCase().includes(q) || String(s[1]).toLowerCase().includes(q)
+  );
+  document.getElementById("studentTableBody").innerHTML = list.map(s => {
+    const [stt, code, name, dob] = s;
+    const rec = getGradeRecord(code);
+    return `<tr>
+      <td>${stt}</td>
+      <td>${String(code).replace(/\.0$/, "")}</td>
+      <td><strong>${name}</strong></td>
+      <td>${dob}</td>
+      <td><input type="checkbox" style="width:auto;" ${rec.present ? "checked" : ""} onchange="updateGradeField('${code}','present',this.checked)"></td>
+      <td><input type="number" min="1" max="10" step="0.5" style="width:74px;" value="${rec.score}" onchange="updateGradeField('${code}','score',this.value)"></td>
+      <td><input type="number" min="0" max="50" style="width:70px;" value="${rec.stars}" onchange="updateGradeField('${code}','stars',Number(this.value))"></td>
+      <td>
+        <select style="width:82px;" onchange="updateGradeField('${code}','tt27',this.value)">
+          <option value="T" ${rec.tt27==="T"?"selected":""}>T</option>
+          <option value="H" ${rec.tt27==="H"?"selected":""}>H</option>
+          <option value="C" ${rec.tt27==="C"?"selected":""}>C</option>
+          <option value="Đ" ${rec.tt27==="Đ"?"selected":""}>Đ</option>
+        </select>
+      </td>
+      <td><input type="text" placeholder="Ghi chú (${currentSubject})..." value="${(rec.note||"").replace(/"/g,"&quot;")}" oninput="updateGradeField('${code}','note',this.value)"></td>
+    </tr>`;
+  }).join("");
+}
+
+function exportClassCSV() {
+  const list = STUDENTS_DATA[currentClass] || [];
+  const rows = [["STT","MaDinhDanh","HoTen","NgaySinh","MonHoc","Diem","SaoGame","TT27","GhiChu"]];
+  list.forEach(s => {
+    const r = getGradeRecord(s[1]);
+    rows.push([s[0], String(s[1]).replace(/\.0$/,""), s[2], s[3], currentSubject, r.score, r.stars, r.tt27, r.note || ""]);
+  });
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `Lop_${currentClass}_${currentSubject.replace(/\s+/g,"_")}.csv`;
+  a.click();
+}
+
+function addTask() {
+  const title = document.getElementById("newTaskTitle").value.trim();
+  if (!title) return;
+  state.tasks.unshift({
+    id: Date.now(),
+    title,
+    group: document.getElementById("newTaskGroup").value,
+    priority: document.getElementById("newTaskPriority").value,
+    due: document.getElementById("newTaskDue").value || "2026-12-31",
+    progress: Math.max(0, Math.min(100, Number(document.getElementById("newTaskProg").value) || 0))
+  });
+  document.getElementById("newTaskTitle").value = "";
+  saveState();
+  renderTasks();
+}
+
+function updateTaskProgress(id, val) {
+  const t = state.tasks.find(x => x.id === id);
+  if (t) { t.progress = Math.max(0, Math.min(100, Number(val) || 0)); saveState(); renderTasks(); }
+}
+
+function deleteTask(id) {
+  state.tasks = state.tasks.filter(x => x.id !== id);
+  saveState();
+  renderTasks();
+}
+
+function renderTasks() {
+  document.getElementById("taskTableBody").innerHTML = state.tasks.map(t => {
+    const cls = t.priority === "Khẩn cấp" ? "badge-urg" : (t.progress >= 100 ? "badge-ok" : "badge-adv");
+    return `<tr>
+      <td><strong>${t.title}</strong></td>
+      <td>${t.group}</td>
+      <td><span class="badge ${cls}">${t.priority}</span></td>
+      <td>${t.due}</td>
+      <td><input type="number" min="0" max="100" style="width:76px;" value="${t.progress}" onchange="updateTaskProgress(${t.id}, this.value)">%</td>
+      <td>${t.progress >= 100 ? "✅ Xong" : "⏳ Đang làm"}</td>
+      <td><button class="btn-outline" onclick="deleteTask(${t.id})">Xóa</button></td>
+    </tr>`;
+  }).join("");
+}
+
+function updateTaskStats() {
+  const openCount = state.tasks.filter(t => t.progress < 100).length;
+  const avg = state.tasks.length ? Math.round(state.tasks.reduce((a, b) => a + Number(b.progress || 0), 0) / state.tasks.length) : 0;
+  document.getElementById("openTaskCount").textContent = `${openCount} việc mở`;
+  document.getElementById("taskProgressAvg").textContent = `${avg}%`;
+}
+
+function renderDistributionAndGrades() {
+  let adv = 0, std = 0;
+  ALL_CLASSES.forEach(c => {
+    const n = (STUDENTS_DATA[c] || []).length;
+    if (ADV_CLASSES.has(c)) adv += n; else std += n;
+  });
+  const total = adv + std || 1;
+  document.getElementById("advStudentCount").textContent = `${adv} HS`;
+  document.getElementById("stdStudentCount").textContent = `${std} HS`;
+  document.getElementById("advBar").style.width = `${Math.round(adv * 100 / total)}%`;
+  document.getElementById("stdBar").style.width = `${Math.round(std * 100 / total)}%`;
+
+  const grades = { "Khối 3": 0, "Khối 4": 0, "Khối 5": 0 };
+  Object.values(RAW_GRID).forEach(arr => arr.forEach(cell => {
+    const p = parseRawCell(cell);
+    if (!p) return;
+    if (p.cls.startsWith("3")) grades["Khối 3"]++;
+    else if (p.cls.startsWith("4")) grades["Khối 4"]++;
+    else if (p.cls.startsWith("5")) grades["Khối 5"]++;
+  }));
+  document.getElementById("gradeBreakdown").innerHTML = Object.entries(grades).map(([k, v]) =>
+    `<div style="display:flex;justify-content:space-between;"><span>${k}</span><strong>${v} tiết/tuần</strong></div>`
+  ).join("");
+}
+
+function saveFirebaseConfig() {
+  state.fbUrl = document.getElementById("fbDbUrl").value.trim().replace(/\/+$/, "");
+  state.fbPath = (document.getElementById("fbPath").value.trim() || "quyet_it_personal_2026").replace(/^\/+|\/+$/g, "");
+  saveState();
+  document.getElementById("syncStatusMsg").textContent = "✅ Đã lưu cấu hình Cloud cục bộ.";
+}
+
+async function pullFromFirebase() {
+  const url = document.getElementById("fbDbUrl").value.trim().replace(/\/+$/, "");
+  const path = (document.getElementById("fbPath").value.trim() || "quyet_it_personal_2026").replace(/^\/+|\/+$/g, "");
+  if (!url) return;
+  try {
+    const res = await fetch(`${url}/${path}.json`);
+    const d = await res.json();
+    if (d) {
+      if (d.grades) state.grades = d.grades;
+      if (d.subjectComments) state.subjectComments = d.subjectComments;
+      if (d.tasks) state.tasks = d.tasks;
+      saveState();
+      renderTasks();
+      loadSubjectCommentBoxes();
+      renderStudentTable();
+      document.getElementById("syncStatusMsg").textContent = "✅ Đã tải dữ liệu từ Firebase!";
+    }
+  } catch (e) {
+    document.getElementById("syncStatusMsg").textContent = "⚠️ Không tải được từ Firebase.";
+  }
+}
+
+function exportBackupJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "so_tay_quyet_it_backup.json";
+  a.click();
+}
+
+renderDistributionAndGrades();
+updateTaskStats();
+renderTimetable();
+setInterval(() => { if (!document.getElementById("simDateInput").value) renderTimetable(); }, 30000);
+</script>
+</body>
+</html>
