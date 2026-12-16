@@ -2176,9 +2176,36 @@ function saveFirebaseConfig() {
   pushToFirebaseSilent(true);
 }
 
+
+function sanitizeFirebaseKey(rawKey, fallbackPrefix = "hs") {
+  const s = String(rawKey ?? "").replace(/\.0$/, "").trim().replace(/[$#\[\]/.]/g, "_");
+  return s || `${fallbackPrefix}_${Date.now()}`;
+}
+
 async function pushToFirebaseSilent(showMsg = false) {
   if (!state.fbUrl || !state.fbPath) return;
   try {
+    const cleanGrades = {};
+    Object.entries(state.grades || {}).forEach(([k, v]) => {
+      const ck = sanitizeFirebaseKey(k, "gr");
+      cleanGrades[ck] = v;
+    });
+    const cleanLogs = (state.assessmentLogs || []).map((item, idx) => ({
+      ...item,
+      id: sanitizeFirebaseKey(item.id, `log_${idx}`)
+    }));
+    const cleanStudents = {};
+    Object.entries(state.students || {}).forEach(([cls, rows]) => {
+      const cCls = sanitizeFirebaseKey(cls, "cls");
+      cleanStudents[cCls] = (rows || []).map((r, rIdx) => {
+        const copy = Array.isArray(r) ? [...r] : r;
+        if (Array.isArray(copy) && copy.length > 1) {
+          copy[1] = sanitizeFirebaseKey(copy[1], `id_${cCls}_${rIdx}`);
+        }
+        return copy;
+      });
+    });
+
     const res = await fetch(`${state.fbUrl}/${state.fbPath}.json`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -2186,10 +2213,10 @@ async function pushToFirebaseSilent(showMsg = false) {
         classes: state.classes,
         intlClasses: state.intlClasses,
         techClasses: state.techClasses,
-        students: state.students,
+        students: cleanStudents,
         grid: state.grid,
-        grades: state.grades,
-        assessmentLogs: state.assessmentLogs,
+        grades: cleanGrades,
+        assessmentLogs: cleanLogs,
         subjectComments: state.subjectComments,
         tasks: state.tasks,
         updatedAt: new Date().toISOString()
