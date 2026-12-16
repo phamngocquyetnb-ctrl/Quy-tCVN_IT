@@ -17,18 +17,45 @@
     --border: #e2e8f0;
     --blue: #2563eb;
     --green: #16a34a;
+    --green-soft: #dcfce7;
     --red: #dc2626;
+    --red-soft: #fee2e2;
     --radius: 18px;
     --shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding: 16px; }
+  body { background: var(--bg); color: var(--text); padding: 14px; }
   .container { max-width: 1380px; margin: 0 auto; }
 
+  /* Bell / Alert Banner */
+  .bell-banner {
+    background: linear-gradient(120deg, #fff7ed 0%, #ffedd5 100%);
+    border: 1.5px solid var(--orange); border-radius: 16px; padding: 12px 16px;
+    margin-bottom: 14px; box-shadow: 0 8px 24px rgba(249, 115, 22, 0.14);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .bell-banner.pre-class-alert {
+    background: linear-gradient(120deg, #fef2f2 0%, #fee2e2 100%);
+    border-color: var(--red); animation: pulseAlert 1.4s infinite;
+  }
+  @keyframes pulseAlert {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.28); }
+    50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.08); }
+  }
+  .bell-icon-btn {
+    background: #fff; border: 1px solid var(--orange-border);
+    border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 800;
+    color: var(--orange-dark); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .bell-count-badge {
+    background: var(--red); color: #fff; font-size: 11px; font-weight: 800;
+    padding: 2px 7px; border-radius: 999px;
+  }
+
   .topbar {
-    background: var(--card); border-radius: var(--radius); padding: 12px 20px;
+    background: var(--card); border-radius: var(--radius); padding: 12px 18px;
     box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center;
-    justify-content: space-between; gap: 12px; margin-bottom: 18px; border: 1px solid var(--border);
+    justify-content: space-between; gap: 12px; margin-bottom: 16px; border: 1px solid var(--border);
   }
   .brand { display: flex; align-items: center; gap: 12px; }
   .brand-badge {
@@ -42,7 +69,7 @@
   .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; }
   .nav-btn {
     border: 1px solid var(--border); background: #fff; color: var(--text);
-    padding: 8px 14px; border-radius: 11px; font-weight: 600; font-size: 13px; cursor: pointer;
+    padding: 8px 13px; border-radius: 11px; font-weight: 600; font-size: 13px; cursor: pointer;
     transition: 0.2s;
   }
   .nav-btn:hover { border-color: var(--orange); color: var(--orange-dark); }
@@ -56,53 +83,117 @@
   }
 
   .card {
-    background: var(--card); border-radius: var(--radius); padding: 20px;
-    box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 18px;
+    background: var(--card); border-radius: var(--radius); padding: 18px;
+    box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px;
   }
-  .hero-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .hero-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-bottom: 16px; }
   .hero-banner {
     background: linear-gradient(125deg, #fff7ed 0%, #ffffff 55%, #ffedd5 100%);
-    border: 1px solid var(--orange-border); border-radius: var(--radius); padding: 22px;
+    border: 1px solid var(--orange-border); border-radius: var(--radius); padding: 20px;
     display: flex; flex-direction: column; justify-content: space-between; gap: 14px; box-shadow: var(--shadow);
   }
-  .hero-banner h1 { font-size: 22px; font-weight: 800; color: var(--text); }
+  .hero-banner h1 { font-size: 21px; font-weight: 800; color: var(--text); }
   .hero-banner p { color: var(--muted); font-size: 14px; line-height: 1.5; }
-  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .kpi-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 16px;
     padding: 14px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
   }
   .kpi-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); font-weight: 600; }
-  .kpi-val { font-size: 24px; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
+  .kpi-val { font-size: 23px; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
   .kpi-foot { font-size: 11px; color: var(--orange-dark); font-weight: 600; }
 
-  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+  .four-col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
   .card-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
 
   .btn {
-    background: var(--orange); color: #fff; border: none; padding: 9px 15px;
+    background: var(--orange); color: #fff; border: none; padding: 9px 14px;
     border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.18s;
+    display: inline-flex; align-items: center; gap: 6px; justify-content: center;
   }
   .btn:hover { background: var(--orange-dark); }
+  .btn-green {
+    background: var(--green); color: #fff; border: none; padding: 9px 14px;
+    border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.18s;
+    display: inline-flex; align-items: center; gap: 6px; justify-content: center;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
+  }
+  .btn-green:hover { background: #15803d; }
+  .btn-blue {
+    background: var(--blue); color: #fff; border: none; padding: 9px 14px;
+    border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.18s;
+    display: inline-flex; align-items: center; gap: 6px; justify-content: center;
+  }
+  .btn-blue:hover { background: #1d4ed8; }
+  .btn-red {
+    background: var(--red); color: #fff; border: none; padding: 6px 10px;
+    border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .btn-red:hover { background: #b91c1c; }
   .btn-outline {
     background: #fff; color: var(--text); border: 1px solid var(--border);
-    padding: 8px 13px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer;
+    padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; justify-content: center;
   }
   .btn-outline:hover { border-color: var(--orange); color: var(--orange-dark); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
   input, select, textarea {
     width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px;
     font-size: 13px; background: #fff; color: var(--text);
   }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--orange); }
 
+  .status-choice-bar {
+    display: inline-flex; gap: 6px; align-items: center; background: #fff7ed;
+    border: 1.5px solid var(--orange); padding: 5px 8px; border-radius: 10px;
+  }
+  .status-pill-done {
+    background: var(--green); color: #fff; border: none; border-radius: 7px;
+    padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .status-pill-todo {
+    background: #fff; color: var(--orange-dark); border: 1px solid var(--orange);
+    border-radius: 7px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; z-index: 9999; max-width: 420px;
+    background: #0f172a; color: #fff; padding: 12px 16px; border-radius: 12px;
+    font-size: 13px; font-weight: 700; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+    border-left: 4px solid var(--orange); display: flex; align-items: center; gap: 10px;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  .toast.hidden { opacity: 0; pointer-events: none; transform: translateY(10px); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+    z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-card {
+    background: #fff; border-radius: 18px; width: 100%; max-width: 580px;
+    padding: 20px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); border: 1px solid var(--border);
+    max-height: 92vh; overflow-y: auto;
+  }
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+
   .seg-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; gap: 3px; margin: 12px 0; }
   .seg-1 { background: var(--orange); }
   .seg-2 { background: var(--blue); }
+  .seg-3 { background: var(--green); }
 
-  .tkb-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .tkb-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .active-slot-banner {
     background: var(--orange-soft); border: 1.5px solid var(--orange); border-radius: 14px;
-    padding: 12px 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 16px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
   }
   .session-header-row td {
     background: #fff7ed; color: #c2410c; font-weight: 800; font-size: 13px;
@@ -138,7 +229,6 @@
   .slot-subj { font-size: 12px; font-weight: 800; }
   .slot-cls { font-size: 11px; opacity: 0.92; margin-top: 2px; }
 
-  /* Modal / Editor box for Timetable slot editing */
   .editor-panel {
     background: #fff7ed; border: 1.5px solid var(--orange); border-radius: 14px;
     padding: 14px 16px; margin-bottom: 14px;
@@ -161,14 +251,45 @@
   .badge-urg { background: #fee2e2; color: #b91c1c; }
   .badge-ok { background: #dcfce7; color: #15803d; }
 
+  .save-bar {
+    background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 14px;
+    padding: 12px 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 10px;
+  }
+
+  .filter-box {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; margin-bottom: 14px;
+  }
+
   .hidden { display: none !important; }
   @media (max-width: 960px) {
-    .hero-grid, .three-col { grid-template-columns: 1fr; }
+    .hero-grid, .three-col, .four-col, .form-grid-2 { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 <div class="container">
+  <!-- BELL & DUE/PRE-CLASS ALERT BAR -->
+  <div id="appBellBanner" class="bell-banner">
+    <div style="display:flex; align-items:flex-start; gap:10px; flex:1; min-width:240px;">
+      <button class="bell-icon-btn" onclick="ringBellManually()">
+        <span>🔔</span>
+        <span>Chuông nhắc</span>
+        <span id="bellAlertCount" class="bell-count-badge">0</span>
+      </button>
+      <div style="font-size:13px; line-height:1.45;">
+        <div id="bellMainTitle" style="font-weight:800; color:var(--orange-dark);">Thông báo Sổ tay QUYẾT IT</div>
+        <div id="bellAlertList" style="color:var(--text); margin-top:2px;">Đang kiểm tra hạn công việc & lịch vào lớp...</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn-outline btn-sm" onclick="requestBrowserNotificationPermission()">📲 Bật thông báo điện thoại</button>
+      <button class="btn-outline btn-sm" onclick="dismissBellBanner()">Ẩn tạm</button>
+    </div>
+  </div>
+
+  <!-- TOPBAR -->
   <div class="topbar">
     <div class="brand">
       <div class="brand-badge">Q·IT</div>
@@ -179,8 +300,9 @@
     </div>
     <div class="nav-pills">
       <button class="nav-btn active" onclick="switchTab('overview', this)">Tổng quan & TKB</button>
-      <button class="nav-btn" onclick="switchTab('classes', this)">11 Lớp & 3 Môn (332 HS)</button>
+      <button class="nav-btn" onclick="switchTab('classes', this)">11 Lớp & 3 Môn (<span id="navTotalStudents">332</span> HS)</button>
       <button class="nav-btn" onclick="switchTab('plans', this)">Kế hoạch & Việc đột xuất</button>
+      <button class="nav-btn" onclick="switchTab('reports', this)">📊 Báo cáo & Thống kê</button>
       <button class="nav-btn" onclick="switchTab('sync', this)">Đồng bộ Cloud</button>
     </div>
     <div class="user-chip">
@@ -189,6 +311,7 @@
     </div>
   </div>
 
+  <!-- TAB 1: OVERVIEW & TIMETABLE -->
   <section id="tab-overview">
     <div class="hero-grid">
       <div class="hero-banner">
@@ -196,12 +319,13 @@
           <span class="badge badge-adv">DASHBOARD CÁ NHÂN · QUYẾT IT</span>
           <h1 style="margin-top:8px;">Chào Mr Quyết, hôm nay anh làm chủ nhịp dạy & kế hoạch!</h1>
           <p style="margin-top:6px;">
-            Theo dõi chuẩn <strong>32 tiết/tuần</strong> trên 11 lớp (<strong>332 học sinh</strong>), nhắc nộp Kế hoạch dạy học <strong>Thứ 3 hằng tuần</strong>, Lịch báo giảng <strong>4 tuần/lần</strong>, quản trị CSDL Ngành – VTSMAS – EDOC – Học bạ số, ôn luyện Tin học trẻ & Hội thi STEAM.
+            Theo dõi chuẩn <strong>32 tiết/tuần</strong> trên 11 lớp (<strong id="heroTotalStudents">332 học sinh</strong>), nhắc nộp Kế hoạch dạy học <strong>Thứ 3 hằng tuần</strong>, Lịch báo giảng <strong>4 tuần/lần</strong>, quản trị CSDL Ngành – VTSMAS – EDOC – Học bạ số, ôn luyện Tin học trẻ & Hội thi STEAM.
           </p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button class="btn" onclick="switchTab('plans', document.querySelectorAll('.nav-btn')[2])">+ Thêm việc đột xuất</button>
+          <button class="btn" onclick="openAddTaskModal()">+ Thêm việc đột xuất</button>
           <button class="btn-outline" onclick="jumpToCurrentOrSelected()">🎯 Mở tiết đang dạy / đã chọn</button>
+          <button class="btn-outline" onclick="switchTab('reports', document.querySelectorAll('.nav-btn')[3])">📊 Xem báo cáo thống kê</button>
         </div>
       </div>
 
@@ -212,9 +336,9 @@
           <div class="kpi-foot">T2: 6 · T3: 6 · T4: 7 · T5: 7 · T6: 6</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-head"><span>TỔNG HỌC SINH (11 LỚP)</span><span>332 HS</span></div>
-          <div class="kpi-val">332 HS</div>
-          <div class="kpi-foot">7 lớp tiên tiến TH Quốc tế · 4 lớp thường</div>
+          <div class="kpi-head"><span>TỔNG HỌC SINH (11 LỚP)</span><span id="kpiBadgeStudents">332 HS</span></div>
+          <div class="kpi-val" id="kpiTotalStudents">332 HS</div>
+          <div class="kpi-foot">Tự động cập nhật khi thêm / xóa HS</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-head"><span>NHẮC ĐỊNH KỲ</span><span>THỨ 3 & 4 TUẦN</span></div>
@@ -222,9 +346,9 @@
           <div class="kpi-foot">KH dạy học Thứ 3 · Lịch báo giảng 4 tuần</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-head"><span>VIỆC ĐỘT XUẤT & KẾ HOẠCH</span><span id="openTaskCount">0 việc</span></div>
+          <div class="kpi-head"><span>MỨC HOÀN THÀNH VIỆC</span><span id="openTaskCount">0 việc</span></div>
           <div class="kpi-val" id="taskProgressAvg">0%</div>
-          <div class="kpi-foot">Tin học trẻ · STEAM · CSDL Ngành – VTSMAS</div>
+          <div class="kpi-foot">Chạm vào việc để chọn Hoàn thành / Chưa</div>
         </div>
       </div>
     </div>
@@ -232,7 +356,7 @@
     <div class="card">
       <div class="tkb-controls">
         <div>
-          <h2 style="font-size:17px; font-weight:800;">🗓️ Thời Khóa Biểu 32 Tiết/Tuần (Chia Buổi Sáng – Chiều, Có Trống Tiết)</h2>
+          <h2 style="font-size:17px; font-weight:800;">🗓️ Thời Khóa Biểu 32 Tiết/Tuần (Cảnh Báo Trước Giờ Vào Lớp 2 Phút)</h2>
           <p style="font-size:12px; color:var(--muted); margin-top:2px;">
             Sáng: Tiết 1 (7h30–8h05), Tiết 2 (8h10–8h45), Ra chơi đến 9h05, Tiết 3 (9h05–9h40), Tiết 4 (9h45–10h20) · Chiều: Tiết 1 (14h00–14h35), Tiết 2 (14h40–15h15), Ra chơi 20 phút (đến 15h35), Tiết 3 (15h35–16h10).
           </p>
@@ -245,7 +369,6 @@
         </div>
       </div>
 
-      <!-- PANEL CHỦ ĐỘNG THAY ĐỔI TKB KHI NHÀ TRƯỜNG ĐIỀU CHỈNH -->
       <div id="tkbEditPanel" class="editor-panel hidden">
         <div style="font-weight:800; font-size:14px; color:var(--orange-dark); margin-bottom:10px;">
           ⚙️ Chỉnh sửa nhanh ô thời khóa biểu (hoặc bấm vào bất kỳ ô nào trên bảng để đổi nhanh)
@@ -297,7 +420,7 @@
             </select>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn" onclick="applyTkbSlotChange()">Lưu ô TKB</button>
+            <button class="btn-green" onclick="applyTkbSlotChange()">💾 Lưu ô TKB</button>
             <button class="btn-outline" onclick="resetDefaultTkb()">Khôi phục TKB</button>
           </div>
         </div>
@@ -318,7 +441,7 @@
 
     <div class="three-col">
       <div class="card">
-        <div class="card-title"><span>Phân bổ học sinh 11 lớp</span><span class="badge badge-adv">332 HS</span></div>
+        <div class="card-title"><span>Phân bổ học sinh 11 lớp</span><span class="badge badge-adv" id="distBadgeTotal">332 HS</span></div>
         <div style="font-size:13px; color:var(--muted);">Tiên tiến (TH Quốc tế): <strong id="advStudentCount">0 HS</strong> · Thường: <strong id="stdStudentCount">0 HS</strong></div>
         <div class="seg-bar">
           <div class="seg-1" id="advBar" style="width:60%"></div>
@@ -344,17 +467,22 @@
     </div>
   </section>
 
+  <!-- TAB 2: 11 CLASSES & 3 SUBJECTS -->
   <section id="tab-classes" class="hidden">
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
         <div>
-          <h2 style="font-size:18px; font-weight:800;">📚 Quản Lý Lớp Học, Môn Học & 3 Ô Nhận Xét Riêng Biệt</h2>
-          <p style="font-size:13px; color:var(--muted);">Môn <strong>Tin học Quốc tế</strong> chỉ hiển thị ở các lớp có tiết Tin học Quốc tế (<strong>3A, 3C, 4A, 4C, 4D, 5D, 5K</strong>).</p>
+          <h2 style="font-size:18px; font-weight:800;">📚 Quản Lý Lớp Học, Biến Động Học Sinh & Nhận Xét Theo Môn</h2>
+          <p style="font-size:13px; color:var(--muted);">Chọn <strong>Ngày nhận xét / đánh giá</strong> phía dưới để lưu mốc thời gian phục vụ xuất báo cáo theo tháng & theo khoảng thời gian.</p>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <label style="font-size:12px; font-weight:700;">Ngày nhận xét:</label>
+          <input type="date" id="assessmentDateInput" style="width:auto;" onchange="renderStudentTable()">
           <select id="classSelect" style="width:auto; font-weight:700;" onchange="onClassOrSubjectChange()"></select>
-          <input type="text" id="studentSearch" placeholder="Tìm tên hoặc mã HS..." style="width:210px;" oninput="renderStudentTable()">
-          <button class="btn" onclick="exportClassCSV()">⬇️ Xuất CSV</button>
+          <input type="text" id="studentSearch" placeholder="Tìm tên hoặc mã HS..." style="width:180px;" oninput="renderStudentTable()">
+          <button class="btn" onclick="openAddStudentModal()">+ Thêm HS</button>
+          <button class="btn-green" onclick="saveStudentAssessmentsExplicit()">💾 Lưu nhận xét & điểm</button>
+          <button class="btn-outline" onclick="exportClassCSV()">⬇️ Xuất CSV</button>
         </div>
       </div>
 
@@ -376,6 +504,16 @@
         </div>
       </div>
 
+      <div class="save-bar">
+        <span id="studentSaveStatus" style="font-size:13px; font-weight:600; color:#15803d;">
+          ✅ Sẵn sàng quản lý biến động học sinh, điểm số & nhận xét riêng theo môn.
+        </span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="openAddStudentModal()">+ Thêm HS biến động</button>
+          <button class="btn-green btn-sm" onclick="saveStudentAssessmentsExplicit()">💾 Lưu tất cả nhận xét lớp này</button>
+        </div>
+      </div>
+
       <div class="table-wrap">
         <table class="data-table">
           <thead>
@@ -388,7 +526,9 @@
               <th>Điểm (1–10)</th>
               <th>Sao game</th>
               <th>Mức TT27</th>
-              <th>Ghi chú theo môn</th>
+              <th>Nhận xét học sinh theo môn</th>
+              <th>Ngày nhận xét</th>
+              <th>Thao tác</th>
             </tr>
           </thead>
           <tbody id="studentTableBody"></tbody>
@@ -397,39 +537,38 @@
     </div>
   </section>
 
+  <!-- TAB 3: PLANS & SUDDEN TASKS -->
   <section id="tab-plans" class="hidden">
     <div class="card">
-      <h2 style="font-size:18px; font-weight:800; margin-bottom:12px;">⚡ Mẫu Thêm Nhanh Việc Đột Xuất & Kế Hoạch Cá Nhân</h2>
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin-bottom:12px;">
-        <input type="text" id="newTaskTitle" placeholder="Tên việc đột xuất / kế hoạch...">
-        <select id="newTaskGroup">
-          <option value="Việc đột xuất">⚡ Việc đột xuất</option>
-          <option value="Quản trị hệ thống (CSDL/VTSMAS/EDOC/Học bạ số)">🛠️ Quản trị hệ thống</option>
-          <option value="Kế hoạch dạy học (Thứ 3 / 4 tuần)">📅 KH dạy học & Lịch báo giảng</option>
-          <option value="Ôn luyện Tin học trẻ">💻 Ôn luyện Tin học trẻ</option>
-          <option value="Hội thi STEAM">🤖 Hội thi STEAM</option>
-          <option value="Kế hoạch cá nhân">🌟 Kế hoạch cá nhân</option>
-        </select>
-        <select id="newTaskPriority">
-          <option value="Khẩn cấp">🔴 Khẩn cấp</option>
-          <option value="Quan trọng">🟠 Quan trọng</option>
-          <option value="Bình thường">🔵 Bình thường</option>
-        </select>
-        <input type="date" id="newTaskDue">
-        <input type="number" id="newTaskProg" min="0" max="100" value="0" placeholder="Tiến độ % (0-100)">
-        <button class="btn" onclick="addTask()">+ Thêm việc</button>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:800;">⚡ Kế Hoạch Cá Nhân & Việc Đột Xuất</h2>
+          <p style="font-size:13px; color:var(--muted);"><strong>Chạm vào ô Trạng thái</strong> của bất kỳ công việc nào để chọn <strong>Hoàn thành</strong> hoặc <strong>Chưa hoàn thành</strong> — mức độ hoàn thành (%) sẽ tự cập nhật ngay.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn" onclick="openAddTaskModal()">+ Thêm việc mới</button>
+          <button class="btn-green" onclick="saveAllTasksExplicit()">💾 Lưu công việc</button>
+        </div>
+      </div>
+
+      <div id="taskSaveStatusBanner" class="save-bar">
+        <span id="taskSaveStatusText" style="font-size:13px; font-weight:600; color:#15803d;">
+          📋 Chạm vào trạng thái từng việc để chọn Hoàn thành / Chưa hoàn thành, rồi bấm "💾 Lưu công việc".
+        </span>
+        <button class="btn-green btn-sm" onclick="saveAllTasksExplicit()">💾 Lưu công việc</button>
       </div>
 
       <div class="table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Nội dung</th>
+              <th>Nội dung công việc</th>
               <th>Phân nhóm</th>
               <th>Mức độ</th>
               <th>Hạn chót</th>
-              <th>Tiến độ (%)</th>
-              <th>Trạng thái</th>
+              <th>Mức hoàn thành (%)</th>
+              <th>Ghi chú</th>
+              <th>Trạng thái (Chạm để chọn)</th>
               <th>Thao tác</th>
             </tr>
           </thead>
@@ -439,27 +578,314 @@
     </div>
   </section>
 
+  <!-- TAB 4: BÁO CÁO & THỐNG KÊ (NEW) -->
+  <section id="tab-reports" class="hidden">
+    <!-- BỘ LỌC KHOẢNG THỜI GIAN BÁO CÁO CHUNG -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:800;">📊 Trung Tâm Báo Cáo & Thống Kê – QUYẾT IT</h2>
+          <p style="font-size:13px; color:var(--muted);">Chọn <strong>khoảng thời gian báo cáo</strong> hoặc <strong>lọc theo tháng</strong> để tổng hợp tình trạng công việc, nhận xét, đánh giá TT27 và điểm số học sinh.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-green" onclick="exportTaskReportCSV()">⬇️ Xuất báo cáo Công việc (Excel/CSV)</button>
+          <button class="btn-blue" onclick="exportStudentReportCSV()">⬇️ Xuất báo cáo Học sinh (Excel/CSV)</button>
+        </div>
+      </div>
+
+      <div class="filter-box">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:10px; align-items:end;">
+          <div>
+            <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Chế độ lọc thời gian</label>
+            <select id="rptMode" onchange="onReportFilterModeChange()">
+              <option value="range">Theo khoảng thời gian (Từ ngày – Đến ngày)</option>
+              <option value="month">Theo tháng cụ thể</option>
+              <option value="all">Toàn bộ thời gian</option>
+            </select>
+          </div>
+          <div id="rptMonthWrap" class="hidden">
+            <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Chọn tháng báo cáo</label>
+            <input type="month" id="rptMonth" onchange="renderReports()">
+          </div>
+          <div id="rptFromWrap">
+            <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Từ ngày</label>
+            <input type="date" id="rptFromDate" onchange="renderReports()">
+          </div>
+          <div id="rptToWrap">
+            <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Đến ngày</label>
+            <input type="date" id="rptToDate" onchange="renderReports()">
+          </div>
+          <div>
+            <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Lọc lớp (Báo cáo HS)</label>
+            <select id="rptClassFilter" onchange="renderReports()">
+              <option value="ALL">Tất cả 11 lớp</option>
+              <option value="3A">Lớp 3A</option><option value="3B">Lớp 3B</option><option value="3C">Lớp 3C</option>
+              <option value="4A">Lớp 4A</option><option value="4B">Lớp 4B</option><option value="4C">Lớp 4C</option><option value="4D">Lớp 4D</option>
+              <option value="5A">Lớp 5A</option><option value="5B">Lớp 5B</option><option value="5D">Lớp 5D</option><option value="5K">Lớp 5K</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Lọc môn học</label>
+            <select id="rptSubjFilter" onchange="renderReports()">
+              <option value="ALL">Tất cả 3 môn</option>
+              <option value="Tin học">Tin học</option>
+              <option value="Tin học Quốc tế">Tin học Quốc tế</option>
+              <option value="Công nghệ">Công nghệ</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Tình trạng công việc</label>
+            <select id="rptTaskStatusFilter" onchange="renderReports()">
+              <option value="ALL">Tất cả tình trạng</option>
+              <option value="DONE">✅ Đã hoàn thành</option>
+              <option value="TODO">⏳ Chưa hoàn thành</option>
+              <option value="OVERDUE">🚨 Quá hạn chưa xong</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI THỐNG KÊ NHANH TRONG KHOẢNG THỜI GIAN -->
+      <div class="four-col">
+        <div class="kpi-card">
+          <div class="kpi-head"><span>CÔNG VIỆC TRONG KỲ</span><span id="rptTaskRateBadge">0%</span></div>
+          <div class="kpi-val" id="rptTaskTotalVal">0 việc</div>
+          <div class="kpi-foot" id="rptTaskSplitFoot">Hoàn thành: 0 · Chưa xong: 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head"><span>LƯỢT NHẬN XÉT / ĐIỂM HS</span><span id="rptSubjBadge">3 môn</span></div>
+          <div class="kpi-val" id="rptStuRecordsVal">0 lượt</div>
+          <div class="kpi-foot" id="rptStuScoreAvgFoot">Điểm TB: -- · Có nhận xét: 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head"><span>ĐÁNH GIÁ THÔNG TƯ 27</span><span>T / H / Đ / C</span></div>
+          <div class="kpi-val" id="rptTt27SummaryVal">T: 0 · H: 0</div>
+          <div class="kpi-foot" id="rptTt27SubFoot">Đ: 0 · C: 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head"><span>THỜI ĐIỂM NHẬN XÉT</span><span>THEO THÁNG</span></div>
+          <div class="kpi-val" id="rptMonthCountVal">0 tháng</div>
+          <div class="kpi-foot" id="rptLatestDateFoot">Gần nhất: Chưa có dữ liệu</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN 1: BÁO CÁO TÌNH TRẠNG CÔNG VIỆC -->
+    <div class="card">
+      <div class="card-title">
+        <span>📋 1. Báo Cáo Tình Trạng Công Việc & Kế Hoạch Cá Nhân</span>
+        <button class="btn-green btn-sm" onclick="exportTaskReportCSV()">⬇️ Xuất CSV Công việc</button>
+      </div>
+      <div class="seg-bar">
+        <div class="seg-3" id="rptTaskDoneBar" style="width:50%"></div>
+        <div class="seg-1" id="rptTaskTodoBar" style="width:50%"></div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Nội dung công việc</th>
+              <th>Phân nhóm</th>
+              <th>Mức độ</th>
+              <th>Hạn chót</th>
+              <th>Mức hoàn thành</th>
+              <th>Tình trạng</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody id="rptTaskTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PHẦN 2: THỐNG KÊ HỌC SINH THEO THÁNG & THEO THỜI ĐIỂM NHẬN XÉT -->
+    <div class="card">
+      <div class="card-title">
+        <span>📅 2. Thống Kê Nhận Xét, Đánh Giá & Điểm Học Sinh Theo Tháng / Thời Điểm</span>
+        <span class="badge badge-adv" id="rptMonthlyGroupBadge">Tổng hợp theo tháng</span>
+      </div>
+      <div class="table-wrap" style="margin-bottom:16px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tháng / Kỳ</th>
+              <th>Số lượt HS được đánh giá</th>
+              <th>Số lượt có lời nhận xét</th>
+              <th>Điểm trung bình (1–10)</th>
+              <th>Tổng sao game</th>
+              <th>Mức T (Hoàn thành tốt)</th>
+              <th>Mức H (Hoàn thành)</th>
+              <th>Mức C (Chưa hoàn thành)</th>
+            </tr>
+          </thead>
+          <tbody id="rptMonthlySummaryBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card-title">
+        <span>🎓 3. Chi Tiết Nhận Xét, Đánh Giá & Điểm Học Sinh (Theo Thời Điểm Nhận Xét)</span>
+        <button class="btn-blue btn-sm" onclick="exportStudentReportCSV()">⬇️ Xuất CSV Học sinh</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Thời điểm nhận xét</th>
+              <th>Tháng</th>
+              <th>Lớp</th>
+              <th>Môn học</th>
+              <th>Họ và tên HS</th>
+              <th>Điểm (1–10)</th>
+              <th>Sao game</th>
+              <th>Mức TT27</th>
+              <th>Nội dung nhận xét chi tiết</th>
+            </tr>
+          </thead>
+          <tbody id="rptStudentDetailBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: CLOUD SYNC -->
   <section id="tab-sync" class="hidden">
     <div class="card">
-      <h2 style="font-size:18px; font-weight:800; margin-bottom:8px;">☁️ Đồng Bộ Dữ Liệu Cá Nhân</h2>
+      <h2 style="font-size:18px; font-weight:800; margin-bottom:8px;">☁️ Đồng Bộ Dữ Liệu Cá Nhân (LocalStorage & Firebase Realtime DB)</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+        Mọi thay đổi về danh sách học sinh biến động, điểm số, thời điểm nhận xét theo môn, trạng thái công việc và kế hoạch đều lưu trên trình duyệt và có thể đồng bộ Firebase Realtime Database.
+      </p>
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:14px;">
-        <input type="text" id="fbDbUrl" placeholder="Firebase Database URL">
+        <input type="text" id="fbDbUrl" placeholder="Firebase Database URL (vd: https://xxx.firebaseio.com)">
         <input type="text" id="fbPath" placeholder="Đường dẫn riêng (vd: quyet_it_personal_2026)">
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn" onclick="saveFirebaseConfig()">💾 Lưu & Đẩy lên Cloud</button>
-        <button class="btn-outline" onclick="pullFromFirebase()">⬇️ Tải từ Cloud</button>
-        <button class="btn-outline" onclick="exportBackupJSON()">📦 Sao lưu JSON</button>
+        <button class="btn-green" onclick="saveFirebaseConfig()">💾 Lưu cấu hình & Đẩy dữ liệu lên Cloud</button>
+        <button class="btn-outline" onclick="pullFromFirebase()">⬇️ Tải dữ liệu từ Cloud</button>
+        <button class="btn-outline" onclick="exportBackupJSON()">📦 Tải file sao lưu (.json)</button>
       </div>
       <div id="syncStatusMsg" style="margin-top:12px; font-size:13px; font-weight:600; color:var(--orange-dark);"></div>
     </div>
   </section>
 </div>
 
+<!-- MODAL: THÊM HỌC SINH KHI CÓ BIẾN ĐỘNG -->
+<div id="studentModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeStudentModal()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="studentModalTitle" style="font-size:17px; font-weight:800;">➕ Thêm Học Sinh Biến Động</h3>
+      <button class="btn-outline btn-sm" onclick="closeStudentModal()">✕ Đóng</button>
+    </div>
+    <div class="form-group">
+      <label>Họ và tên học sinh *</label>
+      <input type="text" id="newStuName" placeholder="Ví dụ: Nguyễn Văn An">
+    </div>
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label>Mã định danh Bộ GD&ĐT</label>
+        <input type="text" id="newStuId" placeholder="Để trống nếu chưa có mã">
+      </div>
+      <div class="form-group">
+        <label>Ngày sinh</label>
+        <input type="text" id="newStuDob" placeholder="dd/mm/yyyy (vd: 15/05/2017)">
+      </div>
+    </div>
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label>Giới tính</label>
+        <select id="newStuGender">
+          <option value="Nam">Nam</option>
+          <option value="Nữ">Nữ</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>SĐT liên hệ</label>
+        <input type="text" id="newStuPhone" placeholder="Số điện thoại phụ huynh">
+      </div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+      <button class="btn-outline" onclick="closeStudentModal()">Hủy</button>
+      <button class="btn-green" onclick="addStudentToCurrentClass()">💾 Lưu học sinh vào lớp</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: THÊM / SỬA CÔNG VIỆC -->
+<div id="taskModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeTaskModal()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="taskModalTitle" style="font-size:17px; font-weight:800;">⚡ Thêm Việc Đột Xuất / Kế Hoạch Mới</h3>
+      <button class="btn-outline btn-sm" onclick="closeTaskModal()">✕ Đóng</button>
+    </div>
+
+    <input type="hidden" id="modalTaskId" value="">
+    <div class="form-group">
+      <label>Tên công việc / Nội dung cần làm *</label>
+      <input type="text" id="modalTaskTitleInput" placeholder="Ví dụ: Cập nhật dữ liệu Học bạ số khối 5, Họp tổ chuyên môn...">
+    </div>
+
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label>Phân nhóm công việc</label>
+        <select id="modalTaskGroup">
+          <option value="Việc đột xuất">⚡ Việc đột xuất</option>
+          <option value="Quản trị hệ thống (CSDL/VTSMAS/EDOC/Học bạ số)">🛠️ Quản trị hệ thống (CSDL/VTSMAS/EDOC/Học bạ số)</option>
+          <option value="Kế hoạch dạy học (Thứ 3 / 4 tuần)">📅 Kế hoạch dạy học (Thứ 3 / 4 tuần)</option>
+          <option value="Ôn luyện Tin học trẻ">💻 Ôn luyện Tin học trẻ</option>
+          <option value="Hội thi STEAM">🤖 Hội thi STEAM</option>
+          <option value="Kế hoạch cá nhân">🌟 Kế hoạch cá nhân</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mức độ ưu tiên</label>
+        <select id="modalTaskPriority">
+          <option value="Khẩn cấp">🔴 Khẩn cấp (Làm ngay)</option>
+          <option value="Quan trọng">🟠 Quan trọng (Trong tuần)</option>
+          <option value="Bình thường">🔵 Bình thường</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label>Hạn hoàn thành</label>
+        <input type="date" id="modalTaskDue">
+      </div>
+      <div class="form-group">
+        <label>Trạng thái ban đầu</label>
+        <select id="modalTaskStatusSelect" onchange="onModalStatusChange()">
+          <option value="todo">⏳ Chưa hoàn thành</option>
+          <option value="done">✅ Hoàn thành (100%)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Mức độ hoàn thành (%)</label>
+      <input type="number" id="modalTaskProg" min="0" max="100" value="0">
+    </div>
+
+    <div class="form-group">
+      <label>Ghi chú chi tiết / Đầu mối phối hợp</label>
+      <textarea id="modalTaskNote" rows="2" placeholder="Nhập ghi chú, link tài liệu hoặc người phối hợp (nếu có)..."></textarea>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+      <button class="btn-outline" onclick="closeTaskModal()">Hủy</button>
+      <button class="btn-green" onclick="saveTaskFromModal()">💾 Lưu công việc</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toastBox" class="toast hidden">
+  <span>🔔</span>
+  <span id="toastText">Đã lưu thành công!</span>
+</div>
+
 <script>
-const STUDENTS_DATA = {"3A": [[1, "7784269555.0", "Phạm Hà An", "02/11/2018", "Nữ", "363333737.0"], [2, "7584269330.0", "Lê Diệp Anh", "21/10/2018", "Nữ", "967967736.0"], [3, "7784222095.0", "Đồng Kim Ánh", "11/04/2018", "Nữ", "973709043.0"], [4, "7783996270.0", "Dương Gia Bảo", "29/07/2018", "Nam", "903554927.0"], [5, "7783989773.0", "Nguyễn Ngọc Linh Chi", "25/03/2018", "Nữ", "337270525.0"], [6, "7783989775.0", "Nguyễn Au Di", "19/06/2018", "Nam", "855596656.0"], [7, "7738162367.0", "Đỗ Ngọc Gia Hân", "15/07/2018", "Nữ", "369430715.0"], [8, "7738162376.0", "Trịnh Gia Hân", "22/02/2018", "Nữ", "987393862.0"], [9, "7783989781.0", "Lê Nguyễn Minh Hùng", "02/03/2018", "Nam", "908660592.0"], [10, "7784012924.0", "Trần Minh Huy", "16/10/2018", "Nam", "329658005.0"], [11, "7784128967.0", "Phạm Khánh Huyền", "13/02/2018", "Nữ", "963878345.0"], [12, "7782218456.0", "Nguyễn Bá Khải", "04/10/2018", "Nam", "394331869.0"], [13, "7783989782.0", "Bùi Minh Khang", "08/10/2018", "Nam", "389913521.0"], [14, "7784068353.0", "Ngô Lê Minh Khang", "12/09/2018", "Nam", "963531507.0"], [15, "7783989789.0", "Nguyễn Hoàng Long", "17/09/2018", "Nam", "914261435.0"], [16, "7783989791.0", "Trần Lê Minh", "13/08/2018", "Nam", "384615772.0"], [17, "7784269122.0", "Trần Bảo Nam", "27/04/2018", "Nam", "979378892.0"], [18, "7784012928.0", "Đỗ Kim Ngân", "08/09/2018", "Nữ", "386853549.0"], [19, "7784012930.0", "Nguyễn Ngọc Kim Ngân", "26/07/2018", "Nữ", "764289836.0"], [20, "7738173672.0", "Hà Thảo Nguyên", "31/07/2018", "Nữ", "949989799.0"], [21, "9484419622.0", "Tô Thanh Nhàn", "12/01/2018", "Nam", "907244256.0"], [22, "7771707390.0", "Nguyễn Hậu Nhiên", "18/07/2016", "Nam", "343948818.0"], [23, "7783989799.0", "Lưu Quang Phát", "01/05/2018", "Nam", "917790399.0"], [24, "5260401050.0", "Nguyễn Hoàng Phát", "08/08/2018", "Nam", "988456921.0"], [25, "7783989800.0", "Trương Nhã San", "21/06/2018", "Nữ", "988998872.0"], [26, "7784269792.0", "Phạm Thiên Thanh", "20/09/2018", "Nữ", "966533122.0"], [27, "7784268692.0", "Phan Võ Minh Thanh", "29/08/2018", "Nữ", "977128556.0"], [28, "7768107761.0", "Trần Thụy Thu Thảo", "09/06/2018", "Nữ", "966903479.0"], [29, "6083992252.0", "Lương Hoàng Bảo Thư", "04/04/2018", "Nữ", "393583877.0"], [30, "4983996285.0", "Bùi Thị Bảo Trâm", "18/07/2018", "Nữ", "964212082.0"], [31, "3783989801.0", "Bùi Minh Trí", "18/08/2018", "Nam", "387216752.0"], [32, "4983989803.0", "Văn Võ Minh Tuệ", "25/06/2018", "Nữ", "935753821.0"], [33, "4465912215.0", "Nguyễn Quang Tùng", "11/01/2018", "Nam", "917351222.0"], [34, "7784012947.0", "Nguyễn Vũ Như Ý", "06/02/2018", "Nữ", "977802598.0"], [35, "5478935939.0", "Lê Hoàng Bảo Ngọc", "30/12/2018", "Nữ", "989713763.0"]], "3B": [[1, "9184012910.0", "Phạm Mỹ Ái", "19/01/2018", "Nữ", "916788787.0"], [2, "7784129462.0", "Bùi Kiến An", "28/09/2018", "Nam", "326709532.0"], [3, "9283851674.0", "Đặng Trâm Anh", "10/08/2018", "Nữ", "988554521.0"], [4, "7784213520.0", "Nguyễn Hà Thế Anh", "03/12/2018", "Nam", "938436640.0"], [5, "4483996266.0", "Nguyễn Ngọc Kim Anh", "29/10/2018", "Nữ", "983690906.0"], [6, "8384129164.0", "Nguyễn Ngọc Kim Ánh", "15/11/2018", "Nữ", "988105759.0"], [7, "7783996271.0", "Ngô Bảo Châu", "13/09/2018", "Nữ", "399414015.0"], [8, "9483996272.0", "Nguyễn Thị Đông Đào", "25/12/2018", "Nữ", "337761749.0"], [9, "9183989778.0", "Trần Hoài Đô", "04/10/2018", "Nam", "816777772.0"], [10, "8984129592.0", "Nguyễn Bảo Hân", "07/12/2018", "Nữ", "908668082.0"], [11, "4270011187.0", "Phạm Trần Đăng Khoa", "01/03/2018", "Nam", "965438788.0"], [12, "9183996315.0", "Nguyễn Thiên Kim", "07/02/2018", "Nữ", "987730446.0"], [13, "7775916446.0", "Phạm Khánh Kỳ", "25/06/2018", "Nam", "908028129.0"], [14, "3865329128.0", "Nguyễn Thị Hà Linh", "19/06/2018", "Nữ", "332103386.0"], [15, "7784012927.0", "Phan Quang Minh", "05/08/2018", "Nam", "901678249.0"], [16, "7285343610.0", "Phạm Ngọc Hà My", "26/04/2018", "Nữ", "961146614.0"], [17, "3783398985.0", "Phan Trần Hà My", "26/02/2018", "Nữ", "367388041.0"], [18, "9178044181.0", "Lê Thành Nhân", "27/10/2016", "Nam", "857423036.0"], [19, "9184012933.0", "Phạm Phan Quỳnh Như", "07/05/2018", "Nữ", "967420144.0"], [20, "7784012935.0", "Nguyễn Hoàng Phát", "25/09/2018", "Nam", "857897575.0"], [21, "7760224746.0", "Trần Hữu Phú", "14/06/2018", "Nam", "343262234.0"], [22, "7777770842.0", "Lê Minh Phúc", "16/10/2017", "Nam", "398037035.0"], [23, "9675927855.0", "Trần Lê Phương Quỳnh", "29/03/2018", "Nữ", "853738678.0"], [24, "9384012937.0", "Huỳnh Thị Đan Thi", "13/11/2018", "Nữ", "326039077.0"], [25, "7751345778.0", "Nguyễn Dương Khánh Tiên", "08/10/2018", "Nữ", "948805530.0"], [26, "8784012940.0", "Đinh Thị Thanh Trà", "27/08/2018", "Nữ", "914613236.0"], [27, "3884012943.0", "Trịnh Anh Tuấn", "09/11/2018", "Nam", "327398128.0"], [28, "7738153458.0", "Ngô Võ Khánh Vy", "16/05/2018", "Nữ", "837764558.0"], [29, "9177770851.0", "Danh Thị Như Ý", "22/04/2017", "Nữ", "344944717.0"], [30, "9167886850.0", "Mã Ngọc Như Ý", "27/07/2014", "Nữ", "346940258.0"], [31, "6084214695.0", "Trịnh Lê Hải Yến", "11/10/2018", "Nữ", "862705344.0"], [32, "9185626119.0", "Danh Gia Hân", "06/01/2018", "Nữ", "948199172.0"], [33, "9294249803.0", "Ngô Huỳnh Bích Tiền", "24/08/2018", "Nữ", "812761617.0"]], "3C": [[1, "7783989134.0", "Lê Trúc Bảo An", "18/02/2018", "Nữ", "961764123.0"], [2, "4084221889.0", "Lê Thị Phương Anh", "21/05/2018", "Nữ", "973382320.0"], [3, "8383996268.0", "Nguyễn Hồ Nhựt Anh", "28/12/2018", "Nam", "984323900.0"], [4, "4483996267.0", "Nguyễn Phạm Phương Anh", "12/10/2018", "Nữ", "912482382.0"], [5, "4484070136.0", "Nguyễn Phạm Quỳnh Anh", "12/10/2018", "Nữ", "837208774.0"], [6, "7784211094.0", "Nguyễn Võ Trung Anh", "01/04/2018", "Nam", "918843990.0"], [7, "7784067895.0", "Nguyễn Phạm Thiên Ân", "28/01/2018", "Nam", "906675657.0"], [8, "7784129324.0", "Nguyễn Tri Ân", "12/05/2018", "Nam", "368146414.0"], [9, "4084063873.0", "Đinh Quang Hải", "11/07/2018", "Nam", "396178557.0"], [10, "7784213942.0", "Bùi Gia Huy", "08/07/2018", "Nam", "396999357.0"], [11, "7783996275.0", "Nguyễn Gia Hưng", "03/05/2018", "Nam", "934003737.0"], [12, "7784072127.0", "Nguyễn Cao Thiên Khôi", "06/11/2018", "Nam", "964951527.0"], [13, "7784221521.0", "Nguyễn Đình Minh Khôi", "20/02/2018", "Nam", "971879386.0"], [14, "7783996278.0", "Đoàn Nhật Minh", "26/11/2018", "Nam", "944001400.0"], [15, "6455946040.0", "Đỗ Trà My", "23/10/2017", "Nữ", "376169316.0"], [16, "8355074921.0", "Phan Huỳnh Diễm My", "10/06/2018", "Nữ", "938298829.0"], [17, "7768108242.0", "Thị Song Nga", "07/12/2018", "Nữ", "354179917.0"], [18, "7783989796.0", "Nguyễn Thu Ngân", "01/10/2018", "Nữ", "962224831.0"], [19, "7784070679.0", "Thạch Trương Bảo Ngân", "02/05/2018", "Nữ", "916688864.0"], [20, "7783989798.0", "Lê Tuấn Ngọc", "27/05/2018", "Nam", "967572801.0"], [21, "7783996279.0", "Đỗ Khôi Nguyên", "21/05/2018", "Nam", "842947077.0"], [22, "7760632502.0", "Nguyễn Thành Nhân", "17/10/2018", "Nam", "779431545.0"], [23, "9332348175.0", "Nguyễn Phi Phong", "07/01/2017", "Nam", "984156270.0"], [24, "9166420213.0", "Nguyễn Phạm Thiên Phú", "18/01/2018", "Nam", "934600557.0"], [25, "9268027350.0", "Trần Ngọc Lan Phương", "11/09/2018", "Nữ", "913918540.0"], [26, "7983996281.0", "Trương Thành Tâm", "22/03/2018", "Nam", "908367946.0"], [27, "7784012936.0", "Bùi Nhật Thành", "15/11/2018", "Nam", "373856770.0"], [28, "9384375121.0", "Huỳnh Phúc Thịnh", "30/10/2018", "Nam", "772135338.0"], [29, "9283996283.0", "Nguyễn Ngọc Anh Thơ", "11/04/2018", "Nữ", "868867134.0"], [30, "7783996284.0", "Phạm Nguyễn Đông Trà", "19/09/2018", "Nữ", "984222525.0"], [31, "7753300727.0", "Nguyễn Võ Quỳnh Trâm", "14/09/2018", "Nữ", "965017508.0"], [32, "7753565975.0", "Ngô Thanh Trúc", "25/11/2018", "Nữ", "969695670.0"]], "4A": [[1, "7777639392.0", "Lưu Phương Bảo Anh", "26/10/2017", "Nữ", "912120531.0"], [2, "7709386521.0", "Nguyễn Hiền Anh", "17/02/2017", "Nữ", "983093556.0"], [3, "7777772290.0", "Nguyễn Minh Anh", "16/08/2017", "Nữ", "948872773.0"], [4, "3877753830.0", "Trần Phạm Ngọc Ân", "02/04/2017", "Nữ", "975420042.0"], [5, "9277753826.0", "Nguyễn Ngọc Bảo Châu", "01/09/2017", "Nữ", "939508322.0"], [6, "9277753833.0", "Nguyễn Tiến Dũng", "27/10/2017", "Nam", "978673042.0"], [7, "7777770831.0", "Nguyễn Hoàng Duy", "05/04/2017", "Nam", "919890811.0"], [8, "7777770829.0", "Hoàng Trịnh Ánh Dương", "21/03/2017", "Nữ", "983984165.0"], [9, "7777753834.0", "Nguyễn Thành Đạt", "25/12/2017", "Nam", "965775587.0"], [10, "4077754229.0", "Phạm Quang Khân", "21/10/2017", "Nam", "379355907.0"], [11, "7750981282.0", "Đặng Bảo Lâm", "24/01/2017", "Nam", "974718981.0"], [12, "7777212482.0", "Lê Xích Long", "05/09/2017", "Nam", "945678571.0"], [13, "7777770838.0", "Nguyễn Nhật Minh", "01/01/2017", "Nam", "972246493.0"], [14, "9459329186.0", "Nguyễn Thị Đông Nghi", "27/07/2014", "Nữ", "337761749.0"], [15, "7732324000.0", "Đỗ Khánh Ngọc", "06/10/2017", "Nữ", "969890404.0"], [16, "8668087295.0", "Nguyễn Ngọc Thảo Nguyên", "02/01/2017", "Nữ", "932189422.0"], [17, "7731380905.0", "Phạm Phương Nhi", "04/10/2017", "Nữ", "979253530.0"], [18, "9377754542.0", "Trần Ngọc Nhi", "24/10/2017", "Nữ", "933268325.0"], [19, "9475790833.0", "Nguyễn Quỳnh Như", "03/06/2017", "Nữ", "932178033.0"], [20, "7777754241.0", "Bùi Gia Phú", "01/11/2017", "Nam", "964696044.0"], [21, "7777753852.0", "Nguyễn Thiên Phú", "10/03/2017", "Nam", "369232012.0"], [22, "7777770843.0", "Kim Gia Phúc", "22/01/2017", "Nam", "944700108.0"], [23, "7751019875.0", "Nguyễn Lê Hồng Phúc", "07/04/2017", "Nam", "972348778.0"], [24, "4077754243.0", "Tào Hồng Phúc", "09/10/2017", "Nam", "933415292.0"], [25, "7777754246.0", "Nguyễn Trọng Quý", "24/09/2017", "Nam", "989967657.0"], [26, "7750981258.0", "Hoàng Phương Thảo", "12/11/2017", "Nữ", "985999167.0"], [27, "3877753858.0", "Trần Phạm Phúc Thiên", "02/04/2017", "Nam", "975420042.0"], [28, "7731464437.0", "Lã Vinh Hoàng", "14/03/2017", "Nam", "395773202.0"]], "4B": [[1, "9277753832.0", "Phạm Gia Bảo", "17/07/2017", "Nam", "914141230.0"], [2, "7978270856.0", "Lê Văn Tuệ Cát", "27/10/2017", "Nữ", "909606605.0"], [3, "7751019867.0", "Phan Nhật Duy", "20/07/2017", "Nam", "986534588.0"], [4, "7777754225.0", "Bùi Duy Hải", "12/02/2017", "Nam", "989446112.0"], [5, "7777770833.0", "Nguyễn Phùng Hào", "10/07/2017", "Nam", "911770935.0"], [6, "7972551778.0", "Ngô Khã Hân", "24/12/2017", "Nữ", "972837990.0"], [7, "9477753838.0", "Ngô Mộc Hiền", "23/06/2017", "Nam", "704048587.0"], [8, "7777770835.0", "Lại Quang Huy", "26/10/2017", "Nam", "988097488.0"], [9, "7777754230.0", "Nguyễn Duy Khang", "29/07/2017", "Nam", "378202488.0"], [10, "9177770836.0", "Nguyễn Quốc Khánh", "12/10/2016", "Nam", "372258608.0"], [11, "5271888088.0", "Trần La Nhật Khôi", "09/12/2017", "Nam", "977713139.0"], [12, "9377770837.0", "Trần Lê Thiên Kim", "27/01/2017", "Nữ", "939005750.0"], [13, "7777754233.0", "Nguyễn Hoàng Gia Minh", "01/12/2017", "Nam", "918191985.0"], [14, "8763773606.0", "Trần Ái My", "07/03/2017", "Nữ", "329221343.0"], [15, "7777754234.0", "Võ Ngọc An Na", "25/10/2017", "Nữ", "972557992.0"], [16, "7777754235.0", "Kim Thị Nga", "02/06/2017", "Nữ", "974647265.0"], [17, "7777754237.0", "Lê Bảo Ngọc", "15/08/2017", "Nữ", "961343585.0"], [18, "7777754238.0", "Nguyễn Đại Nhân", "27/07/2017", "Nam", "327284443.0"], [19, "7771701597.0", "Trương Văn Thiện Nhân", "03/02/2016", "Nam", "857423036.0"], [20, "4278664336.0", "Lê An Nin", "28/08/2017", "Nam", "917784746.0"], [21, "7777754242.0", "Võ Minh Phúc", "06/01/2017", "Nam", "969886262.0"], [22, "7777754244.0", "Trần Bích Phương", "20/10/2017", "Nữ", "917077622.0"], [23, "7977753853.0", "Lê Bảo Sơn", "30/06/2014", "Nam", "901555243.0"], [24, "7777753859.0", "Hồ Kim Anh Thư", "27/09/2017", "Nữ", "346671375.0"], [25, "9182579532.0", "Lê Ngọc Trâm", "23/02/2017", "Nữ", "328214395.0"], [26, "9477753856.0", "Nguyễn Minh Tuyết", "27/03/2017", "Nữ", "975633347.0"], [27, "7762479903.0", "Nguyễn Ngọc Như Ý", "20/09/2016", "Nữ", "362136430.0"], [28, "7774946182.0", "Huỳnh Bảo Ngọc", "17/09/2017", "Nữ", "961195455.0"], [29, "7777753857.0", "Nguyễn Cát Tường", "17/12/2017", "Nữ", "906323640.0"]], "4C": [[1, "3677753828.0", "Lương Khánh An", "01/06/2017", "Nữ", "973421425.0"], [2, "4077639009.0", "Nguyễn Ngọc Châu Anh", "09/07/2017", "Nữ", "916571080.0"], [3, "7777770825.0", "Trương Tú Anh", "02/04/2017", "Nữ", "917121980.0"], [4, "7768749520.0", "Phạm Thái Thiên Ân", "27/03/2017", "Nam", "912810918.0"], [5, "7777753831.0", "Nguyễn Ngọc Bảo", "04/11/2017", "Nam", "965129234.0"], [6, "7777770830.0", "Lê Minh Duy", "12/06/2017", "Nam", "909110662.0"], [7, "4077753835.0", "Ngô Xuân Đạt", "01/09/2017", "Nam", "961570148.0"], [8, "7738162397.0", "Lê Hải Đăng", "26/05/2017", "Nam", "386955333.0"], [9, "7775886686.0", "Võ Trân Hảo", "16/10/2017", "Nữ", "913324618.0"], [10, "5277753836.0", "Thạch Ngọc Gia Hân", "01/01/2017", "Nữ", "937756413.0"], [11, "7738162418.0", "Trần Bảo Hân", "28/04/2016", "Nữ", "981879509.0"], [12, "7731380900.0", "Trịnh Ngọc Gia Hân", "25/09/2017", "Nữ", "979154515.0"], [13, "7750981280.0", "Nguyễn Dương Gia Huy", "29/04/2017", "Nam", "969633742.0"], [14, "7077753842.0", "Đinh Trọng Minh Khôi", "17/01/2017", "Nam", "338898098.0"], [15, "7777754231.0", "Nguyễn Anh Khôi", "01/01/2017", "Nam", "968617992.0"], [16, "7777754232.0", "Hoàng Hạnh Lâm", "20/07/2017", "Nữ", "977953418.0"], [17, "7738153481.0", "Nguyễn Minh Nhật", "04/12/2017", "Nam", "919093113.0"], [18, "7777754239.0", "Nguyễn Thị Yến Nhi", "18/12/2017", "Nữ", "965927622.0"], [19, "4077754240.0", "Nguyễn Ngọc An Nhiên", "09/05/2017", "Nữ", "379275862.0"], [20, "7778288059.0", "Phạm Hữu Phước", "23/05/2017", "Nam", "933084542.0"], [21, "7777770845.0", "Nguyễn Minh Tâm", "30/04/2017", "Nữ", "961132379.0"], [22, "7738153476.0", "Đinh Bảo Thanh", "21/11/2017", "Nữ", "967660998.0"], [23, "7738162410.0", "Võ Nguyễn Gia Thịnh", "15/03/2017", "Nam", "369135999.0"], [24, "7732324013.0", "Nguyễn Long Vũ", "15/12/2017", "Nam", "838221122.0"], [25, "7777770850.0", "Trương Thiên Vỹ", "09/04/2017", "Nam", "786762586.0"], [26, "7732348171.0", "Nguyễn Hoàng Hải Yến", "16/06/2017", "Nữ", "335701080.0"], [27, "7977638610.0", "Lê Thị Bảo An", "10/05/2017", "Nữ", "866149194.0"]], "4D": [[1, "4232323972.0", "Võ Huỳnh Anh", "11/08/2017", "Nam", "778504330.0"], [2, "7777770824.0", "Lâm Nguyễn Thiện Ân", "19/07/2017", "Nữ", "907060905.0"], [3, "7777771182.0", "Nguyễn Trịnh Bảo Bình", "27/02/2017", "Nữ", "974788096.0"], [4, "3877770827.0", "Phạm Văn Bình", "05/02/2017", "Nam", "979097069.0"], [5, "3877770828.0", "Lê Nguyễn Diệp Chi", "01/01/2017", "Nữ", "912608484.0"], [6, "7750981271.0", "Huỳnh Khánh Di", "05/08/2017", "Nữ", "772930495.0"], [7, "7731380903.0", "Nguyễn Đình Quốc Đạt", "21/09/2017", "Nam", "974451839.0"], [8, "7751019865.0", "Trần Quỳnh Giao", "24/09/2017", "Nữ", "336555986.0"], [9, "4077754227.0", "Trần Khánh Hòa", "22/07/2017", "Nữ", "979607638.0"], [10, "7777754228.0", "Nguyễn Thái Hoàng", "16/12/2017", "Nam", "966502633.0"], [11, "7777770834.0", "Đồng Đức Hùng", "03/06/2017", "Nam", "787838179.0"], [12, "7777753840.0", "Nguyễn Gia Khang", "24/11/2017", "Nam", "983047678.0"], [13, "7777753841.0", "Nguyễn Duy Khôi", "18/03/2017", "Nam", "399883861.0"], [14, "6677753843.0", "Nguyễn Gia Linh", "05/01/2017", "Nữ", "983050102.0"], [15, "9351681060.0", "Lâm Út Mãi", "12/05/2015", "Nam", "337319133.0"], [16, "6677753845.0", "Lê Nhất Nam", "11/12/2017", "Nam", "344477882.0"], [17, "9277753972.0", "Phương Khánh Nghĩa", "16/05/2017", "Nam", "932714504.0"], [18, "3677770839.0", "Nguyễn Anh Nhật", "12/10/2017", "Nam", "919769990.0"], [19, "177753849.0", "Nguyễn An Nhiên", "23/08/2017", "Nữ", "972490576.0"], [20, "7751019861.0", "Danh Đình Phước", "18/12/2017", "Nam", "378300998.0"], [21, "7750981276.0", "Trương Phước Sơn", "21/07/2017", "Nam", "984888899.0"], [22, "7709386518.0", "Vũ Bùi Mai Thảo", "25/02/2017", "Nữ", "982343412.0"], [23, "4077753860.0", "Nguyễn Viết Minh Triết", "23/02/2017", "Nam", "359643269.0"], [24, "6877753854.0", "Phạm Hoàng Tuấn Tú", "10/02/2017", "Nam", "966642841.0"], [25, "7777753855.0", "Phạm Anh Tuấn", "05/04/2017", "Nam", "332257697.0"], [26, "7709386540.0", "Bùi Dương Tú Uyên", "04/09/2017", "Nữ", "784221095.0"], [27, "7777770849.0", "Huỳnh Cát Tường Vy", "07/10/2017", "Nữ", "967611552.0"], [28, "4077754249.0", "Lương Thị Thanh Vân", "19/07/2017", "Nữ", "376568715.0"]], "5A": [[1, "9456787614.0", "Nguyễn Duy An", "15/06/2015", "Nam", "765870631.0"], [2, "7771677832.0", "Trương Trần Bảo An", "08/06/2016", "Nữ", "941872737.0"], [3, "9154206501.0", "Đỗ Thiên Ân", "16/10/2016", "Nam", "353416414.0"], [4, "7771328509.0", "Nguyễn Gia Bảo", "04/08/2016", "Nam", "335208451.0"], [5, "7771222501.0", "Phạm Lê Hoài Bảo", "05/01/2016", "Nam", "908362652.0"], [6, "8659514173.0", "Lương Nhật Duy", "16/04/2015", "Nam", "389722627.0"], [7, "7771223352.0", "Võ Trường Đan", "08/08/2016", "Nam", "388644050.0"], [8, "8290553686.0", "Nguyễn Thị Ngọc Hân", "06/03/2013", "Nữ", "357686744.0"], [9, "7731464440.0", "Nguyễn Ngọc Hiền", "29/12/2016", "Nữ", "961421014.0"], [10, "7771633909.0", "Nguyễn Trọng Huy Hoàng", "16/03/2016", "Nam", "966932902.0"], [11, "7753287527.0", "Ngô Ngọc Huy", "04/07/2016", "Nam", "961776370.0"], [12, "7771550561.0", "Lê Ngọc Huyền", "31/10/2016", "Nữ", "919889085.0"], [13, "8671551162.0", "Huỳnh Ngọc Khang", "04/12/2015", "Nam", "981150779.0"], [14, "7765459315.0", "Nguyễn Thị Hà My", "10/05/2015", "Nữ", "332807013.0"], [15, "5177855905.0", "Bùi Nguyễn Bảo Ngọc", "04/08/2015", "Nữ", "776658681.0"], [16, "7768226600.0", "NGUYỄN HÀ HỒNG NHUNG", "27/09/2016", "Nữ", "938436640.0"], [17, "6008520015.0", "Trần Võ Anh Nhựt", "15/08/2016", "Nam", "335350624.0"], [18, "7771614755.0", "Lê Hữu Phước", "16/06/2016", "Nam", "986488569.0"], [19, "7771671633.0", "Hồ Nguyễn Thành Tài", "16/04/2016", "Nam", "987100088.0"], [20, "7771706192.0", "Trần Bảo Thi", "19/12/2016", "Nữ", "961071218.0"], [21, "7761592457.0", "Huỳnh Thủy Tiên", "24/08/2015", "Nữ", "358294662.0"], [22, "7771673965.0", "Nguyễn Phùng Toàn", "30/11/2016", "Nam", "933284454.0"], [23, "7771674846.0", "Bùi Hồng Bảo Trân", "14/10/2016", "Nữ", "399662353.0"], [24, "7761335227.0", "Trần Bảo Trân", "22/02/2015", "Nữ", "855926150.0"], [25, "7750981306.0", "Nguyễn Minh Trí", "27/06/2016", "Nam", "966912096.0"], [26, "7753287529.0", "Mai Khánh Vy", "08/04/2016", "Nữ", "328220826.0"], [27, "7738162475.0", "Nguyễn Hồng Khánh Vy", "18/09/2015", "Nữ", "393437346.0"], [28, "7771626064.0", "Nguyễn Lê Quỳnh Vy", "13/01/2016", "Nữ", "945643904.0"], [29, "9174056317.0", "Lê Ngọc Giàu", "27/10/2015", "Nữ", "971425040.0"]], "5B": [[1, "7709756219.0", "Trần Tuấn Anh", "22/07/2016", "Nam", "944157393.0"], [2, "3771222802.0", "Trần Nguyên Bảo", "16/08/2016", "Nam", "336857885.0"], [3, "7771694621.0", "Trần Ngọc Cẩm", "28/06/2016", "Nữ", "827676700.0"], [4, "7771632043.0", "Phan Nguyễn Thành Đạt", "02/11/2016", "Nam", "906490449.0"], [5, "7771696362.0", "Phạm Hải Đăng", "14/06/2016", "Nam", "918535233.0"], [6, "7771697259.0", "Huỳnh Thị Tâm Đoan", "15/06/2016", "Nữ", "814829887.0"], [7, "7771329341.0", "Đặng Ngọc Hân", "19/09/2016", "Nữ", "389535469.0"], [8, "7771679141.0", "Bùi Thị Cẩm Hiền", "01/11/2016", "Nữ", "937994319.0"], [9, "7771680719.0", "Trần Huy Hoàng", "20/10/2015", "Nam", "795878719.0"], [10, "7738162429.0", "Đỗ Thị Ngọc Huyền", "13/10/2016", "Nữ", "327724172.0"], [11, "7771688245.0", "Lê Nguyễn Đăng Khoa", "01/01/2016", "Nam", "972798696.0"], [12, "7771552355.0", "Lương Anh Kiệt", "29/02/2016", "Nam", "772888429.0"], [13, "7768108343.0", "Đào Khánh Nam", "26/07/2016", "Nam", "387796756.0"], [14, "7708472013.0", "Nguyễn Đại Nam", "16/10/2016", "Nam", "336190164.0"], [15, "8972841776.0", "Lê Thị Khánh Ngân", "23/04/2016", "Nữ", "961003961.0"], [16, "7738162432.0", "Châu Lê Khánh Ngọc", "02/08/2016", "Nữ", "949603000.0"], [17, "7709530254.0", "Hoàng Bảo Ngọc", "13/11/2016", "Nữ", "982047051.0"], [18, "7771638057.0", "Nguyễn Lê Hồng Ngọc", "02/04/2016", "Nữ", "919371388.0"], [19, "3023946084.0", "Nguyễn Diệu Nhi", "28/05/2016", "Nữ", "372294309.0"], [20, "7732348125.0", "Huỳnh Nguyễn Yến Như", "18/11/2016", "Nữ", "398172187.0"], [21, "8962844811.0", "Võ Hoài Thanh", "08/06/2016", "Nam", "339149741.0"], [22, "9382907687.0", "Nguyễn Hoàng Thái Thịnh", "06/07/2016", "Nam", "981647393.0"], [23, "7771706815.0", "Lê Hồ Anh Thư", "05/07/2016", "Nữ", "937164192.0"], [24, "7771624008.0", "Quách Nhã Trúc", "02/10/2016", "Nữ", "981939695.0"], [25, "2769745123.0", "Nguyễn Việt Trung", "02/03/2016", "Nam", "946530792.0"], [26, "7762844789.0", "Hồ Nguyễn Nhã Uyên", "28/10/2016", "Nữ", "868982052.0"], [27, "7771627126.0", "Nguyễn Ngọc Tường Vy", "11/09/2016", "Nữ", "857897575.0"], [28, "7771779521.0", "Phạm Tường Lan Vy", "09/12/2016", "Nữ", "966604020.0"], [29, "9530827756.0", "Châu Ngọc Nhi", "23/08/2016", "Nữ", "782252990.0"]], "5D": [[1, "9272394139.0", "Lưu Thị Thảo An", "04/07/2016", "Nữ", "349968552.0"], [2, "7753404010.0", "Nguyễn Ngọc Kim Anh", "14/12/2016", "Nữ", "987807138.0"], [3, "7708487268.0", "Nguyễn Phan Anh", "03/03/2016", "Nam", "918963334.0"], [4, "7750981288.0", "Nguyễn Văn Thái Anh", "18/08/2016", "Nam", "386706303.0"], [5, "7771673009.0", "Nguyễn Minh Ánh", "03/03/2016", "Nữ", "963737319.0"], [6, "7709544089.0", "Trương Trần Thái Bảo", "13/09/2016", "Nam", "835696928.0"], [7, "7708472300.0", "Nguyễn Hà Linh Chi", "24/11/2016", "Nữ", "971013687.0"], [8, "8656545015.0", "Trần Huy Cường", "24/11/2016", "Nam", "913918540.0"], [9, "7762844815.0", "Nguyễn Võ Chí Dũng", "17/03/2016", "Nam", "942718957.0"], [10, "7708519798.0", "Trịnh Long Hải", "21/06/2016", "Nam", "396754369.0"], [11, "7750981305.0", "Trần Thị Ngọc Hân", "28/06/2016", "Nữ", "799904822.0"], [12, "7771550457.0", "Nguyễn Đức Huy", "04/11/2016", "Nam", "394062155.0"], [13, "7770808395.0", "Bùi Duy Khải", "06/10/2016", "Nam", "945724521.0"], [14, "7778029332.0", "La Nhật Khanh", "10/12/2016", "Nam", "964051807.0"], [15, "5262847378.0", "Võ Nguyễn Ngân Khánh", "23/05/2016", "Nữ", "982475536.0"], [16, "7771551777.0", "Kiều Trần Anh Khoa", "02/10/2016", "Nam", "982581840.0"], [17, "7771552178.0", "Nguyễn An Khôi", "22/05/2016", "Nam", "889676067.0"], [18, "7709557064.0", "Lê Tuệ Lâm", "14/04/2016", "Nữ", "933526866.0"], [19, "3638173755.0", "Lương Phương Khánh Linh", "06/02/2016", "Nữ", "347677688.0"], [20, "7708472310.0", "Phạm Hà My", "01/10/2016", "Nữ", "967085694.0"], [21, "7771613706.0", "Đồng Minh Nhân", "18/07/2016", "Nam", "859467053.0"], [22, "7771698287.0", "Nguyễn Thiện Nhân", "19/08/2016", "Nam", "886741131.0"], [23, "3134611836.0", "Lê Hoàng Linh Nhi", "29/07/2016", "Nữ", "965555119.0"], [24, "7771638535.0", "Trần Ngọc Nhung", "05/01/2016", "Nữ", "388673684.0"], [25, "7709544087.0", "Lý Trần Thiên Phúc", "05/08/2016", "Nam", "977246216.0"], [26, "7762844807.0", "Phạm Quốc Thái", "19/05/2016", "Nam", "925491391.0"], [27, "9474991035.0", "Lâm Thị Thanh Thảo", "17/02/2016", "Nữ", "333599168.0"], [28, "7753287535.0", "Đỗ Anh Nhất Thiên", "02/06/2016", "Nam", "935791189.0"]], "5K": [[1, "7753287531.0", "Lê Vũ Thúy An", "16/08/2016", "Nữ", "963048510.0"], [2, "7731464453.0", "Vũ Thành An", "13/10/2016", "Nam", "973695991.0"], [3, "7771222077.0", "Đinh Quang Anh", "01/01/2016", "Nam", "981098788.0"], [4, "7771678463.0", "Nguyễn Ngọc Thùy Anh", "25/01/2016", "Nữ", "337270525.0"], [5, "7771670670.0", "Trần Huỳnh Anh", "01/02/2016", "Nữ", "374494561.0"], [6, "7708472132.0", "Nguyễn Trần Nhật Ánh", "02/11/2016", "Nữ", "943144041.0"], [7, "7753287593.0", "Vũ Gia Bảo", "14/12/2016", "Nam", "888175678.0"], [8, "7771328331.0", "Trần Thị Ngọc Diệp", "29/09/2016", "Nữ", "912888540.0"], [9, "9438173814.0", "Nhâm Đức Trọng Dũng", "15/04/2015", "Nam", "797744177.0"], [10, "7709557055.0", "Thái Hoàng Bảo Đại", "01/03/2016", "Nam", "333551192.0"], [11, "7753287589.0", "Nguyễn Võ Minh Đăng", "26/01/2016", "Nam", "788369789.0"], [12, "8977855692.0", "Trần Nguyễn Nhựt Đăng", "19/11/2016", "Nam", "329603458.0"], [13, "7738173750.0", "Nguyễn Văn Tuấn Hoàng", "01/08/2016", "Nam", "964649391.0"], [14, "7771700816.0", "Đoàn Hữu Minh Khanh", "15/10/2016", "Nam", "834190007.0"], [15, "7771686632.0", "Phan Công Khanh", "13/03/2016", "Nam", "332909447.0"], [16, "3032348187.0", "Bùi Đức Gia Khánh", "16/07/2016", "Nam", "868382138.0"], [17, "7709557068.0", "Nguyễn Anh Khoa", "15/04/2016", "Nam", "979562772.0"], [18, "7709530250.0", "Đỗ Anh Khôi", "23/11/2016", "Nam", "973411090.0"], [19, "7750981287.0", "Đỗ Nguyên Khôi", "09/08/2016", "Nam", "901687004.0"], [20, "7771635794.0", "Phan Duy Khôi", "14/04/2016", "Nam", "984827057.0"], [21, "7709540219.0", "Vương Đình Bảo Khôi", "07/10/2016", "Nam", "368924122.0"], [22, "7708487275.0", "Đỗ Bình Minh", "01/08/2016", "Nam", "969409909.0"], [23, "7771637824.0", "Nguyễn Ngọc Hạnh Ngân", "07/02/2016", "Nữ", "855373576.0"], [24, "7759186037.0", "Dương Yến Ngọc", "29/01/2016", "Nữ", "903554927.0"], [25, "7750981297.0", "Phạm Lê Thảo Nguyên", "05/11/2016", "Nữ", "979515390.0"], [26, "7709557061.0", "Lê Hoàng Yến Nhi", "12/01/2016", "Nữ", "979092502.0"], [27, "7771640108.0", "Đặng Võ Trúc Quỳnh", "06/06/2016", "Nữ", "368277779.0"], [28, "3032348192.0", "Nguyễn Tiến Thành", "12/10/2016", "Nam", "988105826.0"], [29, "7771712594.0", "Đinh Lâm Thiên Thư", "06/10/2016", "Nữ", "963876743.0"], [30, "7709557090.0", "Nguyễn Trần Anh Thư", "24/08/2016", "Nữ", "914720367.0"], [31, "7771674340.0", "Võ Nguyễn Bảo Trâm", "06/02/2016", "Nữ", "379869229.0"], [32, "7750981291.0", "Nguyễn Văn Chí Trung", "03/06/2016", "Nam", "986808178.0"], [33, "7732348164.0", "Nguyễn Bảo Việt", "25/03/2016", "Nam", "987909106.0"], [34, "7738162421.0", "Lưu Quang Vinh", "21/01/2016", "Nam", "917790399.0"]]};
+const DEFAULT_STUDENTS_DATA = {"3A": [[1, "7784269555.0", "Phạm Hà An", "02/11/2018", "Nữ", "363333737.0"], [2, "7584269330.0", "Lê Diệp Anh", "21/10/2018", "Nữ", "967967736.0"], [3, "7784222095.0", "Đồng Kim Ánh", "11/04/2018", "Nữ", "973709043.0"], [4, "7783996270.0", "Dương Gia Bảo", "29/07/2018", "Nam", "903554927.0"], [5, "7783989773.0", "Nguyễn Ngọc Linh Chi", "25/03/2018", "Nữ", "337270525.0"], [6, "7783989775.0", "Nguyễn Au Di", "19/06/2018", "Nam", "855596656.0"], [7, "7738162367.0", "Đỗ Ngọc Gia Hân", "15/07/2018", "Nữ", "369430715.0"], [8, "7738162376.0", "Trịnh Gia Hân", "22/02/2018", "Nữ", "987393862.0"], [9, "7783989781.0", "Lê Nguyễn Minh Hùng", "02/03/2018", "Nam", "908660592.0"], [10, "7784012924.0", "Trần Minh Huy", "16/10/2018", "Nam", "329658005.0"], [11, "7784128967.0", "Phạm Khánh Huyền", "13/02/2018", "Nữ", "963878345.0"], [12, "7782218456.0", "Nguyễn Bá Khải", "04/10/2018", "Nam", "394331869.0"], [13, "7783989782.0", "Bùi Minh Khang", "08/10/2018", "Nam", "389913521.0"], [14, "7784068353.0", "Ngô Lê Minh Khang", "12/09/2018", "Nam", "963531507.0"], [15, "7783989789.0", "Nguyễn Hoàng Long", "17/09/2018", "Nam", "914261435.0"], [16, "7783989791.0", "Trần Lê Minh", "13/08/2018", "Nam", "384615772.0"], [17, "7784269122.0", "Trần Bảo Nam", "27/04/2018", "Nam", "979378892.0"], [18, "7784012928.0", "Đỗ Kim Ngân", "08/09/2018", "Nữ", "386853549.0"], [19, "7784012930.0", "Nguyễn Ngọc Kim Ngân", "26/07/2018", "Nữ", "764289836.0"], [20, "7738173672.0", "Hà Thảo Nguyên", "31/07/2018", "Nữ", "949989799.0"], [21, "9484419622.0", "Tô Thanh Nhàn", "12/01/2018", "Nam", "907244256.0"], [22, "7771707390.0", "Nguyễn Hậu Nhiên", "18/07/2016", "Nam", "343948818.0"], [23, "7783989799.0", "Lưu Quang Phát", "01/05/2018", "Nam", "917790399.0"], [24, "5260401050.0", "Nguyễn Hoàng Phát", "08/08/2018", "Nam", "988456921.0"], [25, "7783989800.0", "Trương Nhã San", "21/06/2018", "Nữ", "988998872.0"], [26, "7784269792.0", "Phạm Thiên Thanh", "20/09/2018", "Nữ", "966533122.0"], [27, "7784268692.0", "Phan Võ Minh Thanh", "29/08/2018", "Nữ", "977128556.0"], [28, "7768107761.0", "Trần Thụy Thu Thảo", "09/06/2018", "Nữ", "966903479.0"], [29, "6083992252.0", "Lương Hoàng Bảo Thư", "04/04/2018", "Nữ", "393583877.0"], [30, "4983996285.0", "Bùi Thị Bảo Trâm", "18/07/2018", "Nữ", "964212082.0"], [31, "3783989801.0", "Bùi Minh Trí", "18/08/2018", "Nam", "387216752.0"], [32, "4983989803.0", "Văn Võ Minh Tuệ", "25/06/2018", "Nữ", "935753821.0"], [33, "4465912215.0", "Nguyễn Quang Tùng", "11/01/2018", "Nam", "917351222.0"], [34, "7784012947.0", "Nguyễn Vũ Như Ý", "06/02/2018", "Nữ", "977802598.0"], [35, "5478935939.0", "Lê Hoàng Bảo Ngọc", "30/12/2018", "Nữ", "989713763.0"]], "3B": [[1, "9184012910.0", "Phạm Mỹ Ái", "19/01/2018", "Nữ", "916788787.0"], [2, "7784129462.0", "Bùi Kiến An", "28/09/2018", "Nam", "326709532.0"], [3, "9283851674.0", "Đặng Trâm Anh", "10/08/2018", "Nữ", "988554521.0"], [4, "7784213520.0", "Nguyễn Hà Thế Anh", "03/12/2018", "Nam", "938436640.0"], [5, "4483996266.0", "Nguyễn Ngọc Kim Anh", "29/10/2018", "Nữ", "983690906.0"], [6, "8384129164.0", "Nguyễn Ngọc Kim Ánh", "15/11/2018", "Nữ", "988105759.0"], [7, "7783996271.0", "Ngô Bảo Châu", "13/09/2018", "Nữ", "399414015.0"], [8, "9483996272.0", "Nguyễn Thị Đông Đào", "25/12/2018", "Nữ", "337761749.0"], [9, "9183989778.0", "Trần Hoài Đô", "04/10/2018", "Nam", "816777772.0"], [10, "8984129592.0", "Nguyễn Bảo Hân", "07/12/2018", "Nữ", "908668082.0"], [11, "4270011187.0", "Phạm Trần Đăng Khoa", "01/03/2018", "Nam", "965438788.0"], [12, "9183996315.0", "Nguyễn Thiên Kim", "07/02/2018", "Nữ", "987730446.0"], [13, "7775916446.0", "Phạm Khánh Kỳ", "25/06/2018", "Nam", "908028129.0"], [14, "3865329128.0", "Nguyễn Thị Hà Linh", "19/06/2018", "Nữ", "332103386.0"], [15, "7784012927.0", "Phan Quang Minh", "05/08/2018", "Nam", "901678249.0"], [16, "7285343610.0", "Phạm Ngọc Hà My", "26/04/2018", "Nữ", "961146614.0"], [17, "3783398985.0", "Phan Trần Hà My", "26/02/2018", "Nữ", "367388041.0"], [18, "9178044181.0", "Lê Thành Nhân", "27/10/2016", "Nam", "857423036.0"], [19, "9184012933.0", "Phạm Phan Quỳnh Như", "07/05/2018", "Nữ", "967420144.0"], [20, "7784012935.0", "Nguyễn Hoàng Phát", "25/09/2018", "Nam", "857897575.0"], [21, "7760224746.0", "Trần Hữu Phú", "14/06/2018", "Nam", "343262234.0"], [22, "7777770842.0", "Lê Minh Phúc", "16/10/2017", "Nam", "398037035.0"], [23, "9675927855.0", "Trần Lê Phương Quỳnh", "29/03/2018", "Nữ", "853738678.0"], [24, "9384012937.0", "Huỳnh Thị Đan Thi", "13/11/2018", "Nữ", "326039077.0"], [25, "7751345778.0", "Nguyễn Dương Khánh Tiên", "08/10/2018", "Nữ", "948805530.0"], [26, "8784012940.0", "Đinh Thị Thanh Trà", "27/08/2018", "Nữ", "914613236.0"], [27, "3884012943.0", "Trịnh Anh Tuấn", "09/11/2018", "Nam", "327398128.0"], [28, "7738153458.0", "Ngô Võ Khánh Vy", "16/05/2018", "Nữ", "837764558.0"], [29, "9177770851.0", "Danh Thị Như Ý", "22/04/2017", "Nữ", "344944717.0"], [30, "9167886850.0", "Mã Ngọc Như Ý", "27/07/2014", "Nữ", "346940258.0"], [31, "6084214695.0", "Trịnh Lê Hải Yến", "11/10/2018", "Nữ", "862705344.0"], [32, "9185626119.0", "Danh Gia Hân", "06/01/2018", "Nữ", "948199172.0"], [33, "9294249803.0", "Ngô Huỳnh Bích Tiền", "24/08/2018", "Nữ", "812761617.0"]], "3C": [[1, "7783989134.0", "Lê Trúc Bảo An", "18/02/2018", "Nữ", "961764123.0"], [2, "4084221889.0", "Lê Thị Phương Anh", "21/05/2018", "Nữ", "973382320.0"], [3, "8383996268.0", "Nguyễn Hồ Nhựt Anh", "28/12/2018", "Nam", "984323900.0"], [4, "4483996267.0", "Nguyễn Phạm Phương Anh", "12/10/2018", "Nữ", "912482382.0"], [5, "4484070136.0", "Nguyễn Phạm Quỳnh Anh", "12/10/2018", "Nữ", "837208774.0"], [6, "7784211094.0", "Nguyễn Võ Trung Anh", "01/04/2018", "Nam", "918843990.0"], [7, "7784067895.0", "Nguyễn Phạm Thiên Ân", "28/01/2018", "Nam", "906675657.0"], [8, "7784129324.0", "Nguyễn Tri Ân", "12/05/2018", "Nam", "368146414.0"], [9, "4084063873.0", "Đinh Quang Hải", "11/07/2018", "Nam", "396178557.0"], [10, "7784213942.0", "Bùi Gia Huy", "08/07/2018", "Nam", "396999357.0"], [11, "7783996275.0", "Nguyễn Gia Hưng", "03/05/2018", "Nam", "934003737.0"], [12, "7784072127.0", "Nguyễn Cao Thiên Khôi", "06/11/2018", "Nam", "964951527.0"], [13, "7784221521.0", "Nguyễn Đình Minh Khôi", "20/02/2018", "Nam", "971879386.0"], [14, "7783996278.0", "Đoàn Nhật Minh", "26/11/2018", "Nam", "944001400.0"], [15, "6455946040.0", "Đỗ Trà My", "23/10/2017", "Nữ", "376169316.0"], [16, "8355074921.0", "Phan Huỳnh Diễm My", "10/06/2018", "Nữ", "938298829.0"], [17, "7768108242.0", "Thị Song Nga", "07/12/2018", "Nữ", "354179917.0"], [18, "7783989796.0", "Nguyễn Thu Ngân", "01/10/2018", "Nữ", "962224831.0"], [19, "7784070679.0", "Thạch Trương Bảo Ngân", "02/05/2018", "Nữ", "916688864.0"], [20, "7783989798.0", "Lê Tuấn Ngọc", "27/05/2018", "Nam", "967572801.0"], [21, "7783996279.0", "Đỗ Khôi Nguyên", "21/05/2018", "Nam", "842947077.0"], [22, "7760632502.0", "Nguyễn Thành Nhân", "17/10/2018", "Nam", "779431545.0"], [23, "9332348175.0", "Nguyễn Phi Phong", "07/01/2017", "Nam", "984156270.0"], [24, "9166420213.0", "Nguyễn Phạm Thiên Phú", "18/01/2018", "Nam", "934600557.0"], [25, "9268027350.0", "Trần Ngọc Lan Phương", "11/09/2018", "Nữ", "913918540.0"], [26, "7983996281.0", "Trương Thành Tâm", "22/03/2018", "Nam", "908367946.0"], [27, "7784012936.0", "Bùi Nhật Thành", "15/11/2018", "Nam", "373856770.0"], [28, "9384375121.0", "Huỳnh Phúc Thịnh", "30/10/2018", "Nam", "772135338.0"], [29, "9283996283.0", "Nguyễn Ngọc Anh Thơ", "11/04/2018", "Nữ", "868867134.0"], [30, "7783996284.0", "Phạm Nguyễn Đông Trà", "19/09/2018", "Nữ", "984222525.0"], [31, "7753300727.0", "Nguyễn Võ Quỳnh Trâm", "14/09/2018", "Nữ", "965017508.0"], [32, "7753565975.0", "Ngô Thanh Trúc", "25/11/2018", "Nữ", "969695670.0"]], "4A": [[1, "7777639392.0", "Lưu Phương Bảo Anh", "26/10/2017", "Nữ", "912120531.0"], [2, "7709386521.0", "Nguyễn Hiền Anh", "17/02/2017", "Nữ", "983093556.0"], [3, "7777772290.0", "Nguyễn Minh Anh", "16/08/2017", "Nữ", "948872773.0"], [4, "3877753830.0", "Trần Phạm Ngọc Ân", "02/04/2017", "Nữ", "975420042.0"], [5, "9277753826.0", "Nguyễn Ngọc Bảo Châu", "01/09/2017", "Nữ", "939508322.0"], [6, "9277753833.0", "Nguyễn Tiến Dũng", "27/10/2017", "Nam", "978673042.0"], [7, "7777770831.0", "Nguyễn Hoàng Duy", "05/04/2017", "Nam", "919890811.0"], [8, "7777770829.0", "Hoàng Trịnh Ánh Dương", "21/03/2017", "Nữ", "983984165.0"], [9, "7777753834.0", "Nguyễn Thành Đạt", "25/12/2017", "Nam", "965775587.0"], [10, "4077754229.0", "Phạm Quang Khân", "21/10/2017", "Nam", "379355907.0"], [11, "7750981282.0", "Đặng Bảo Lâm", "24/01/2017", "Nam", "974718981.0"], [12, "7777212482.0", "Lê Xích Long", "05/09/2017", "Nam", "945678571.0"], [13, "7777770838.0", "Nguyễn Nhật Minh", "01/01/2017", "Nam", "972246493.0"], [14, "9459329186.0", "Nguyễn Thị Đông Nghi", "27/07/2014", "Nữ", "337761749.0"], [15, "7732324000.0", "Đỗ Khánh Ngọc", "06/10/2017", "Nữ", "969890404.0"], [16, "8668087295.0", "Nguyễn Ngọc Thảo Nguyên", "02/01/2017", "Nữ", "932189422.0"], [17, "7731380905.0", "Phạm Phương Nhi", "04/10/2017", "Nữ", "979253530.0"], [18, "9377754542.0", "Trần Ngọc Nhi", "24/10/2017", "Nữ", "933268325.0"], [19, "9475790833.0", "Nguyễn Quỳnh Như", "03/06/2017", "Nữ", "932178033.0"], [20, "7777754241.0", "Bùi Gia Phú", "01/11/2017", "Nam", "964696044.0"], [21, "7777753852.0", "Nguyễn Thiên Phú", "10/03/2017", "Nam", "369232012.0"], [22, "7777770843.0", "Kim Gia Phúc", "22/01/2017", "Nam", "944700108.0"], [23, "7751019875.0", "Nguyễn Lê Hồng Phúc", "07/04/2017", "Nam", "972348778.0"], [24, "4077754243.0", "Tào Hồng Phúc", "09/10/2017", "Nam", "933415292.0"], [25, "7777754246.0", "Nguyễn Trọng Quý", "24/09/2017", "Nam", "989967657.0"], [26, "7750981258.0", "Hoàng Phương Thảo", "12/11/2017", "Nữ", "985999167.0"], [27, "3877753858.0", "Trần Phạm Phúc Thiên", "02/04/2017", "Nam", "975420042.0"], [28, "7731464437.0", "Lã Vinh Hoàng", "14/03/2017", "Nam", "395773202.0"]], "4B": [[1, "9277753832.0", "Phạm Gia Bảo", "17/07/2017", "Nam", "914141230.0"], [2, "7978270856.0", "Lê Văn Tuệ Cát", "27/10/2017", "Nữ", "909606605.0"], [3, "7751019867.0", "Phan Nhật Duy", "20/07/2017", "Nam", "986534588.0"], [4, "7777754225.0", "Bùi Duy Hải", "12/02/2017", "Nam", "989446112.0"], [5, "7777770833.0", "Nguyễn Phùng Hào", "10/07/2017", "Nam", "911770935.0"], [6, "7972551778.0", "Ngô Khã Hân", "24/12/2017", "Nữ", "972837990.0"], [7, "9477753838.0", "Ngô Mộc Hiền", "23/06/2017", "Nam", "704048587.0"], [8, "7777770835.0", "Lại Quang Huy", "26/10/2017", "Nam", "988097488.0"], [9, "7777754230.0", "Nguyễn Duy Khang", "29/07/2017", "Nam", "378202488.0"], [10, "9177770836.0", "Nguyễn Quốc Khánh", "12/10/2016", "Nam", "372258608.0"], [11, "5271888088.0", "Trần La Nhật Khôi", "09/12/2017", "Nam", "977713139.0"], [12, "9377770837.0", "Trần Lê Thiên Kim", "27/01/2017", "Nữ", "939005750.0"], [13, "7777754233.0", "Nguyễn Hoàng Gia Minh", "01/12/2017", "Nam", "918191985.0"], [14, "8763773606.0", "Trần Ái My", "07/03/2017", "Nữ", "329221343.0"], [15, "7777754234.0", "Võ Ngọc An Na", "25/10/2017", "Nữ", "972557992.0"], [16, "7777754235.0", "Kim Thị Nga", "02/06/2017", "Nữ", "974647265.0"], [17, "7777754237.0", "Lê Bảo Ngọc", "15/08/2017", "Nữ", "961343585.0"], [18, "7777754238.0", "Nguyễn Đại Nhân", "27/07/2017", "Nam", "327284443.0"], [19, "7771701597.0", "Trương Văn Thiện Nhân", "03/02/2016", "Nam", "857423036.0"], [20, "4278664336.0", "Lê An Nin", "28/08/2017", "Nam", "917784746.0"], [21, "7777754242.0", "Võ Minh Phúc", "06/01/2017", "Nam", "969886262.0"], [22, "7777754244.0", "Trần Bích Phương", "20/10/2017", "Nữ", "917077622.0"], [23, "7977753853.0", "Lê Bảo Sơn", "30/06/2014", "Nam", "901555243.0"], [24, "7777753859.0", "Hồ Kim Anh Thư", "27/09/2017", "Nữ", "346671375.0"], [25, "9182579532.0", "Lê Ngọc Trâm", "23/02/2017", "Nữ", "328214395.0"], [26, "9477753856.0", "Nguyễn Minh Tuyết", "27/03/2017", "Nữ", "975633347.0"], [27, "7762479903.0", "Nguyễn Ngọc Như Ý", "20/09/2016", "Nữ", "362136430.0"], [28, "7774946182.0", "Huỳnh Bảo Ngọc", "17/09/2017", "Nữ", "961195455.0"], [29, "7777753857.0", "Nguyễn Cát Tường", "17/12/2017", "Nữ", "906323640.0"]], "4C": [[1, "3677753828.0", "Lương Khánh An", "01/06/2017", "Nữ", "973421425.0"], [2, "4077639009.0", "Nguyễn Ngọc Châu Anh", "09/07/2017", "Nữ", "916571080.0"], [3, "7777770825.0", "Trương Tú Anh", "02/04/2017", "Nữ", "917121980.0"], [4, "7768749520.0", "Phạm Thái Thiên Ân", "27/03/2017", "Nam", "912810918.0"], [5, "7777753831.0", "Nguyễn Ngọc Bảo", "04/11/2017", "Nam", "965129234.0"], [6, "7777770830.0", "Lê Minh Duy", "12/06/2017", "Nam", "909110662.0"], [7, "4077753835.0", "Ngô Xuân Đạt", "01/09/2017", "Nam", "961570148.0"], [8, "7738162397.0", "Lê Hải Đăng", "26/05/2017", "Nam", "386955333.0"], [9, "7775886686.0", "Võ Trân Hảo", "16/10/2017", "Nữ", "913324618.0"], [10, "5277753836.0", "Thạch Ngọc Gia Hân", "01/01/2017", "Nữ", "937756413.0"], [11, "7738162418.0", "Trần Bảo Hân", "28/04/2016", "Nữ", "981879509.0"], [12, "7731380900.0", "Trịnh Ngọc Gia Hân", "25/09/2017", "Nữ", "979154515.0"], [13, "7750981280.0", "Nguyễn Dương Gia Huy", "29/04/2017", "Nam", "969633742.0"], [14, "7077753842.0", "Đinh Trọng Minh Khôi", "17/01/2017", "Nam", "338898098.0"], [15, "7777754231.0", "Nguyễn Anh Khôi", "01/01/2017", "Nam", "968617992.0"], [16, "7777754232.0", "Hoàng Hạnh Lâm", "20/07/2017", "Nữ", "977953418.0"], [17, "7738153481.0", "Nguyễn Minh Nhật", "04/12/2017", "Nam", "919093113.0"], [18, "7777754239.0", "Nguyễn Thị Yến Nhi", "18/12/2017", "Nữ", "965927622.0"], [19, "4077754240.0", "Nguyễn Ngọc An Nhiên", "09/05/2017", "Nữ", "379275862.0"], [20, "7778288059.0", "Phạm Hữu Phước", "23/05/2017", "Nam", "933084542.0"], [21, "7777770845.0", "Nguyễn Minh Tâm", "30/04/2017", "Nữ", "961132379.0"], [22, "7738153476.0", "Đinh Bảo Thanh", "21/11/2017", "Nữ", "967660998.0"], [23, "7738162410.0", "Võ Nguyễn Gia Thịnh", "15/03/2017", "Nam", "369135999.0"], [24, "7732324013.0", "Nguyễn Long Vũ", "15/12/2017", "Nam", "838221122.0"], [25, "7777770850.0", "Trương Thiên Vỹ", "09/04/2017", "Nam", "786762586.0"], [26, "7732348171.0", "Nguyễn Hoàng Hải Yến", "16/06/2017", "Nữ", "335701080.0"], [27, "7977638610.0", "Lê Thị Bảo An", "10/05/2017", "Nữ", "866149194.0"]], "4D": [[1, "4232323972.0", "Võ Huỳnh Anh", "11/08/2017", "Nam", "778504330.0"], [2, "7777770824.0", "Lâm Nguyễn Thiện Ân", "19/07/2017", "Nữ", "907060905.0"], [3, "7777771182.0", "Nguyễn Trịnh Bảo Bình", "27/02/2017", "Nữ", "974788096.0"], [4, "3877770827.0", "Phạm Văn Bình", "05/02/2017", "Nam", "979097069.0"], [5, "3877770828.0", "Lê Nguyễn Diệp Chi", "01/01/2017", "Nữ", "912608484.0"], [6, "7750981271.0", "Huỳnh Khánh Di", "05/08/2017", "Nữ", "772930495.0"], [7, "7731380903.0", "Nguyễn Đình Quốc Đạt", "21/09/2017", "Nam", "974451839.0"], [8, "7751019865.0", "Trần Quỳnh Giao", "24/09/2017", "Nữ", "336555986.0"], [9, "4077754227.0", "Trần Khánh Hòa", "22/07/2017", "Nữ", "979607638.0"], [10, "7777754228.0", "Nguyễn Thái Hoàng", "16/12/2017", "Nam", "966502633.0"], [11, "7777770834.0", "Đồng Đức Hùng", "03/06/2017", "Nam", "787838179.0"], [12, "7777753840.0", "Nguyễn Gia Khang", "24/11/2017", "Nam", "983047678.0"], [13, "7777753841.0", "Nguyễn Duy Khôi", "18/03/2017", "Nam", "399883861.0"], [14, "6677753843.0", "Nguyễn Gia Linh", "05/01/2017", "Nữ", "983050102.0"], [15, "9351681060.0", "Lâm Út Mãi", "12/05/2015", "Nam", "337319133.0"], [16, "6677753845.0", "Lê Nhất Nam", "11/12/2017", "Nam", "344477882.0"], [17, "9277753972.0", "Phương Khánh Nghĩa", "16/05/2017", "Nam", "932714504.0"], [18, "3677770839.0", "Nguyễn Anh Nhật", "12/10/2017", "Nam", "919769990.0"], [19, "177753849.0", "Nguyễn An Nhiên", "23/08/2017", "Nữ", "972490576.0"], [20, "7751019861.0", "Danh Đình Phước", "18/12/2017", "Nam", "378300998.0"], [21, "7750981276.0", "Trương Phước Sơn", "21/07/2017", "Nam", "984888899.0"], [22, "7709386518.0", "Vũ Bùi Mai Thảo", "25/02/2017", "Nữ", "982343412.0"], [23, "4077753860.0", "Nguyễn Viết Minh Triết", "23/02/2017", "Nam", "359643269.0"], [24, "6877753854.0", "Phạm Hoàng Tuấn Tú", "10/02/2017", "Nam", "966642841.0"], [25, "7777753855.0", "Phạm Anh Tuấn", "05/04/2017", "Nam", "332257697.0"], [26, "7709386540.0", "Bùi Dương Tú Uyên", "04/09/2017", "Nữ", "784221095.0"], [27, "7777770849.0", "Huỳnh Cát Tường Vy", "07/10/2017", "Nữ", "967611552.0"], [28, "4077754249.0", "Lương Thị Thanh Vân", "19/07/2017", "Nữ", "376568715.0"]], "5A": [[1, "9456787614.0", "Nguyễn Duy An", "15/06/2015", "Nam", "765870631.0"], [2, "7771677832.0", "Trương Trần Bảo An", "08/06/2016", "Nữ", "941872737.0"], [3, "9154206501.0", "Đỗ Thiên Ân", "16/10/2016", "Nam", "353416414.0"], [4, "7771328509.0", "Nguyễn Gia Bảo", "04/08/2016", "Nam", "335208451.0"], [5, "7771222501.0", "Phạm Lê Hoài Bảo", "05/01/2016", "Nam", "908362652.0"], [6, "8659514173.0", "Lương Nhật Duy", "16/04/2015", "Nam", "389722627.0"], [7, "7771223352.0", "Võ Trường Đan", "08/08/2016", "Nam", "388644050.0"], [8, "8290553686.0", "Nguyễn Thị Ngọc Hân", "06/03/2013", "Nữ", "357686744.0"], [9, "7731464440.0", "Nguyễn Ngọc Hiền", "29/12/2016", "Nữ", "961421014.0"], [10, "7771633909.0", "Nguyễn Trọng Huy Hoàng", "16/03/2016", "Nam", "966932902.0"], [11, "7753287527.0", "Ngô Ngọc Huy", "04/07/2016", "Nam", "961776370.0"], [12, "7771550561.0", "Lê Ngọc Huyền", "31/10/2016", "Nữ", "919889085.0"], [13, "8671551162.0", "Huỳnh Ngọc Khang", "04/12/2015", "Nam", "981150779.0"], [14, "7765459315.0", "Nguyễn Thị Hà My", "10/05/2015", "Nữ", "332807013.0"], [15, "5177855905.0", "Bùi Nguyễn Bảo Ngọc", "04/08/2015", "Nữ", "776658681.0"], [16, "7768226600.0", "NGUYỄN HÀ HỒNG NHUNG", "27/09/2016", "Nữ", "938436640.0"], [17, "6008520015.0", "Trần Võ Anh Nhựt", "15/08/2016", "Nam", "335350624.0"], [18, "7771614755.0", "Lê Hữu Phước", "16/06/2016", "Nam", "986488569.0"], [19, "7771671633.0", "Hồ Nguyễn Thành Tài", "16/04/2016", "Nam", "987100088.0"], [20, "7771706192.0", "Trần Bảo Thi", "19/12/2016", "Nữ", "961071218.0"], [21, "7761592457.0", "Huỳnh Thủy Tiên", "24/08/2015", "Nữ", "358294662.0"], [22, "7771673965.0", "Nguyễn Phùng Toàn", "30/11/2016", "Nam", "933284454.0"], [23, "7771674846.0", "Bùi Hồng Bảo Trân", "14/10/2016", "Nữ", "399662353.0"], [24, "7761335227.0", "Trần Bảo Trân", "22/02/2015", "Nữ", "855926150.0"], [25, "7750981306.0", "Nguyễn Minh Trí", "27/06/2016", "Nam", "966912096.0"], [26, "7753287529.0", "Mai Khánh Vy", "08/04/2016", "Nữ", "328220826.0"], [27, "7738162475.0", "Nguyễn Hồng Khánh Vy", "18/09/2015", "Nữ", "393437346.0"], [28, "7771626064.0", "Nguyễn Lê Quỳnh Vy", "13/01/2016", "Nữ", "945643904.0"], [29, "9174056317.0", "Lê Ngọc Giàu", "27/10/2015", "Nữ", "971425040.0"]], "5B": [[1, "7709756219.0", "Trần Tuấn Anh", "22/07/2016", "Nam", "944157393.0"], [2, "3771222802.0", "Trần Nguyên Bảo", "16/08/2016", "Nam", "336857885.0"], [3, "7771694621.0", "Trần Ngọc Cẩm", "28/06/2016", "Nữ", "827676700.0"], [4, "7771632043.0", "Phan Nguyễn Thành Đạt", "02/11/2016", "Nam", "906490449.0"], [5, "7771696362.0", "Phạm Hải Đăng", "14/06/2016", "Nam", "918535233.0"], [6, "7771697259.0", "Huỳnh Thị Tâm Đoan", "15/06/2016", "Nữ", "814829887.0"], [7, "7771329341.0", "Đặng Ngọc Hân", "19/09/2016", "Nữ", "389535469.0"], [8, "7771679141.0", "Bùi Thị Cẩm Hiền", "01/11/2016", "Nữ", "937994319.0"], [9, "7771680719.0", "Trần Huy Hoàng", "20/10/2015", "Nam", "795878719.0"], [10, "7738162429.0", "Đỗ Thị Ngọc Huyền", "13/10/2016", "Nữ", "327724172.0"], [11, "7771688245.0", "Lê Nguyễn Đăng Khoa", "01/01/2016", "Nam", "972798696.0"], [12, "7771552355.0", "Lương Anh Kiệt", "29/02/2016", "Nam", "772888429.0"], [13, "7768108343.0", "Đào Khánh Nam", "26/07/2016", "Nam", "387796756.0"], [14, "7708472013.0", "Nguyễn Đại Nam", "16/10/2016", "Nam", "336190164.0"], [15, "8972841776.0", "Lê Thị Khánh Ngân", "23/04/2016", "Nữ", "961003961.0"], [16, "7738162432.0", "Châu Lê Khánh Ngọc", "02/08/2016", "Nữ", "949603000.0"], [17, "7709530254.0", "Hoàng Bảo Ngọc", "13/11/2016", "Nữ", "982047051.0"], [18, "7771638057.0", "Nguyễn Lê Hồng Ngọc", "02/04/2016", "Nữ", "919371388.0"], [19, "3023946084.0", "Nguyễn Diệu Nhi", "28/05/2016", "Nữ", "372294309.0"], [20, "7732348125.0", "Huỳnh Nguyễn Yến Như", "18/11/2016", "Nữ", "398172187.0"], [21, "8962844811.0", "Võ Hoài Thanh", "08/06/2016", "Nam", "339149741.0"], [22, "9382907687.0", "Nguyễn Hoàng Thái Thịnh", "06/07/2016", "Nam", "981647393.0"], [23, "7771706815.0", "Lê Hồ Anh Thư", "05/07/2016", "Nữ", "937164192.0"], [24, "7771624008.0", "Quách Nhã Trúc", "02/10/2016", "Nữ", "981939695.0"], [25, "2769745123.0", "Nguyễn Việt Trung", "02/03/2016", "Nam", "946530792.0"], [26, "7762844789.0", "Hồ Nguyễn Nhã Uyên", "28/10/2016", "Nữ", "868982052.0"], [27, "7771627126.0", "Nguyễn Ngọc Tường Vy", "11/09/2016", "Nữ", "857897575.0"], [28, "7771779521.0", "Phạm Tường Lan Vy", "09/12/2016", "Nữ", "966604020.0"], [29, "9530827756.0", "Châu Ngọc Nhi", "23/08/2016", "Nữ", "782252990.0"]], "5D": [[1, "9272394139.0", "Lưu Thị Thảo An", "04/07/2016", "Nữ", "349968552.0"], [2, "7753404010.0", "Nguyễn Ngọc Kim Anh", "14/12/2016", "Nữ", "987807138.0"], [3, "7708487268.0", "Nguyễn Phan Anh", "03/03/2016", "Nam", "918963334.0"], [4, "7750981288.0", "Nguyễn Văn Thái Anh", "18/08/2016", "Nam", "386706303.0"], [5, "7771673009.0", "Nguyễn Minh Ánh", "03/03/2016", "Nữ", "963737319.0"], [6, "7709544089.0", "Trương Trần Thái Bảo", "13/09/2016", "Nam", "835696928.0"], [7, "7708472300.0", "Nguyễn Hà Linh Chi", "24/11/2016", "Nữ", "971013687.0"], [8, "8656545015.0", "Trần Huy Cường", "24/11/2016", "Nam", "913918540.0"], [9, "7762844815.0", "Nguyễn Võ Chí Dũng", "17/03/2016", "Nam", "942718957.0"], [10, "7708519798.0", "Trịnh Long Hải", "21/06/2016", "Nam", "396754369.0"], [11, "7750981305.0", "Trần Thị Ngọc Hân", "28/06/2016", "Nữ", "799904822.0"], [12, "7771550457.0", "Nguyễn Đức Huy", "04/11/2016", "Nam", "394062155.0"], [13, "7770808395.0", "Bùi Duy Khải", "06/10/2016", "Nam", "945724521.0"], [14, "7778029332.0", "La Nhật Khanh", "10/12/2016", "Nam", "964051807.0"], [15, "5262847378.0", "Võ Nguyễn Ngân Khánh", "23/05/2016", "Nữ", "982475536.0"], [16, "7771551777.0", "Kiều Trần Anh Khoa", "02/10/2016", "Nam", "982581840.0"], [17, "7771552178.0", "Nguyễn An Khôi", "22/05/2016", "Nam", "889676067.0"], [18, "7709557064.0", "Lê Tuệ Lâm", "14/04/2016", "Nữ", "933526866.0"], [19, "3638173755.0", "Lương Phương Khánh Linh", "06/02/2016", "Nữ", "347677688.0"], [20, "7708472310.0", "Phạm Hà My", "01/10/2016", "Nữ", "967085694.0"], [21, "7771613706.0", "Đồng Minh Nhân", "18/07/2016", "Nam", "859467053.0"], [22, "7771698287.0", "Nguyễn Thiện Nhân", "19/08/2016", "Nam", "886741131.0"], [23, "3134611836.0", "Lê Hoàng Linh Nhi", "29/07/2016", "Nữ", "965555119.0"], [24, "7771638535.0", "Trần Ngọc Nhung", "05/01/2016", "Nữ", "388673684.0"], [25, "7709544087.0", "Lý Trần Thiên Phúc", "05/08/2016", "Nam", "977246216.0"], [26, "7762844807.0", "Phạm Quốc Thái", "19/05/2016", "Nam", "925491391.0"], [27, "9474991035.0", "Lâm Thị Thanh Thảo", "17/02/2016", "Nữ", "333599168.0"], [28, "7753287535.0", "Đỗ Anh Nhất Thiên", "02/06/2016", "Nam", "935791189.0"]], "5K": [[1, "7753287531.0", "Lê Vũ Thúy An", "16/08/2016", "Nữ", "963048510.0"], [2, "7731464453.0", "Vũ Thành An", "13/10/2016", "Nam", "973695991.0"], [3, "7771222077.0", "Đinh Quang Anh", "01/01/2016", "Nam", "981098788.0"], [4, "7771678463.0", "Nguyễn Ngọc Thùy Anh", "25/01/2016", "Nữ", "337270525.0"], [5, "7771670670.0", "Trần Huỳnh Anh", "01/02/2016", "Nữ", "374494561.0"], [6, "7708472132.0", "Nguyễn Trần Nhật Ánh", "02/11/2016", "Nữ", "943144041.0"], [7, "7753287593.0", "Vũ Gia Bảo", "14/12/2016", "Nam", "888175678.0"], [8, "7771328331.0", "Trần Thị Ngọc Diệp", "29/09/2016", "Nữ", "912888540.0"], [9, "9438173814.0", "Nhâm Đức Trọng Dũng", "15/04/2015", "Nam", "797744177.0"], [10, "7709557055.0", "Thái Hoàng Bảo Đại", "01/03/2016", "Nam", "333551192.0"], [11, "7753287589.0", "Nguyễn Võ Minh Đăng", "26/01/2016", "Nam", "788369789.0"], [12, "8977855692.0", "Trần Nguyễn Nhựt Đăng", "19/11/2016", "Nam", "329603458.0"], [13, "7738173750.0", "Nguyễn Văn Tuấn Hoàng", "01/08/2016", "Nam", "964649391.0"], [14, "7771700816.0", "Đoàn Hữu Minh Khanh", "15/10/2016", "Nam", "834190007.0"], [15, "7771686632.0", "Phan Công Khanh", "13/03/2016", "Nam", "332909447.0"], [16, "3032348187.0", "Bùi Đức Gia Khánh", "16/07/2016", "Nam", "868382138.0"], [17, "7709557068.0", "Nguyễn Anh Khoa", "15/04/2016", "Nam", "979562772.0"], [18, "7709530250.0", "Đỗ Anh Khôi", "23/11/2016", "Nam", "973411090.0"], [19, "7750981287.0", "Đỗ Nguyên Khôi", "09/08/2016", "Nam", "901687004.0"], [20, "7771635794.0", "Phan Duy Khôi", "14/04/2016", "Nam", "984827057.0"], [21, "7709540219.0", "Vương Đình Bảo Khôi", "07/10/2016", "Nam", "368924122.0"], [22, "7708487275.0", "Đỗ Bình Minh", "01/08/2016", "Nam", "969409909.0"], [23, "7771637824.0", "Nguyễn Ngọc Hạnh Ngân", "07/02/2016", "Nữ", "855373576.0"], [24, "7759186037.0", "Dương Yến Ngọc", "29/01/2016", "Nữ", "903554927.0"], [25, "7750981297.0", "Phạm Lê Thảo Nguyên", "05/11/2016", "Nữ", "979515390.0"], [26, "7709557061.0", "Lê Hoàng Yến Nhi", "12/01/2016", "Nữ", "979092502.0"], [27, "7771640108.0", "Đặng Võ Trúc Quỳnh", "06/06/2016", "Nữ", "368277779.0"], [28, "3032348192.0", "Nguyễn Tiến Thành", "12/10/2016", "Nam", "988105826.0"], [29, "7771712594.0", "Đinh Lâm Thiên Thư", "06/10/2016", "Nữ", "963876743.0"], [30, "7709557090.0", "Nguyễn Trần Anh Thư", "24/08/2016", "Nữ", "914720367.0"], [31, "7771674340.0", "Võ Nguyễn Bảo Trâm", "06/02/2016", "Nữ", "379869229.0"], [32, "7750981291.0", "Nguyễn Văn Chí Trung", "03/06/2016", "Nam", "986808178.0"], [33, "7732348164.0", "Nguyễn Bảo Việt", "25/03/2016", "Nam", "987909106.0"], [34, "7738162421.0", "Lưu Quang Vinh", "21/01/2016", "Nam", "917790399.0"]]};
 const ALL_CLASSES = ["3A","3B","3C","4A","4B","4C","4D","5A","5B","5D","5K"];
-// Only classes with Tin học Quốc tế have this subject available
 const INTL_CLASSES = new Set(["3A","3C","4A","4C","4D","5D","5K"]);
 
 function getSubjectsForClass(cls) {
@@ -515,22 +941,65 @@ function formatCellString(cls, subject) {
   return `Tin ${cls}`;
 }
 
-const STORAGE_KEY = "QUYET_IT_PERSONAL_DASHBOARD_V4";
+const STORAGE_KEY = "QUYET_IT_PERSONAL_DASHBOARD_V7";
 let state = loadState();
 let currentClass = "4C";
 let currentSubject = "Tin học Quốc tế";
 let selectedSlotKey = null;
+let activeStatusPickerTaskId = null;
+let toastTimer = null;
+let bellAudioCtx = null;
+
+function todayIsoStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function playBellSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!bellAudioCtx) bellAudioCtx = new AudioCtx();
+    if (bellAudioCtx.state === "suspended") bellAudioCtx.resume();
+    const now = bellAudioCtx.currentTime;
+    [0, 0.22].forEach((offset, idx) => {
+      const osc = bellAudioCtx.createOscillator();
+      const gain = bellAudioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(idx === 0 ? 880 : 1046.5, now + offset);
+      gain.gain.setValueAtTime(0.14, now + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+      osc.connect(gain);
+      gain.connect(bellAudioCtx.destination);
+      osc.start(now + offset);
+      osc.stop(now + offset + 0.19);
+    });
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const box = document.getElementById("toastBox");
+  document.getElementById("toastText").textContent = msg;
+  box.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
+}
 
 function defaultState() {
   return {
+    students: JSON.parse(JSON.stringify(DEFAULT_STUDENTS_DATA)),
     grid: getDefaultGrid(),
     grades: {},
+    assessmentLogs: [], // Each entry: { id, date, month, cls, subject, stuId, stuName, score, stars, tt27, note }
     subjectComments: {},
     tasks: [
-      { id: 1, title: "Nộp Kế hoạch dạy học hằng tuần (EDOC / EDUI)", group: "Kế hoạch dạy học (Thứ 3 / 4 tuần)", priority: "Khẩn cấp", due: "2026-12-22", progress: 70 },
-      { id: 2, title: "Rà soát & cập nhật CSDL Ngành, VTSMAS, Học bạ số", group: "Quản trị hệ thống (CSDL/VTSMAS/EDOC/Học bạ số)", priority: "Quan trọng", due: "2026-12-20", progress: 60 },
-      { id: 3, title: "Ôn luyện Tin học trẻ & Hội thi STEAM", group: "Hội thi STEAM", priority: "Quan trọng", due: "2026-12-28", progress: 55 },
-      { id: 4, title: "Nộp Lịch báo giảng chu kỳ 4 tuần", group: "Kế hoạch dạy học (Thứ 3 / 4 tuần)", priority: "Bình thường", due: "2027-01-05", progress: 40 },
+      { id: 1, title: "Nộp Kế hoạch dạy học hằng tuần (EDOC / EDUI)", group: "Kế hoạch dạy học (Thứ 3 / 4 tuần)", priority: "Khẩn cấp", due: "2026-12-22", progress: 70, note: "Ký số EDOC trước Thứ 3" },
+      { id: 2, title: "Rà soát & cập nhật CSDL Ngành, VTSMAS, Học bạ số", group: "Quản trị hệ thống (CSDL/VTSMAS/EDOC/Học bạ số)", priority: "Quan trọng", due: "2026-12-16", progress: 60, note: "Kiểm tra số liệu hôm nay" },
+      { id: 3, title: "Ôn luyện Tin học trẻ & Hội thi STEAM", group: "Hội thi STEAM", priority: "Quan trọng", due: "2026-12-28", progress: 55, note: "Hoàn thiện mạch Arduino & lập trình" },
+      { id: 4, title: "Nộp Lịch báo giảng chu kỳ 4 tuần", group: "Kế hoạch dạy học (Thứ 3 / 4 tuần)", priority: "Bình thường", due: "2027-01-05", progress: 40, note: "Theo phân phối chương trình 35 tuần" },
     ],
     fbUrl: "",
     fbPath: "quyet_it_personal_2026"
@@ -541,18 +1010,27 @@ function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : {};
-    return { ...defaultState(), ...parsed, grid: parsed.grid || getDefaultGrid() };
+    return {
+      ...defaultState(),
+      ...parsed,
+      students: parsed.students || JSON.parse(JSON.stringify(DEFAULT_STUDENTS_DATA)),
+      grid: parsed.grid || getDefaultGrid(),
+      assessmentLogs: Array.isArray(parsed.assessmentLogs) ? parsed.assessmentLogs : []
+    };
   } catch (e) { return defaultState(); }
 }
 
-function saveState() {
+function saveState(autoCloud = true) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   updateTaskStats();
   renderDistributionAndGrades();
+  if (autoCloud && state.fbUrl && state.fbPath) {
+    pushToFirebaseSilent();
+  }
 }
 
 function switchTab(tabName, btnEl) {
-  ["overview", "classes", "plans", "sync"].forEach(t => {
+  ["overview", "classes", "plans", "reports", "sync"].forEach(t => {
     document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
   });
   if (btnEl) {
@@ -560,15 +1038,337 @@ function switchTab(tabName, btnEl) {
     btnEl.classList.add("active");
   }
   if (tabName === "classes") {
+    const dInp = document.getElementById("assessmentDateInput");
+    if (dInp && !dInp.value) dInp.value = todayIsoStr();
     renderClassSelector();
     renderSubjectTabs();
     loadSubjectCommentBoxes();
     renderStudentTable();
   } else if (tabName === "plans") {
     renderTasks();
+  } else if (tabName === "reports") {
+    initReportFiltersIfEmpty();
+    renderReports();
+  } else if (tabName === "sync") {
+    document.getElementById("fbDbUrl").value = state.fbUrl || "";
+    document.getElementById("fbPath").value = state.fbPath || "quyet_it_personal_2026";
   }
 }
 
+/* ================= BELL & PRE-CLASS 2-MINUTE & DUE REMINDERS ================= */
+function getPreClassAlerts(dt) {
+  const day = dt.getDay();
+  if (day < 1 || day > 5) return [];
+  const colIdx = day - 1;
+  const days = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6"];
+  const nowSec = dt.getHours() * 3600 + dt.getMinutes() * 60 + dt.getSeconds();
+  const alerts = [];
+
+  for (const s of TIME_SLOTS) {
+    if (!s.start) continue;
+    const parsed = parseRawCell((state.grid[`${s.session}-${s.period}`] || [])[colIdx]);
+    if (!parsed) continue;
+    const [sh, sm] = s.start.split(":").map(Number);
+    const startSec = sh * 3600 + sm * 60;
+    const diffSec = startSec - nowSec;
+    if (diffSec > 0 && diffSec <= 120) {
+      const minsLeft = Math.ceil(diffSec / 60);
+      alerts.push({
+        type: "preclass",
+        text: `⏰ Chuẩn bị vào lớp (${minsLeft} phút nữa · ${s.time}): ${parsed.subject} – Lớp ${parsed.cls} (${days[colIdx]} · ${s.session} ${s.label})`
+      });
+    }
+  }
+  return alerts;
+}
+
+function getDueTaskAlerts(dt) {
+  const todayIso = dt.toISOString().slice(0, 10);
+  return state.tasks
+    .filter(t => Number(t.progress || 0) < 100 && t.due && t.due <= todayIso)
+    .map(t => ({
+      type: "due",
+      text: t.due < todayIso
+        ? `🚨 Quá hạn (${t.due}): ${t.title}`
+        : `📌 Tới hạn hôm nay (${t.due}): ${t.title}`
+    }));
+}
+
+function evaluateReminders(triggerSoundOnNew = false) {
+  const dt = getActiveDateObj();
+  const preClass = getPreClassAlerts(dt);
+  const dueTasks = getDueTaskAlerts(dt);
+  const all = [...preClass, ...dueTasks];
+
+  const banner = document.getElementById("appBellBanner");
+  const countEl = document.getElementById("bellAlertCount");
+  const titleEl = document.getElementById("bellMainTitle");
+  const listEl = document.getElementById("bellAlertList");
+
+  countEl.textContent = String(all.length);
+  banner.classList.toggle("pre-class-alert", preClass.length > 0);
+
+  if (all.length === 0) {
+    titleEl.textContent = "🔔 Chuông thông báo Sổ tay QUYẾT IT";
+    listEl.textContent = "Hiện không có tiết nào sắp vào trong 2 phút tới và không có việc tới hạn chưa hoàn thành.";
+  } else {
+    titleEl.textContent = preClass.length > 0
+      ? "🚨 CẢNH BÁO CHUẨN BỊ VÀO LỚP & VIỆC TỚI HẠN"
+      : "🔔 NHẮC VIỆC TỚI HẠN CẦN XỬ LÝ";
+    listEl.innerHTML = all.map(a => `<div>• ${a.text}</div>`).join("");
+    if (triggerSoundOnNew) playBellSound();
+  }
+}
+
+function ringBellManually() {
+  document.getElementById("appBellBanner").classList.remove("hidden");
+  evaluateReminders(true);
+  showToast("🔔 Đã rung chuông kiểm tra nhắc việc & lịch vào lớp!");
+}
+
+function dismissBellBanner() {
+  document.getElementById("appBellBanner").classList.add("hidden");
+}
+
+function requestBrowserNotificationPermission() {
+  if (!("Notification" in window)) {
+    showToast("Trình duyệt trên máy này dùng chuông & banner trực tiếp trong app.");
+    return;
+  }
+  Notification.requestPermission().then(perm => {
+    showToast(perm === "granted" ? "✅ Đã bật thông báo trên thiết bị!" : "Thông báo vẫn hiển thị trực tiếp qua chuông & banner trong app.");
+  });
+}
+
+/* ================= STUDENT ADD / DELETE ON VARIATION ================= */
+function openAddStudentModal() {
+  document.getElementById("studentModalTitle").textContent = `➕ Thêm Học Sinh Biến Động – Lớp ${currentClass}`;
+  document.getElementById("newStuName").value = "";
+  document.getElementById("newStuId").value = "";
+  document.getElementById("newStuDob").value = "";
+  document.getElementById("newStuGender").value = "Nam";
+  document.getElementById("newStuPhone").value = "";
+  document.getElementById("studentModal").classList.remove("hidden");
+  setTimeout(() => document.getElementById("newStuName").focus(), 40);
+}
+
+function closeStudentModal() {
+  document.getElementById("studentModal").classList.add("hidden");
+}
+
+function addStudentToCurrentClass() {
+  const name = document.getElementById("newStuName").value.trim();
+  if (!name) {
+    alert("Anh Quyết nhập họ và tên học sinh trước khi lưu nhé!");
+    return;
+  }
+  if (!state.students[currentClass]) state.students[currentClass] = [];
+  const list = state.students[currentClass];
+  const nextStt = list.length + 1;
+  const code = document.getElementById("newStuId").value.trim() || `BD${Date.now().toString().slice(-8)}`;
+  const dob = document.getElementById("newStuDob").value.trim() || "";
+  const gender = document.getElementById("newStuGender").value;
+  const phone = document.getElementById("newStuPhone").value.trim() || "";
+
+  list.push([nextStt, code, name, dob, gender, phone]);
+  saveState();
+  closeStudentModal();
+  renderClassSelector();
+  renderSubjectTabs();
+  renderStudentTable();
+  document.getElementById("studentSaveStatus").textContent =
+    `✅ Đã thêm HS biến động "${name}" vào Lớp ${currentClass} (Sĩ số hiện tại: ${list.length} HS).`;
+  showToast(`Đã thêm ${name} vào lớp ${currentClass}!`);
+}
+
+function removeStudentFromCurrentClass(idxInClass, stuName) {
+  const list = state.students[currentClass] || [];
+  if (!list[idxInClass]) return;
+  if (!confirm(`Xác nhận xóa học sinh "${stuName}" khỏi danh sách lớp ${currentClass} do biến động?`)) return;
+  list.splice(idxInClass, 1);
+  list.forEach((row, i) => { row[0] = i + 1; });
+  saveState();
+  renderClassSelector();
+  renderSubjectTabs();
+  renderStudentTable();
+  document.getElementById("studentSaveStatus").textContent =
+    `✅ Đã xóa HS "${stuName}" khỏi Lớp ${currentClass} (Sĩ số hiện tại: ${list.length} HS).`;
+  showToast(`Đã xóa ${stuName} khỏi lớp ${currentClass}`);
+}
+
+/* ================= TASK STATUS PICKER ================= */
+function toggleStatusPicker(taskId) {
+  activeStatusPickerTaskId = (activeStatusPickerTaskId === taskId) ? null : taskId;
+  renderTasks();
+}
+
+function setTaskCompletionStatus(taskId, isDone) {
+  const t = state.tasks.find(x => x.id === taskId);
+  if (!t) return;
+  t.progress = isDone ? 100 : (t.progress >= 100 ? 50 : (Number(t.progress) || 0));
+  activeStatusPickerTaskId = null;
+  saveState();
+  renderTasks();
+  const label = isDone ? "Hoàn thành (100%)" : `Chưa hoàn thành (${t.progress}%)`;
+  document.getElementById("taskSaveStatusText").textContent =
+    `✅ Đã cập nhật "${t.title}" -> ${label}.`;
+  showToast(`${t.title}: ${label}`);
+}
+
+function openAddTaskModal(editId = null) {
+  const modal = document.getElementById("taskModal");
+  const titleEl = document.getElementById("taskModalTitle");
+  if (editId) {
+    const t = state.tasks.find(x => x.id === editId);
+    if (!t) return;
+    titleEl.textContent = "✏️ Cập Nhật Công Việc / Kế Hoạch";
+    document.getElementById("modalTaskId").value = String(t.id);
+    document.getElementById("modalTaskTitleInput").value = t.title;
+    document.getElementById("modalTaskGroup").value = t.group;
+    document.getElementById("modalTaskPriority").value = t.priority;
+    document.getElementById("modalTaskDue").value = t.due || "2026-12-31";
+    document.getElementById("modalTaskProg").value = t.progress || 0;
+    document.getElementById("modalTaskStatusSelect").value = (Number(t.progress) >= 100) ? "done" : "todo";
+    document.getElementById("modalTaskNote").value = t.note || "";
+  } else {
+    titleEl.textContent = "⚡ Thêm Việc Đột Xuất / Kế Hoạch Mới";
+    document.getElementById("modalTaskId").value = "";
+    document.getElementById("modalTaskTitleInput").value = "";
+    document.getElementById("modalTaskGroup").value = "Việc đột xuất";
+    document.getElementById("modalTaskPriority").value = "Khẩn cấp";
+    document.getElementById("modalTaskDue").value = todayIsoStr();
+    document.getElementById("modalTaskProg").value = "0";
+    document.getElementById("modalTaskStatusSelect").value = "todo";
+    document.getElementById("modalTaskNote").value = "";
+  }
+  modal.classList.remove("hidden");
+  setTimeout(() => document.getElementById("modalTaskTitleInput").focus(), 40);
+}
+
+function onModalStatusChange() {
+  const st = document.getElementById("modalTaskStatusSelect").value;
+  const progInp = document.getElementById("modalTaskProg");
+  if (st === "done") progInp.value = "100";
+  else if (Number(progInp.value) >= 100) progInp.value = "50";
+}
+
+function closeTaskModal() {
+  document.getElementById("taskModal").classList.add("hidden");
+}
+
+function saveTaskFromModal() {
+  const title = document.getElementById("modalTaskTitleInput").value.trim();
+  if (!title) {
+    alert("Anh Quyết vui lòng nhập tên công việc trước khi lưu nhé!");
+    return;
+  }
+  const editId = document.getElementById("modalTaskId").value;
+  const stVal = document.getElementById("modalTaskStatusSelect").value;
+  let progVal = Math.max(0, Math.min(100, Number(document.getElementById("modalTaskProg").value) || 0));
+  if (stVal === "done") progVal = 100;
+
+  const payload = {
+    title,
+    group: document.getElementById("modalTaskGroup").value,
+    priority: document.getElementById("modalTaskPriority").value,
+    due: document.getElementById("modalTaskDue").value || "2026-12-31",
+    progress: progVal,
+    note: document.getElementById("modalTaskNote").value.trim()
+  };
+
+  if (editId) {
+    const idx = state.tasks.findIndex(x => String(x.id) === String(editId));
+    if (idx !== -1) state.tasks[idx] = { ...state.tasks[idx], ...payload };
+  } else {
+    state.tasks.unshift({ id: Date.now(), ...payload });
+  }
+
+  saveState();
+  closeTaskModal();
+  switchTab("plans", document.querySelectorAll(".nav-btn")[2]);
+  const nowStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  document.getElementById("taskSaveStatusText").textContent = `✅ Đã lưu công việc "${title}" lúc ${nowStr}.`;
+  showToast(`Đã lưu công việc: ${title}`);
+}
+
+function updateTaskInline(id, field, val) {
+  const t = state.tasks.find(x => x.id === id);
+  if (!t) return;
+  if (field === "progress") {
+    t.progress = Math.max(0, Math.min(100, Number(val) || 0));
+  } else {
+    t[field] = val;
+  }
+  saveState();
+}
+
+function saveSingleTaskExplicit(id) {
+  const t = state.tasks.find(x => x.id === id);
+  saveState();
+  renderTasks();
+  const nowStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  document.getElementById("taskSaveStatusText").textContent = `✅ Đã lưu công việc "${t ? t.title : ""}" lúc ${nowStr}.`;
+  showToast("Đã lưu công việc!");
+}
+
+function saveAllTasksExplicit() {
+  saveState();
+  renderTasks();
+  const nowStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  document.getElementById("taskSaveStatusText").textContent = `✅ Đã lưu toàn bộ ${state.tasks.length} công việc & kế hoạch lúc ${nowStr}.`;
+  showToast("Đã lưu toàn bộ công việc!");
+}
+
+function deleteTask(id) {
+  state.tasks = state.tasks.filter(x => x.id !== id);
+  saveState();
+  renderTasks();
+  showToast("Đã xóa công việc.");
+}
+
+function renderTasks() {
+  document.getElementById("taskTableBody").innerHTML = state.tasks.map(t => {
+    const isDone = Number(t.progress || 0) >= 100;
+    const prioCls = t.priority === "Khẩn cấp" ? "badge-urg" : (isDone ? "badge-ok" : "badge-adv");
+    const isPicking = (activeStatusPickerTaskId === t.id);
+
+    const statusCellHtml = isPicking
+      ? `<div class="status-choice-bar">
+           <button type="button" class="status-pill-done" onclick="setTaskCompletionStatus(${t.id}, true)">✅ Hoàn thành</button>
+           <button type="button" class="status-pill-todo" onclick="setTaskCompletionStatus(${t.id}, false)">⏳ Chưa hoàn thành</button>
+         </div>`
+      : `<button type="button" class="btn-outline btn-sm" style="border-color:${isDone ? "#86efac" : "var(--orange-border)"};background:${isDone ? "#f0fdf4" : "#fff7ed"};color:${isDone ? "#15803d" : "#c2410c"};font-weight:700;" onclick="toggleStatusPicker(${t.id})">
+           ${isDone ? "✅ Hoàn thành (Chạm đổi)" : "⏳ Chưa hoàn thành (Chạm chọn)"}
+         </button>`;
+
+    return `<tr>
+      <td><strong>${t.title}</strong></td>
+      <td>${t.group}</td>
+      <td><span class="badge ${prioCls}">${t.priority}</span></td>
+      <td><input type="date" style="width:132px;" value="${t.due || ""}" onchange="updateTaskInline(${t.id}, 'due', this.value)"></td>
+      <td><strong>${Number(t.progress || 0)}%</strong></td>
+      <td><input type="text" placeholder="Ghi chú..." value="${(t.note || "").replace(/"/g, "&quot;")}" oninput="updateTaskInline(${t.id}, 'note', this.value)"></td>
+      <td>${statusCellHtml}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn-green btn-sm" onclick="saveSingleTaskExplicit(${t.id})">💾 Lưu</button>
+        <button class="btn-outline btn-sm" onclick="openAddTaskModal(${t.id})">Sửa</button>
+        <button class="btn-outline btn-sm" onclick="deleteTask(${t.id})">Xóa</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+function updateTaskStats() {
+  const openCount = state.tasks.filter(t => Number(t.progress || 0) < 100).length;
+  const avg = state.tasks.length
+    ? Math.round(state.tasks.reduce((a, b) => a + Number(b.progress || 0), 0) / state.tasks.length)
+    : 0;
+  document.getElementById("openTaskCount").textContent = `${openCount} việc chưa xong`;
+  document.getElementById("taskProgressAvg").textContent = `${avg}%`;
+  evaluateReminders(false);
+}
+
+/* ================= TIMETABLE ================= */
 function toggleTkbEditMode() {
   const panel = document.getElementById("tkbEditPanel");
   panel.classList.toggle("hidden");
@@ -610,6 +1410,7 @@ function applyTkbSlotChange() {
   }
   saveState();
   renderTimetable();
+  showToast("Đã lưu thay đổi Thời khóa biểu!");
 }
 
 function resetDefaultTkb() {
@@ -618,6 +1419,7 @@ function resetDefaultTkb() {
   saveState();
   syncEditFormFromGrid();
   renderTimetable();
+  showToast("Đã khôi phục Thời khóa biểu mặc định.");
 }
 
 function getActiveDateObj() {
@@ -633,6 +1435,7 @@ function resetSimDate() {
   if (inp) inp.value = "";
   selectedSlotKey = null;
   renderTimetable();
+  evaluateReminders(false);
 }
 
 function getLiveSlotKey(dt) {
@@ -685,7 +1488,7 @@ function renderTimetable() {
       const cellKey = `${rowKey}-${c}`;
       const parsed = parseRawCell(rowCells[c]);
       if (!parsed) {
-        html += `<td class="slot-cell empty" onclick="onSelectEmptyOrSlot('${cellKey}', ${-1}, '${rowKey}', ${c})">Trống tiết</td>`;
+        html += `<td class="slot-cell empty" onclick="onSelectEmptyOrSlot('${cellKey}', -1, '${rowKey}', ${c})">Trống tiết</td>`;
       } else {
         const isLive = (cellKey === liveKey);
         const isSel = (cellKey === selectedSlotKey);
@@ -759,10 +1562,11 @@ function openClassFromSlot(cls, subject) {
   switchTab("classes", document.querySelectorAll(".nav-btn")[1]);
 }
 
+/* ================= 11 LỚP & NHẬN XÉT HỌC SINH (WITH TIMESTAMP) ================= */
 function renderClassSelector() {
   const sel = document.getElementById("classSelect");
   sel.innerHTML = ALL_CLASSES.map(c => {
-    const n = (STUDENTS_DATA[c] || []).length;
+    const n = (state.students[c] || []).length;
     return `<option value="${c}" ${c === currentClass ? "selected" : ""}>Lớp ${c} (${n} HS)${INTL_CLASSES.has(c) ? " · TH Quốc tế" : ""}</option>`;
   }).join("");
 }
@@ -776,13 +1580,12 @@ function renderSubjectTabs() {
     return `<button type="button" class="subj-pill ${active}" onclick="selectSubject('${s}')">${icon} ${s}</button>`;
   }).join("");
 
-  // Show Tin học Quốc tế comment box ONLY for classes with Tin học Quốc tế
   document.getElementById("box-cmt-quocte").classList.toggle("hidden", !INTL_CLASSES.has(currentClass));
   const hasTech = currentClass.startsWith("4") || ["5A","5B","5D"].includes(currentClass);
   document.getElementById("box-cmt-congnghe").classList.toggle("hidden", !hasTech);
 
   document.getElementById("classInfoBar").innerHTML =
-    `Lớp <strong>${currentClass}</strong> (${(STUDENTS_DATA[currentClass]||[]).length} HS) · Đang chọn môn: <strong style="color:var(--orange-dark);">${currentSubject}</strong>`;
+    `Lớp <strong>${currentClass}</strong> (${(state.students[currentClass]||[]).length} HS) · Đang chọn môn: <strong style="color:var(--orange-dark);">${currentSubject}</strong>`;
 }
 
 function selectSubject(subj) {
@@ -814,119 +1617,380 @@ function loadSubjectCommentBoxes() {
 
 function getGradeRecord(stuId) {
   const key = `${currentClass}_${currentSubject}_${stuId}`;
-  if (!state.grades[key]) state.grades[key] = { present: true, score: "", stars: 0, tt27: "Đ", note: "" };
+  if (!state.grades[key]) {
+    state.grades[key] = { present: true, score: "", stars: 0, tt27: "Đ", note: "", date: todayIsoStr() };
+  }
   return state.grades[key];
 }
 
 function updateGradeField(stuId, field, value) {
-  getGradeRecord(stuId)[field] = value;
-  saveState();
+  const rec = getGradeRecord(stuId);
+  rec[field] = value;
+  const activeDate = document.getElementById("assessmentDateInput")?.value || todayIsoStr();
+  if (!rec.date || field === "score" || field === "note" || field === "tt27") {
+    rec.date = activeDate;
+  }
+  saveState(false);
+}
+
+function upsertAssessmentLog(stuObj, rec) {
+  const [stt, code, name] = stuObj;
+  const dateVal = rec.date || document.getElementById("assessmentDateInput")?.value || todayIsoStr();
+  const monthVal = dateVal.slice(0, 7);
+  const logKey = `${dateVal}_${currentClass}_${currentSubject}_${code}`;
+  const entry = {
+    id: logKey,
+    date: dateVal,
+    month: monthVal,
+    cls: currentClass,
+    subject: currentSubject,
+    stuId: String(code).replace(/\.0$/, ""),
+    stuName: name,
+    score: rec.score !== "" && rec.score !== null ? Number(rec.score) : "",
+    stars: Number(rec.stars || 0),
+    tt27: rec.tt27 || "Đ",
+    note: (rec.note || "").trim()
+  };
+  const existingIdx = state.assessmentLogs.findIndex(x => x.id === logKey);
+  if (existingIdx !== -1) state.assessmentLogs[existingIdx] = entry;
+  else state.assessmentLogs.unshift(entry);
+}
+
+function saveSingleStudentExplicit(stuId, stuName) {
+  const stuObj = (state.students[currentClass] || []).find(s => String(s[1]) === String(stuId));
+  const rec = getGradeRecord(stuId);
+  const activeDate = document.getElementById("assessmentDateInput")?.value || todayIsoStr();
+  rec.date = activeDate;
+  if (stuObj) upsertAssessmentLog(stuObj, rec);
+
+  saveState(true);
+  renderStudentTable();
+  const nowStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  document.getElementById("studentSaveStatus").textContent =
+    `✅ Đã lưu nhận xét & điểm của em ${stuName} (Ngày ${activeDate}) lúc ${nowStr}.`;
+  showToast(`Đã lưu nhận xét em ${stuName} (${activeDate})!`);
+}
+
+function saveStudentAssessmentsExplicit() {
+  const activeDate = document.getElementById("assessmentDateInput")?.value || todayIsoStr();
+  const list = state.students[currentClass] || [];
+  let loggedCount = 0;
+  list.forEach(s => {
+    const rec = getGradeRecord(s[1]);
+    const hasData = (rec.score !== "" && rec.score !== null) || (rec.note && rec.note.trim() !== "") || rec.tt27 !== "Đ" || Number(rec.stars || 0) > 0;
+    if (hasData) {
+      rec.date = activeDate;
+      upsertAssessmentLog(s, rec);
+      loggedCount++;
+    }
+  });
+  saveState(true);
+  renderStudentTable();
+  const nowStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  document.getElementById("studentSaveStatus").textContent =
+    `✅ Đã lưu nhận xét & điểm Lớp ${currentClass} (${currentSubject} · Ngày ${activeDate} · ${loggedCount} HS có đánh giá) lúc ${nowStr}.`;
+  showToast(`Đã lưu đánh giá lớp ${currentClass} (${activeDate})!`);
 }
 
 function renderStudentTable() {
   const q = (document.getElementById("studentSearch")?.value || "").trim().toLowerCase();
-  const list = (STUDENTS_DATA[currentClass] || []).filter(s =>
-    !q || s[2].toLowerCase().includes(q) || String(s[1]).toLowerCase().includes(q)
-  );
-  document.getElementById("studentTableBody").innerHTML = list.map(s => {
+  const fullList = state.students[currentClass] || [];
+  const rowsWithIdx = fullList
+    .map((s, idx) => ({ s, idx }))
+    .filter(({ s }) => !q || s[2].toLowerCase().includes(q) || String(s[1]).toLowerCase().includes(q));
+
+  document.getElementById("studentTableBody").innerHTML = rowsWithIdx.map(({ s, idx }) => {
     const [stt, code, name, dob] = s;
     const rec = getGradeRecord(code);
+    const safeName = name.replace(/'/g, "'");
     return `<tr>
       <td>${stt}</td>
       <td>${String(code).replace(/\.0$/, "")}</td>
       <td><strong>${name}</strong></td>
       <td>${dob}</td>
       <td><input type="checkbox" style="width:auto;" ${rec.present ? "checked" : ""} onchange="updateGradeField('${code}','present',this.checked)"></td>
-      <td><input type="number" min="1" max="10" step="0.5" style="width:74px;" value="${rec.score}" onchange="updateGradeField('${code}','score',this.value)"></td>
-      <td><input type="number" min="0" max="50" style="width:70px;" value="${rec.stars}" onchange="updateGradeField('${code}','stars',Number(this.value))"></td>
+      <td><input type="number" min="1" max="10" step="0.5" style="width:66px;" value="${rec.score}" onchange="updateGradeField('${code}','score',this.value)"></td>
+      <td><input type="number" min="0" max="50" style="width:62px;" value="${rec.stars}" onchange="updateGradeField('${code}','stars',Number(this.value))"></td>
       <td>
-        <select style="width:82px;" onchange="updateGradeField('${code}','tt27',this.value)">
+        <select style="width:72px;" onchange="updateGradeField('${code}','tt27',this.value)">
           <option value="T" ${rec.tt27==="T"?"selected":""}>T</option>
           <option value="H" ${rec.tt27==="H"?"selected":""}>H</option>
           <option value="C" ${rec.tt27==="C"?"selected":""}>C</option>
           <option value="Đ" ${rec.tt27==="Đ"?"selected":""}>Đ</option>
         </select>
       </td>
-      <td><input type="text" placeholder="Ghi chú (${currentSubject})..." value="${(rec.note||"").replace(/"/g,"&quot;")}" oninput="updateGradeField('${code}','note',this.value)"></td>
+      <td><input type="text" placeholder="Nhận xét (${currentSubject})..." value="${(rec.note||"").replace(/"/g,"&quot;")}" oninput="updateGradeField('${code}','note',this.value)"></td>
+      <td><input type="date" style="width:126px;" value="${rec.date || todayIsoStr()}" onchange="updateGradeField('${code}','date',this.value)"></td>
+      <td style="white-space:nowrap;">
+        <button class="btn-green btn-sm" onclick="saveSingleStudentExplicit('${code}', '${safeName}')">💾 Lưu</button>
+        <button class="btn-red" onclick="removeStudentFromCurrentClass(${idx}, '${safeName}')">Xóa</button>
+      </td>
     </tr>`;
   }).join("");
 }
 
 function exportClassCSV() {
-  const list = STUDENTS_DATA[currentClass] || [];
-  const rows = [["STT","MaDinhDanh","HoTen","NgaySinh","MonHoc","Diem","SaoGame","TT27","GhiChu"]];
+  const list = state.students[currentClass] || [];
+  const rows = [["STT","MaDinhDanh","HoTen","NgaySinh","MonHoc","Diem","SaoGame","TT27","NhanXet","NgayNhanXet"]];
   list.forEach(s => {
     const r = getGradeRecord(s[1]);
-    rows.push([s[0], String(s[1]).replace(/\.0$/,""), s[2], s[3], currentSubject, r.score, r.stars, r.tt27, r.note || ""]);
+    rows.push([s[0], String(s[1]).replace(/\.0$/,""), s[2], s[3], currentSubject, r.score, r.stars, r.tt27, r.note || "", r.date || ""]);
   });
-  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
-  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("
+");
+  const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = `Lop_${currentClass}_${currentSubject.replace(/\s+/g,"_")}.csv`;
   a.click();
 }
 
-function addTask() {
-  const title = document.getElementById("newTaskTitle").value.trim();
-  if (!title) return;
-  state.tasks.unshift({
-    id: Date.now(),
-    title,
-    group: document.getElementById("newTaskGroup").value,
-    priority: document.getElementById("newTaskPriority").value,
-    due: document.getElementById("newTaskDue").value || "2026-12-31",
-    progress: Math.max(0, Math.min(100, Number(document.getElementById("newTaskProg").value) || 0))
+/* ================= TAB 4: BÁO CÁO & THỐNG KÊ ================= */
+function initReportFiltersIfEmpty() {
+  const today = todayIsoStr();
+  const month = today.slice(0, 7);
+  if (!document.getElementById("rptMonth").value) document.getElementById("rptMonth").value = month;
+  if (!document.getElementById("rptFromDate").value) document.getElementById("rptFromDate").value = `${month}-01`;
+  if (!document.getElementById("rptToDate").value) document.getElementById("rptToDate").value = today;
+}
+
+function onReportFilterModeChange() {
+  const mode = document.getElementById("rptMode").value;
+  document.getElementById("rptMonthWrap").classList.toggle("hidden", mode !== "month");
+  document.getElementById("rptFromWrap").classList.toggle("hidden", mode !== "range");
+  document.getElementById("rptToWrap").classList.toggle("hidden", mode !== "range");
+  renderReports();
+}
+
+function matchesReportDate(dateStr) {
+  const mode = document.getElementById("rptMode").value;
+  if (mode === "all" || !dateStr) return true;
+  if (mode === "month") {
+    const m = document.getElementById("rptMonth").value;
+    return !m || dateStr.startsWith(m);
+  }
+  const fromD = document.getElementById("rptFromDate").value;
+  const toD = document.getElementById("rptToDate").value;
+  if (fromD && dateStr < fromD) return false;
+  if (toD && dateStr > toD) return false;
+  return true;
+}
+
+function getAllStudentAssessmentRows() {
+  // Combine explicit assessmentLogs + any unsaved/direct grade records that have data
+  const combinedMap = new Map();
+  state.assessmentLogs.forEach(item => {
+    combinedMap.set(item.id, item);
   });
-  document.getElementById("newTaskTitle").value = "";
-  saveState();
-  renderTasks();
+
+  Object.entries(state.grades || {}).forEach(([key, rec]) => {
+    const parts = key.split("_");
+    if (parts.length < 3) return;
+    const cls = parts[0];
+    const subject = parts[1];
+    const code = parts.slice(2).join("_");
+    const hasData = (rec.score !== "" && rec.score !== null) || (rec.note && rec.note.trim() !== "") || rec.tt27 !== "Đ" || Number(rec.stars || 0) > 0;
+    if (!hasData) return;
+
+    const dateVal = rec.date || todayIsoStr();
+    const logKey = `${dateVal}_${cls}_${subject}_${code}`;
+    if (!combinedMap.has(logKey)) {
+      const stuObj = (state.students[cls] || []).find(s => String(s[1]) === String(code));
+      combinedMap.set(logKey, {
+        id: logKey,
+        date: dateVal,
+        month: dateVal.slice(0, 7),
+        cls,
+        subject,
+        stuId: String(code).replace(/\.0$/, ""),
+        stuName: stuObj ? stuObj[2] : code,
+        score: rec.score !== "" && rec.score !== null ? Number(rec.score) : "",
+        stars: Number(rec.stars || 0),
+        tt27: rec.tt27 || "Đ",
+        note: (rec.note || "").trim()
+      });
+    }
+  });
+
+  const clsFilter = document.getElementById("rptClassFilter").value;
+  const subjFilter = document.getElementById("rptSubjFilter").value;
+
+  return Array.from(combinedMap.values())
+    .filter(r => matchesReportDate(r.date))
+    .filter(r => clsFilter === "ALL" || r.cls === clsFilter)
+    .filter(r => subjFilter === "ALL" || r.subject === subjFilter)
+    .sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.cls.localeCompare(b.cls));
 }
 
-function updateTaskProgress(id, val) {
-  const t = state.tasks.find(x => x.id === id);
-  if (t) { t.progress = Math.max(0, Math.min(100, Number(val) || 0)); saveState(); renderTasks(); }
+function getFilteredTasksForReport() {
+  const stFilter = document.getElementById("rptTaskStatusFilter").value;
+  const today = todayIsoStr();
+  return state.tasks
+    .filter(t => matchesReportDate(t.due))
+    .filter(t => {
+      const isDone = Number(t.progress || 0) >= 100;
+      if (stFilter === "DONE") return isDone;
+      if (stFilter === "TODO") return !isDone;
+      if (stFilter === "OVERDUE") return !isDone && t.due && t.due < today;
+      return true;
+    });
 }
 
-function deleteTask(id) {
-  state.tasks = state.tasks.filter(x => x.id !== id);
-  saveState();
-  renderTasks();
+function renderReports() {
+  // 1. Task report
+  const filteredTasks = getFilteredTasksForReport();
+  const doneCount = filteredTasks.filter(t => Number(t.progress || 0) >= 100).length;
+  const todoCount = filteredTasks.length - doneCount;
+  const donePct = filteredTasks.length ? Math.round(doneCount * 100 / filteredTasks.length) : 0;
+
+  document.getElementById("rptTaskTotalVal").textContent = `${filteredTasks.length} việc`;
+  document.getElementById("rptTaskRateBadge").textContent = `${donePct}% xong`;
+  document.getElementById("rptTaskSplitFoot").textContent = `Hoàn thành: ${doneCount} · Chưa xong: ${todoCount}`;
+  document.getElementById("rptTaskDoneBar").style.width = `${filteredTasks.length ? donePct : 50}%`;
+  document.getElementById("rptTaskTodoBar").style.width = `${filteredTasks.length ? (100 - donePct) : 50}%`;
+
+  const today = todayIsoStr();
+  document.getElementById("rptTaskTableBody").innerHTML = filteredTasks.length
+    ? filteredTasks.map((t, i) => {
+        const isDone = Number(t.progress || 0) >= 100;
+        const isOverdue = !isDone && t.due && t.due < today;
+        const stBadge = isDone
+          ? `<span class="badge badge-ok">✅ Đã hoàn thành</span>`
+          : (isOverdue ? `<span class="badge badge-urg">🚨 Quá hạn</span>` : `<span class="badge badge-adv">⏳ Chưa hoàn thành</span>`);
+        return `<tr>
+          <td>${i + 1}</td>
+          <td><strong>${t.title}</strong></td>
+          <td>${t.group}</td>
+          <td>${t.priority}</td>
+          <td>${t.due || ""}</td>
+          <td><strong>${Number(t.progress || 0)}%</strong></td>
+          <td>${stBadge}</td>
+          <td>${t.note || ""}</td>
+        </tr>`;
+      }).join("")
+    : `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:16px;">Không có công việc nào trong khoảng thời gian đã chọn.</td></tr>`;
+
+  // 2. Student assessment report (by month & timestamp)
+  const stuRows = getAllStudentAssessmentRows();
+  const scoredRows = stuRows.filter(r => r.score !== "" && !isNaN(Number(r.score)));
+  const avgScore = scoredRows.length
+    ? (scoredRows.reduce((a, b) => a + Number(b.score), 0) / scoredRows.length).toFixed(2)
+    : "--";
+  const noteCount = stuRows.filter(r => r.note && r.note.trim() !== "").length;
+
+  let cntT = 0, cntH = 0, cntD = 0, cntC = 0;
+  stuRows.forEach(r => {
+    if (r.tt27 === "T") cntT++;
+    else if (r.tt27 === "H") cntH++;
+    else if (r.tt27 === "C") cntC++;
+    else cntD++;
+  });
+
+  document.getElementById("rptStuRecordsVal").textContent = `${stuRows.length} lượt`;
+  document.getElementById("rptStuScoreAvgFoot").textContent = `Điểm TB: ${avgScore} · Có nhận xét: ${noteCount}`;
+  document.getElementById("rptTt27SummaryVal").textContent = `T: ${cntT} · H: ${cntH}`;
+  document.getElementById("rptTt27SubFoot").textContent = `Đ: ${cntD} · C: ${cntC}`;
+
+  // Group by month
+  const byMonth = {};
+  stuRows.forEach(r => {
+    const m = r.month || "Khác";
+    if (!byMonth[m]) byMonth[m] = { count: 0, notes: 0, scores: [], stars: 0, T: 0, H: 0, C: 0 };
+    byMonth[m].count++;
+    if (r.note) byMonth[m].notes++;
+    if (r.score !== "" && !isNaN(Number(r.score))) byMonth[m].scores.push(Number(r.score));
+    byMonth[m].stars += Number(r.stars || 0);
+    if (r.tt27 === "T") byMonth[m].T++;
+    else if (r.tt27 === "H") byMonth[m].H++;
+    else if (r.tt27 === "C") byMonth[m].C++;
+  });
+
+  const monthsSorted = Object.keys(byMonth).sort().reverse();
+  document.getElementById("rptMonthCountVal").textContent = `${monthsSorted.length} tháng`;
+  document.getElementById("rptLatestDateFoot").textContent = stuRows.length
+    ? `Gần nhất: ${stuRows[0].date} (${stuRows[0].cls})`
+    : `Gần nhất: Chưa có dữ liệu`;
+
+  document.getElementById("rptMonthlySummaryBody").innerHTML = monthsSorted.length
+    ? monthsSorted.map(m => {
+        const g = byMonth[m];
+        const mAvg = g.scores.length ? (g.scores.reduce((a, b) => a + b, 0) / g.scores.length).toFixed(2) : "--";
+        return `<tr>
+          <td><strong>Tháng ${m}</strong></td>
+          <td>${g.count} lượt</td>
+          <td>${g.notes} nhận xét</td>
+          <td><strong>${mAvg}</strong></td>
+          <td>${g.stars} ⭐</td>
+          <td><span class="badge badge-ok">${g.T}</span></td>
+          <td><span class="badge badge-std">${g.H}</span></td>
+          <td><span class="badge badge-urg">${g.C}</span></td>
+        </tr>`;
+      }).join("")
+    : `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:14px;">Chưa có dữ liệu đánh giá học sinh trong khoảng thời gian này.</td></tr>`;
+
+  document.getElementById("rptStudentDetailBody").innerHTML = stuRows.length
+    ? stuRows.map(r => `<tr>
+        <td><strong>${r.date}</strong></td>
+        <td>${r.month}</td>
+        <td><span class="badge badge-adv">${r.cls}</span></td>
+        <td>${r.subject}</td>
+        <td><strong>${r.stuName}</strong></td>
+        <td>${r.score !== "" ? r.score : "—"}</td>
+        <td>${r.stars} ⭐</td>
+        <td><strong>${r.tt27}</strong></td>
+        <td>${r.note || "<span style='color:var(--muted);'>(Chỉ chấm điểm / mức TT27)</span>"}</td>
+      </tr>`).join("")
+    : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:16px;">Hãy nhập điểm hoặc nhận xét ở tab <strong>11 Lớp & 3 Môn</strong> và bấm <strong>💾 Lưu</strong> để hiện tại đây.</td></tr>`;
 }
 
-function renderTasks() {
-  document.getElementById("taskTableBody").innerHTML = state.tasks.map(t => {
-    const cls = t.priority === "Khẩn cấp" ? "badge-urg" : (t.progress >= 100 ? "badge-ok" : "badge-adv");
-    return `<tr>
-      <td><strong>${t.title}</strong></td>
-      <td>${t.group}</td>
-      <td><span class="badge ${cls}">${t.priority}</span></td>
-      <td>${t.due}</td>
-      <td><input type="number" min="0" max="100" style="width:76px;" value="${t.progress}" onchange="updateTaskProgress(${t.id}, this.value)">%</td>
-      <td>${t.progress >= 100 ? "✅ Xong" : "⏳ Đang làm"}</td>
-      <td><button class="btn-outline" onclick="deleteTask(${t.id})">Xóa</button></td>
-    </tr>`;
-  }).join("");
+function downloadCSVFile(filename, rows) {
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("
+");
+  const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
 }
 
-function updateTaskStats() {
-  const openCount = state.tasks.filter(t => t.progress < 100).length;
-  const avg = state.tasks.length ? Math.round(state.tasks.reduce((a, b) => a + Number(b.progress || 0), 0) / state.tasks.length) : 0;
-  document.getElementById("openTaskCount").textContent = `${openCount} việc mở`;
-  document.getElementById("taskProgressAvg").textContent = `${avg}%`;
+function exportTaskReportCSV() {
+  const tasks = getFilteredTasksForReport();
+  const rows = [["STT","NoiDungCongViec","PhanNhom","MucDo","HanChot","MucHoanThanh(%)","TinhTrang","GhiChu"]];
+  tasks.forEach((t, idx) => {
+    const isDone = Number(t.progress || 0) >= 100;
+    rows.push([idx + 1, t.title, t.group, t.priority, t.due || "", Number(t.progress || 0), isDone ? "Đã hoàn thành" : "Chưa hoàn thành", t.note || ""]);
+  });
+  downloadCSVFile(`Bao_cao_cong_viec_QUYET_IT_${todayIsoStr()}.csv`, rows);
+  showToast("⬇️ Đã xuất file báo cáo Công việc!");
+}
+
+function exportStudentReportCSV() {
+  const stuRows = getAllStudentAssessmentRows();
+  const rows = [["NgayNhanXet","Thang","Lop","MonHoc","MaDinhDanh","HoTenHocSinh","Diem(1-10)","SaoGame","MucTT27","NoiDungNhanXet"]];
+  stuRows.forEach(r => {
+    rows.push([r.date, r.month, r.cls, r.subject, r.stuId, r.stuName, r.score, r.stars, r.tt27, r.note]);
+  });
+  downloadCSVFile(`Bao_cao_hoc_sinh_QUYET_IT_${todayIsoStr()}.csv`, rows);
+  showToast("⬇️ Đã xuất file báo cáo Nhận xét & Điểm học sinh!");
 }
 
 function renderDistributionAndGrades() {
   let adv = 0, std = 0;
   ALL_CLASSES.forEach(c => {
-    const n = (STUDENTS_DATA[c] || []).length;
+    const n = (state.students[c] || []).length;
     if (INTL_CLASSES.has(c)) adv += n; else std += n;
   });
-  const total = adv + std || 1;
+  const total = adv + std;
+  document.getElementById("navTotalStudents").textContent = String(total);
+  document.getElementById("heroTotalStudents").textContent = `${total} học sinh`;
+  document.getElementById("kpiBadgeStudents").textContent = `${total} HS`;
+  document.getElementById("kpiTotalStudents").textContent = `${total} HS`;
+  document.getElementById("distBadgeTotal").textContent = `${total} HS`;
   document.getElementById("advStudentCount").textContent = `${adv} HS`;
   document.getElementById("stdStudentCount").textContent = `${std} HS`;
-  document.getElementById("advBar").style.width = `${Math.round(adv * 100 / total)}%`;
-  document.getElementById("stdBar").style.width = `${Math.round(std * 100 / total)}%`;
+  const denom = total || 1;
+  document.getElementById("advBar").style.width = `${Math.round(adv * 100 / denom)}%`;
+  document.getElementById("stdBar").style.width = `${Math.round(std * 100 / denom)}%`;
 
   const grades = { "Khối 3": 0, "Khối 4": 0, "Khối 5": 0 };
   Object.values(state.grid).forEach(arr => arr.forEach(cell => {
@@ -941,31 +2005,68 @@ function renderDistributionAndGrades() {
   ).join("");
 }
 
+/* ================= FIREBASE CLOUD ================= */
 function saveFirebaseConfig() {
   state.fbUrl = document.getElementById("fbDbUrl").value.trim().replace(/\/+$/, "");
   state.fbPath = (document.getElementById("fbPath").value.trim() || "quyet_it_personal_2026").replace(/^\/+|\/+$/g, "");
-  saveState();
-  document.getElementById("syncStatusMsg").textContent = "✅ Đã lưu cấu hình Cloud cục bộ.";
+  saveState(false);
+  pushToFirebaseSilent(true);
+}
+
+async function pushToFirebaseSilent(showMsg = false) {
+  if (!state.fbUrl || !state.fbPath) return;
+  try {
+    const res = await fetch(`${state.fbUrl}/${state.fbPath}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        students: state.students,
+        grid: state.grid,
+        grades: state.grades,
+        assessmentLogs: state.assessmentLogs,
+        subjectComments: state.subjectComments,
+        tasks: state.tasks,
+        updatedAt: new Date().toISOString()
+      })
+    });
+    if (showMsg) {
+      document.getElementById("syncStatusMsg").textContent = res.ok
+        ? "✅ Đã lưu cấu hình & đẩy toàn bộ dữ liệu lên Firebase!"
+        : "⚠️ Kiểm tra lại URL hoặc Rule Firebase Realtime Database.";
+    }
+  } catch (e) {
+    if (showMsg) document.getElementById("syncStatusMsg").textContent = "⚠️ Chưa kết nối được Firebase (dữ liệu vẫn lưu trên máy).";
+  }
 }
 
 async function pullFromFirebase() {
   const url = document.getElementById("fbDbUrl").value.trim().replace(/\/+$/, "");
   const path = (document.getElementById("fbPath").value.trim() || "quyet_it_personal_2026").replace(/^\/+|\/+$/g, "");
-  if (!url) return;
+  if (!url) {
+    document.getElementById("syncStatusMsg").textContent = "Vui lòng nhập Firebase Database URL trước.";
+    return;
+  }
+  state.fbUrl = url;
+  state.fbPath = path;
   try {
     const res = await fetch(`${url}/${path}.json`);
     const d = await res.json();
     if (d) {
+      if (d.students) state.students = d.students;
       if (d.grid) state.grid = d.grid;
       if (d.grades) state.grades = d.grades;
+      if (d.assessmentLogs) state.assessmentLogs = d.assessmentLogs;
       if (d.subjectComments) state.subjectComments = d.subjectComments;
       if (d.tasks) state.tasks = d.tasks;
-      saveState();
+      saveState(false);
+      renderDistributionAndGrades();
       renderTasks();
       loadSubjectCommentBoxes();
       renderStudentTable();
       renderTimetable();
-      document.getElementById("syncStatusMsg").textContent = "✅ Đã tải dữ liệu từ Firebase!";
+      renderReports();
+      document.getElementById("syncStatusMsg").textContent = "✅ Đã tải dữ liệu mới nhất từ Firebase!";
+      showToast("Đã đồng bộ dữ liệu từ Firebase!");
     }
   } catch (e) {
     document.getElementById("syncStatusMsg").textContent = "⚠️ Không tải được từ Firebase.";
@@ -983,7 +2084,11 @@ function exportBackupJSON() {
 renderDistributionAndGrades();
 updateTaskStats();
 renderTimetable();
-setInterval(() => { if (!document.getElementById("simDateInput").value) renderTimetable(); }, 30000);
+evaluateReminders(true);
+setInterval(() => {
+  if (!document.getElementById("simDateInput").value) renderTimetable();
+  evaluateReminders(false);
+}, 15000);
 </script>
 </body>
 </html>
