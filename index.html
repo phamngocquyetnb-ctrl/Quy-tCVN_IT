@@ -289,6 +289,81 @@
     padding: 14px; margin-bottom: 14px;
   }
 
+
+  .clickable-card { cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
+  .clickable-card:hover { transform: translateY(-2px); border-color: var(--orange) !important; box-shadow: 0 10px 24px rgba(249, 115, 22, 0.14); }
+  .alert-item-link { cursor: pointer; padding: 3px 6px; border-radius: 6px; transition: background 0.15s; }
+  .alert-item-link:hover { background: rgba(249, 115, 22, 0.14); text-decoration: underline; }
+
+
+  .tkb-break.live-break {
+    background: linear-gradient(135deg, #fef08a, #fde047) !important;
+    color: #713f12 !important;
+    border: 2px solid #eab308 !important;
+    box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.28);
+    animation: pulseGlow 1.8s infinite;
+  }
+  .quick-class-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-bottom: 12px; padding: 8px 12px; background: #f8fafc;
+    border: 1px solid var(--border); border-radius: 12px;
+  }
+  .quick-cls-chip {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: 0.15s;
+  }
+  .quick-cls-chip:hover, .quick-cls-chip.active {
+    background: var(--orange); color: #fff; border-color: var(--orange);
+  }
+
+
+  .week-planner-box {
+    background: #fff7ed;
+    border: 1.5px solid var(--orange-border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .week-status-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .holiday-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .holiday-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .holiday-chip button {
+    border: none;
+    background: transparent;
+    color: #b91c1c;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0 2px;
+  }
+
   .hidden { display: none !important; }
   @media (max-width: 960px) {
     .hero-grid, .three-col, .four-col, .form-grid-2 { grid-template-columns: 1fr; }
@@ -357,22 +432,22 @@
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi-card">
+        <div class="kpi-card clickable-card" title="Chạm để xem Thời khóa biểu 32 tiết" onclick="scrollToTimetableSection()">
           <div class="kpi-head"><span>TỔNG TIẾT / TUẦN</span><span>32 TIẾT</span></div>
           <div class="kpi-val">32 tiết</div>
           <div class="kpi-foot">T2: 6 · T3: 6 · T4: 7 · T5: 7 · T6: 6</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card clickable-card" title="Chạm để mở danh sách 11 lớp & học sinh" onclick="switchTab('classes', document.querySelectorAll('.nav-btn')[1])">
           <div class="kpi-head"><span>TỔNG HỌC SINH (11 LỚP)</span><span id="kpiBadgeStudents">332 HS</span></div>
           <div class="kpi-val" id="kpiTotalStudents">332 HS</div>
           <div class="kpi-foot">Tự động cập nhật khi thêm / xóa HS</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card clickable-card" title="Chạm để xem Kế hoạch & Việc đột xuất" onclick="switchTab('plans', document.querySelectorAll('.nav-btn')[2])">
           <div class="kpi-head"><span>NHẮC ĐỊNH KỲ</span><span>THỨ 3 & 4 TUẦN</span></div>
           <div class="kpi-val">Thứ 3</div>
           <div class="kpi-foot">KH dạy học Thứ 3 · Lịch báo giảng 4 tuần</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card clickable-card" title="Chạm để xem Báo cáo & Thống kê công việc" onclick="switchTab('reports', document.querySelectorAll('.nav-btn')[3])">
           <div class="kpi-head"><span>MỨC HOÀN THÀNH VIỆC</span><span id="openTaskCount">0 việc</span></div>
           <div class="kpi-val" id="taskProgressAvg">0%</div>
           <div class="kpi-foot">Chạm vào việc để chọn Hoàn thành / Chưa</div>
@@ -461,13 +536,16 @@
         <div id="slotQuickActions"></div>
       </div>
 
+      <div class="quick-class-bar" id="quickClassJumpBar">
+        <span style="font-size:12px;font-weight:700;color:var(--muted);">🔗 Liên kết nhanh lớp:</span>
+      </div>
       <div class="table-wrap">
         <table class="tkb-table" id="tkbTable"></table>
       </div>
     </div>
 
     <div class="three-col">
-      <div class="card">
+      <div class="card clickable-card" title="Chạm để mở chi tiết 11 lớp" onclick="switchTab('classes', document.querySelectorAll('.nav-btn')[1])">
         <div class="card-title"><span>Phân bổ học sinh 11 lớp</span><span class="badge badge-adv" id="distBadgeTotal">332 HS</span></div>
         <div style="font-size:13px; color:var(--muted);">Tiên tiến (TH Quốc tế): <strong id="advStudentCount">0 HS</strong> · Thường: <strong id="stdStudentCount">0 HS</strong></div>
         <div class="seg-bar">
@@ -477,7 +555,7 @@
         <div style="font-size:12px; color:var(--muted);">Lớp tiên tiến TH Quốc tế: <strong>3A, 3C, 4A, 4C, 4D, 5D, 5K</strong>.</div>
       </div>
 
-      <div class="card">
+      <div class="card clickable-card" title="Chạm để xem Kế hoạch & Việc đột xuất" onclick="switchTab('plans', document.querySelectorAll('.nav-btn')[2])">
         <div class="card-title"><span>Hệ thống & Nhắc việc trọng tâm</span><span class="badge badge-urg">Định kỳ</span></div>
         <ul style="list-style:none; font-size:13px; display:flex; flex-direction:column; gap:8px;">
           <li>📌 <strong>Thứ 3 hằng tuần:</strong> Nộp Kế hoạch dạy học (EDOC / EDUI).</li>
@@ -487,7 +565,7 @@
         </ul>
       </div>
 
-      <div class="card">
+      <div class="card clickable-card" title="Chạm để xem chi tiết trên Thời khóa biểu" onclick="scrollToTimetableSection()">
         <div class="card-title"><span>Thống kê tiết theo khối</span><span class="badge badge-ok">32 tiết</span></div>
         <div id="gradeBreakdown" style="font-size:13px; display:flex; flex-direction:column; gap:8px;"></div>
       </div>
@@ -539,6 +617,7 @@
         </span>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-sm" onclick="openAddStudentModal()">+ Thêm HS biến động</button>
+          <button class="btn btn-sm" onclick="saveAttendanceExplicit()">✅ Lưu điểm danh</button>
           <button class="btn-green btn-sm" onclick="saveStudentAssessmentsExplicit()">💾 Lưu tất cả nhận xét lớp này</button>
         </div>
       </div>
@@ -569,6 +648,72 @@
   <!-- TAB 3: PLANS & SUDDEN TASKS -->
   <section id="tab-plans" class="hidden">
     <div class="card">
+    <div class="week-planner-box" id="weekCyclePlannerBox">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <div>
+          <h3 style="font-size:16px; font-weight:800; color:var(--orange-dark);">📅 Nhắc Tuần Học, Nộp Kế Hoạch & Tự Dời Lịch Khi Nghỉ Lễ</h3>
+          <p style="font-size:12px; color:var(--muted); margin-top:2px;">
+            Khai báo <strong>Ngày bắt đầu Tuần 1</strong>, <strong>Chu kỳ nộp KH (mỗi ? tuần)</strong> và <strong>Ngày nghỉ lễ</strong> — hệ thống tự tính đang ở <strong>Tuần học bao nhiêu</strong>, mốc nộp kế hoạch nào, và <strong>tự dời ngày nộp</strong> nếu rơi vào tuần/ngày nghỉ lễ.
+          </p>
+        </div>
+        <button class="btn-green btn-sm" onclick="saveWeekCycleSettings()">💾 Lưu cấu hình tuần & nghỉ lễ</button>
+      </div>
+
+      <div class="week-status-strip" id="weekCycleStatusStrip">
+        <div id="weekCycleLiveSummary" style="font-size:13px; line-height:1.5;">Đang tính tuần học hiện tại...</div>
+        <div id="weekCycleBadges" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:10px; align-items:end;">
+        <div>
+          <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Ngày bắt đầu Tuần 1 (Thứ 2)</label>
+          <input type="date" id="wcStartDate" onchange="onWeekCycleFieldChange()">
+        </div>
+        <div>
+          <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Tổng số tuần năm học</label>
+          <input type="number" id="wcTotalWeeks" min="1" max="53" value="35" onchange="onWeekCycleFieldChange()">
+        </div>
+        <div>
+          <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Chu kỳ nộp KH (lặp lại mỗi ? tuần)</label>
+          <select id="wcRepeatWeeks" onchange="onWeekCycleFieldChange()">
+            <option value="1">Mỗi 1 tuần (hằng tuần)</option>
+            <option value="2">Mỗi 2 tuần</option>
+            <option value="3">Mỗi 3 tuần</option>
+            <option value="4">Mỗi 4 tuần (4 tuần/lần)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Thứ nộp KH trong tuần</label>
+          <select id="wcSubmitWeekday" onchange="onWeekCycleFieldChange()">
+            <option value="1">Thứ 2</option>
+            <option value="2" selected>Thứ 3</option>
+            <option value="3">Thứ 4</option>
+            <option value="4">Thứ 5</option>
+            <option value="5">Thứ 6</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Khi rơi vào nghỉ lễ thì dời sang</label>
+          <select id="wcShiftRule" onchange="onWeekCycleFieldChange()">
+            <option value="next_workday">Ngày làm việc kế tiếp (bỏ qua lễ & T7/CN)</option>
+            <option value="next_week_same_day">Tuần kế tiếp (cùng thứ đã chọn)</option>
+            <option value="prev_workday">Ngày làm việc trước ngày lễ</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Thêm ngày / tuần nghỉ lễ</label>
+          <div style="display:flex; gap:6px;">
+            <input type="date" id="wcNewHolidayDate">
+            <button type="button" class="btn-outline btn-sm" onclick="addHolidayDate()">+ Thêm</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <span style="font-size:11px; font-weight:700; color:var(--muted);">Danh sách ngày nghỉ lễ đã khai báo (hệ thống tự nhận diện tuần lễ & tự dời mốc nộp):</span>
+        <div class="holiday-chip-list" id="wcHolidayList"></div>
+      </div>
+    </div>
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
         <div>
           <h2 style="font-size:18px; font-weight:800;">⚡ Kế Hoạch Cá Nhân & Việc Đột Xuất</h2>
@@ -1109,6 +1254,7 @@ function loadState() {
 function saveState(autoCloud = true) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   updateTaskStats();
+renderWeekCyclePlanner();
   syncTkbClassDropdown();
 renderDistributionAndGrades();
   if (autoCloud && state.fbUrl && state.fbPath) {
@@ -1169,16 +1315,295 @@ function getPreClassAlerts(dt) {
   return alerts;
 }
 
+
+function getDefaultWeekCycle() {
+  return {
+    startDate: "2026-09-07",
+    totalWeeks: 35,
+    repeatWeeks: 1,
+    submitWeekday: 2, // 2 = Tuesday
+    shiftRule: "next_workday",
+    holidays: ["2027-01-01", "2027-02-08", "2027-02-09", "2027-02-10", "2027-02-11", "2027-02-12"]
+  };
+}
+
+function getWeekCycleConfig() {
+  const def = getDefaultWeekCycle();
+  const cfg = state.weekCycle || {};
+  return {
+    startDate: cfg.startDate || def.startDate,
+    totalWeeks: Math.max(1, Number(cfg.totalWeeks || def.totalWeeks)),
+    repeatWeeks: Math.max(1, Number(cfg.repeatWeeks || def.repeatWeeks)),
+    submitWeekday: Number(cfg.submitWeekday ?? def.submitWeekday),
+    shiftRule: cfg.shiftRule || def.shiftRule,
+    holidays: Array.isArray(cfg.holidays) ? [...cfg.holidays] : [...def.holidays]
+  };
+}
+
+function parseIsoDateLocal(isoStr) {
+  if (!isoStr) return null;
+  const parts = isoStr.split("-").map(Number);
+  if (parts.length !== 3 || parts.some(isNaN)) return null;
+  return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+}
+
+function formatIsoDateLocal(dt) {
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, "0");
+  const d = String(dt.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function isHolidayIso(isoStr, holidays) {
+  return Array.isArray(holidays) && holidays.includes(isoStr);
+}
+
+function isWeekendDate(dt) {
+  const wd = dt.getDay();
+  return wd === 0 || wd === 6;
+}
+
+function getWeekDates(weekNumber, cfg) {
+  const startDt = parseIsoDateLocal(cfg.startDate) || parseIsoDateLocal("2026-09-07");
+  // Align startDt to Monday of that week
+  const offsetToMon = (startDt.getDay() + 6) % 7;
+  const week1Mon = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() - offsetToMon, 12, 0, 0);
+  const mon = new Date(week1Mon.getFullYear(), week1Mon.getMonth(), week1Mon.getDate() + (weekNumber - 1) * 7, 12, 0, 0);
+  const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6, 12, 0, 0);
+  return { mon, sun };
+}
+
+function getWeekNumberForDate(dt, cfg) {
+  const startDt = parseIsoDateLocal(cfg.startDate) || parseIsoDateLocal("2026-09-07");
+  const offsetToMon = (startDt.getDay() + 6) % 7;
+  const week1Mon = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() - offsetToMon, 12, 0, 0);
+  const curMid = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), 12, 0, 0);
+  const diffDays = Math.floor((curMid.getTime() - week1Mon.getTime()) / 86400000);
+  if (diffDays < 0) return 0;
+  return Math.floor(diffDays / 7) + 1;
+}
+
+function getWeekHolidays(weekNumber, cfg) {
+  const { mon, sun } = getWeekDates(weekNumber, cfg);
+  const mIso = formatIsoDateLocal(mon);
+  const sIso = formatIsoDateLocal(sun);
+  return (cfg.holidays || []).filter(h => h >= mIso && h <= sIso).sort();
+}
+
+function shiftDateAwayFromHoliday(targetDt, cfg) {
+  const d = new Date(targetDt.getFullYear(), targetDt.getMonth(), targetDt.getDate(), 12, 0, 0);
+  const holidays = cfg.holidays || [];
+  let shifted = false;
+
+  if (cfg.shiftRule === "next_week_same_day") {
+    let guard = 0;
+    while ((isHolidayIso(formatIsoDateLocal(d), holidays) || isWeekendDate(d)) && guard < 60) {
+      d.setDate(d.getDate() + 7);
+      shifted = true;
+      guard++;
+    }
+    return { date: d, shifted };
+  }
+
+  if (cfg.shiftRule === "prev_workday") {
+    let guard = 0;
+    while ((isHolidayIso(formatIsoDateLocal(d), holidays) || isWeekendDate(d)) && guard < 60) {
+      d.setDate(d.getDate() - 1);
+      shifted = true;
+      guard++;
+    }
+    return { date: d, shifted };
+  }
+
+  // Default: next_workday
+  let guard = 0;
+  while ((isHolidayIso(formatIsoDateLocal(d), holidays) || isWeekendDate(d)) && guard < 60) {
+    d.setDate(d.getDate() + 1);
+    shifted = true;
+    guard++;
+  }
+  return { date: d, shifted };
+}
+
+function getDuePlanWeekInfo(refDateObj) {
+  const cfg = getWeekCycleConfig();
+  const dt = refDateObj || getActiveDateObj();
+  const curWeek = getWeekNumberForDate(dt, cfg);
+  const todayIso = formatIsoDateLocal(dt);
+
+  if (curWeek <= 0) {
+    return {
+      cfg,
+      curWeek: 0,
+      hasActiveCycle: false,
+      message: `Chưa tới ngày bắt đầu Tuần 1 (${cfg.startDate}).`
+    };
+  }
+
+  const weekHolidays = getWeekHolidays(curWeek, cfg);
+  // Find submission week >= curWeek matching repeat cycle (starting from week 1)
+  let dueWeek = curWeek;
+  while (((dueWeek - 1) % cfg.repeatWeeks) !== 0) {
+    dueWeek++;
+  }
+
+  const { mon } = getWeekDates(dueWeek, cfg);
+  // submitWeekday: 1=Mon..5=Fri -> offset from Monday is submitWeekday - 1
+  const dayOffset = Math.max(0, Math.min(4, cfg.submitWeekday - 1));
+  const rawDueDt = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + dayOffset, 12, 0, 0);
+  const rawDueIso = formatIsoDateLocal(rawDueDt);
+  const { date: shiftedDueDt, shifted } = shiftDateAwayFromHoliday(rawDueDt, cfg);
+  const finalDueIso = formatIsoDateLocal(shiftedDueDt);
+
+  // Also check next cycle week if current cycle's shifted due date is already in the past
+  let nextCycleWeek = dueWeek + cfg.repeatWeeks;
+  const nextW = getWeekDates(nextCycleWeek, cfg);
+  const nextRawDt = new Date(nextW.mon.getFullYear(), nextW.mon.getMonth(), nextW.mon.getDate() + dayOffset, 12, 0, 0);
+  const nextShifted = shiftDateAwayFromHoliday(nextRawDt, cfg);
+  const nextDueIso = formatIsoDateLocal(nextShifted.date);
+
+  return {
+    cfg,
+    curWeek,
+    weekHolidays,
+    dueWeek,
+    rawDueIso,
+    finalDueIso,
+    shifted,
+    todayIso,
+    nextCycleWeek,
+    nextDueIso,
+    nextShifted: nextShifted.shifted
+  };
+}
+
+function renderWeekCyclePlanner() {
+  const box = document.getElementById("weekCyclePlannerBox");
+  if (!box) return;
+  const info = getDuePlanWeekInfo(getActiveDateObj());
+  const cfg = info.cfg;
+
+  document.getElementById("wcStartDate").value = cfg.startDate;
+  document.getElementById("wcTotalWeeks").value = String(cfg.totalWeeks);
+  document.getElementById("wcRepeatWeeks").value = String(cfg.repeatWeeks);
+  document.getElementById("wcSubmitWeekday").value = String(cfg.submitWeekday);
+  document.getElementById("wcShiftRule").value = cfg.shiftRule;
+
+  const weekdayNames = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+  const wdLabel = weekdayNames[cfg.submitWeekday] || "Thứ 3";
+
+  let statusHtml = "";
+  if (!info.hasActiveCycle && info.curWeek === 0) {
+    statusHtml = `📌 <strong>${info.message}</strong>`;
+  } else {
+    const holidayNote = info.weekHolidays.length
+      ? ` · 🎉 <strong>Tuần ${info.curWeek} có nghỉ lễ (${info.weekHolidays.join(", ")})</strong>`
+      : ` · Tuần ${info.curWeek} không có ngày nghỉ lễ khai báo`;
+    const shiftNote = info.shifted
+      ? ` · 🔄 <strong>Đã tự dời lịch</strong> từ <code>${info.rawDueIso}</code> sang <strong>${info.finalDueIso}</strong> do trùng nghỉ lễ/cuối tuần`
+      : ` · Hạn nộp dự kiến: <strong>${info.finalDueIso}</strong> (${wdLabel})`;
+
+    statusHtml = `
+      <div>📍 Đang ở <strong>Tuần học ${info.curWeek}/${cfg.totalWeeks}</strong> · Chu kỳ lặp lại: <strong>mỗi ${cfg.repeatWeeks} tuần</strong> (nộp <strong>${wdLabel}</strong>)${holidayNote}.</div>
+      <div>🗓️ Phải nộp kế hoạch cho <strong>Tuần ${info.dueWeek}</strong>${shiftNote} · Chu kỳ kế tiếp: <strong>Tuần ${info.nextCycleWeek}</strong> (hạn <strong>${info.nextDueIso}</strong>${info.nextShifted ? " – đã dời lễ" : ""}).</div>
+    `;
+  }
+
+  document.getElementById("weekCycleLiveSummary").innerHTML = statusHtml;
+  document.getElementById("weekCycleBadges").innerHTML = `
+    <span class="badge badge-adv">Tuần ${info.curWeek || 0}/${cfg.totalWeeks}</span>
+    <span class="badge badge-std">Lặp ${cfg.repeatWeeks} tuần/lần</span>
+    ${info.weekHolidays.length ? `<span class="badge badge-urg">🎉 Có nghỉ lễ</span>` : `<span class="badge badge-ok">Bình thường</span>`}
+  `;
+
+  const hListEl = document.getElementById("wcHolidayList");
+  const sortedHolidays = [...(cfg.holidays || [])].sort();
+  hListEl.innerHTML = sortedHolidays.length
+    ? sortedHolidays.map(h => {
+        const hDt = parseIsoDateLocal(h);
+        const hWk = hDt ? getWeekNumberForDate(hDt, cfg) : 0;
+        const wkTag = hWk > 0 ? ` (Tuần ${hWk})` : "";
+        return `<span class="holiday-chip">🎉 ${h}${wkTag}<button type="button" title="Xóa ngày nghỉ lễ" onclick="removeHolidayDate('${h}')">×</button></span>`;
+      }).join("")
+    : `<span style="font-size:12px;color:var(--muted);">Chưa có ngày nghỉ lễ nào được thêm.</span>`;
+}
+
+function onWeekCycleFieldChange() {
+  state.weekCycle = {
+    startDate: document.getElementById("wcStartDate").value || "2026-09-07",
+    totalWeeks: Math.max(1, Number(document.getElementById("wcTotalWeeks").value) || 35),
+    repeatWeeks: Math.max(1, Number(document.getElementById("wcRepeatWeeks").value) || 1),
+    submitWeekday: Number(document.getElementById("wcSubmitWeekday").value || 2),
+    shiftRule: document.getElementById("wcShiftRule").value || "next_workday",
+    holidays: getWeekCycleConfig().holidays
+  };
+  saveState(false);
+  renderWeekCyclePlanner();
+  evaluateReminders(false);
+}
+
+function addHolidayDate() {
+  const val = document.getElementById("wcNewHolidayDate").value;
+  if (!val) {
+    alert("Anh Quyết chọn ngày nghỉ lễ trước khi bấm + Thêm nhé!");
+    return;
+  }
+  const cfg = getWeekCycleConfig();
+  if (!cfg.holidays.includes(val)) cfg.holidays.push(val);
+  state.weekCycle = { ...cfg, holidays: cfg.holidays };
+  document.getElementById("wcNewHolidayDate").value = "";
+  saveState(true);
+  renderWeekCyclePlanner();
+  evaluateReminders(false);
+  showToast(`Đã thêm ngày nghỉ lễ ${val} & tự dời lịch nộp KH!`);
+}
+
+function removeHolidayDate(isoStr) {
+  const cfg = getWeekCycleConfig();
+  cfg.holidays = (cfg.holidays || []).filter(h => h !== isoStr);
+  state.weekCycle = { ...cfg, holidays: cfg.holidays };
+  saveState(true);
+  renderWeekCyclePlanner();
+  evaluateReminders(false);
+  showToast(`Đã xóa ngày nghỉ lễ ${isoStr}`);
+}
+
+function saveWeekCycleSettings() {
+  onWeekCycleFieldChange();
+  saveState(true);
+  const info = getDuePlanWeekInfo(getActiveDateObj());
+  const nowStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  document.getElementById("taskSaveStatusText").textContent =
+    `✅ Đã lưu cấu hình Tuần ${info.curWeek || 0}/${info.cfg.totalWeeks}, chu kỳ ${info.cfg.repeatWeeks} tuần & nghỉ lễ (Hạn nộp Tuần ${info.dueWeek}: ${info.finalDueIso}) lúc ${nowStr}.`;
+  showToast("Đã lưu cấu hình tuần học & nghỉ lễ!");
+}
+
 function getDueTaskAlerts(dt) {
-  const todayIso = dt.toISOString().slice(0, 10);
-  return state.tasks
+  const todayIso = formatIsoDateLocal(dt);
+  const alerts = state.tasks
     .filter(t => Number(t.progress || 0) < 100 && t.due && t.due <= todayIso)
     .map(t => ({
       type: "due",
+      taskId: t.id,
       text: t.due < todayIso
         ? `🚨 Quá hạn (${t.due}): ${t.title}`
         : `📌 Tới hạn hôm nay (${t.due}): ${t.title}`
     }));
+
+  const wkInfo = getDuePlanWeekInfo(dt);
+  if (wkInfo.hasActiveCycle || wkInfo.curWeek > 0) {
+    const shiftTxt = wkInfo.shifted
+      ? ` (đã dời từ ${wkInfo.rawDueIso} do nghỉ lễ)`
+      : "";
+    const holTxt = wkInfo.weekHolidays.length
+      ? ` · Tuần nghỉ lễ (${wkInfo.weekHolidays.join(", ")})`
+      : "";
+    alerts.unshift({
+      type: "week_plan",
+      text: `📅 Tuần học ${wkInfo.curWeek}/${wkInfo.cfg.totalWeeks} · Nộp KH Tuần ${wkInfo.dueWeek} hạn ${wkInfo.finalDueIso}${shiftTxt}${holTxt}`
+    });
+  }
+  return alerts;
 }
 
 function evaluateReminders(triggerSoundOnNew = false) {
@@ -1202,7 +1627,15 @@ function evaluateReminders(triggerSoundOnNew = false) {
     titleEl.textContent = preClass.length > 0
       ? "🚨 CẢNH BÁO CHUẨN BỊ VÀO LỚP & VIỆC TỚI HẠN"
       : "🔔 NHẮC VIỆC TỚI HẠN CẦN XỬ LÝ";
-    listEl.innerHTML = all.map(a => `<div>• ${a.text}</div>`).join("");
+    listEl.innerHTML = all.map(a => {
+      if (a.type === "due" && a.taskId) {
+        return `<div class="alert-item-link" title="Chạm để xem / cập nhật công việc này" onclick="switchTab('plans', document.querySelectorAll('.nav-btn')[2]); openAddTaskModal(${a.taskId});">• ${a.text}</div>`;
+      }
+      if (a.type === "week_plan") {
+        return `<div class="alert-item-link" title="Chạm để xem cấu hình tuần học & nghỉ lễ" onclick="switchTab('plans', document.querySelectorAll('.nav-btn')[2]); document.getElementById('weekCyclePlannerBox')?.scrollIntoView({ behavior: 'smooth', block: 'center' });">• ${a.text}</div>`;
+      }
+      return `<div class="alert-item-link" title="Chạm để xem Thời khóa biểu" onclick="scrollToTimetableSection()">• ${a.text}</div>`;
+    }).join("");
     if (triggerSoundOnNew) playBellSound();
   }
 }
@@ -1613,11 +2046,48 @@ function getLiveSlotKey(dt) {
     const [sh, sm] = s.start.split(":").map(Number);
     const [eh, em] = s.end.split(":").map(Number);
     if (mins >= sh * 60 + sm && mins <= eh * 60 + em) {
-      const key = `${s.session}-${s.period}-${colIdx}`;
-      if (parseRawCell((state.grid[`${s.session}-${s.period}`] || [])[colIdx])) return key;
+      return `${s.session}-${s.period}-${colIdx}`;
     }
   }
   return null;
+}
+
+function getLiveBreakLabel(dt) {
+  const day = dt.getDay();
+  if (day < 1 || day > 5) return null;
+  const mins = dt.getHours() * 60 + dt.getMinutes();
+  // Morning break: 08:45 - 09:05; Afternoon break: 15:15 - 15:35
+  if (mins > 8 * 60 + 45 && mins < 9 * 60 + 5) {
+    return "Ra chơi đến 09:05 (08:45 - 09:05)";
+  }
+  if (mins > 15 * 60 + 15 && mins < 15 * 60 + 35) {
+    return "Ra chơi 20 phút (15:15 - 15:35)";
+  }
+  return null;
+}
+
+function renderQuickClassJumpBar() {
+  const bar = document.getElementById("quickClassJumpBar");
+  if (!bar) return;
+  const list = getClassesList();
+  bar.innerHTML = `<span style="font-size:12px;font-weight:700;color:var(--muted);">🔗 Liên kết nhanh lớp:</span>` +
+    list.map(c => {
+      const activeCls = (c === currentClass) ? "active" : "";
+      const defSub = getSubjectsForClass(c)[0];
+      return `<button type="button" class="quick-cls-chip ${activeCls}" onclick="selectQuickClassLink('${c}', '${defSub}')">Lớp ${c}</button>`;
+    }).join("");
+}
+
+function selectQuickClassLink(cls, subj) {
+  currentClass = cls;
+  const subs = getSubjectsForClass(cls);
+  currentSubject = subs.includes(subj) ? subj : subs[0];
+  renderQuickClassJumpBar();
+  const bannerAct = document.getElementById("slotQuickActions");
+  if (bannerAct) {
+    bannerAct.innerHTML = `<button class="btn" onclick="openClassFromSlot('${currentClass}','${currentSubject}')">Mở lớp ${currentClass} – ${currentSubject}</button>`;
+  }
+  showToast(`Đã chọn liên kết nhanh: Lớp ${currentClass} – ${currentSubject}`);
 }
 
 function renderTimetable() {
@@ -1626,6 +2096,7 @@ function renderTimetable() {
   const jsDay = dt.getDay();
   const todayColIdx = (jsDay >= 1 && jsDay <= 5) ? jsDay - 1 : -1;
   const liveKey = getLiveSlotKey(dt);
+  const liveBreakLabel = getLiveBreakLabel(dt);
 
   const dateStr = dt.toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
   const timeStr = dt.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
@@ -1643,7 +2114,8 @@ function renderTimetable() {
       return;
     }
     if (slot.breakAfter) {
-      html += `<tr><td colspan="6"><div class="tkb-break">☕ ${slot.label}</div></td></tr>`;
+      const isLiveBreak = Boolean(liveBreakLabel && slot.label === liveBreakLabel);
+      html += `<tr><td colspan="6"><div class="tkb-break ${isLiveBreak ? "live-break" : ""}">☕ ${slot.label}${isLiveBreak ? " · ĐANG GIỜ RA CHƠI" : ""}</div></td></tr>`;
       return;
     }
     const rowKey = `${slot.session}-${slot.period}`;
@@ -1652,11 +2124,14 @@ function renderTimetable() {
     for (let c = 0; c < 5; c++) {
       const cellKey = `${rowKey}-${c}`;
       const parsed = parseRawCell(rowCells[c]);
+      const isLive = (cellKey === liveKey);
+      const isSel = (cellKey === selectedSlotKey);
       if (!parsed) {
-        html += `<td class="slot-cell empty" onclick="onSelectEmptyOrSlot('${cellKey}', -1, '${rowKey}', ${c})">Trống tiết</td>`;
+        const emptyCls = ["slot-cell", "empty"];
+        if (isLive) emptyCls.push("live-now");
+        if (isSel) emptyCls.push("selected-slot");
+        html += `<td class="${emptyCls.join(" ")}" onclick="onSelectEmptyOrSlot('${cellKey}', -1, '${rowKey}', ${c})">${isLive ? "🟢 ĐANG TRỐNG TIẾT" : "Trống tiết"}</td>`;
       } else {
-        const isLive = (cellKey === liveKey);
-        const isSel = (cellKey === selectedSlotKey);
         const clsList = ["slot-cell"];
         if (isLive) clsList.push("live-now");
         if (isSel) clsList.push("selected-slot");
@@ -1673,27 +2148,43 @@ function renderTimetable() {
 
   const bannerText = document.getElementById("slotStatusText");
   const bannerAct = document.getElementById("slotQuickActions");
+
+  // Determine real-time teaching / break status
+  let realTimeHtml = "";
+  let realTimeAction = "";
+  if (liveKey) {
+    const [lSes, lPer, lCol] = liveKey.split("-");
+    const lParsed = parseRawCell((state.grid[`${lSes}-${lPer}`] || [])[Number(lCol)]);
+    const lSlot = TIME_SLOTS.find(s => s.session === lSes && String(s.period) === lPer);
+    if (lParsed) {
+      realTimeHtml = `🔴 <strong>Đang trong giờ dạy (${timeStr}):</strong> Môn <strong>${lParsed.subject}</strong> · Lớp <strong>${lParsed.cls}</strong> (${days[Number(lCol)]} · ${lSes} ${lSlot?.label}, ${lSlot?.time}).`;
+      realTimeAction = `<button class="btn" onclick="openClassFromSlot('${lParsed.cls}','${lParsed.subject}')">Mở lớp ${lParsed.cls} – ${lParsed.subject}</button>`;
+    } else {
+      realTimeHtml = `🟢 <strong>Đang trong khung giờ ${lSes} ${lSlot?.label} (${lSlot?.time}):</strong> Hiện đang <strong>Trống tiết</strong>.`;
+    }
+  } else if (liveBreakLabel) {
+    realTimeHtml = `☕ <strong>Đang trong giờ ra chơi (${timeStr}):</strong> ${liveBreakLabel}.`;
+  } else {
+    realTimeHtml = `🕒 <strong>Thời điểm ${dateStr} · ${timeStr}:</strong> Ngoài khung giờ tiết dạy.`;
+  }
+
   if (selectedSlotKey) {
     const [ses, per, cIdx] = selectedSlotKey.split("-");
     const parsed = parseRawCell((state.grid[`${ses}-${per}`] || [])[Number(cIdx)]);
     const slotObj = TIME_SLOTS.find(s => s.session === ses && String(s.period) === per);
     if (!parsed) {
-      bannerText.innerHTML = `Đang chọn: <strong>${days[Number(cIdx)]} · ${ses} ${slotObj?.label} (${slotObj?.time})</strong> — <strong>Trống tiết</strong> (${dateStr}).`;
+      bannerText.innerHTML = `${realTimeHtml} <br>Đang chọn ô: <strong>${days[Number(cIdx)]} · ${ses} ${slotObj?.label} (${slotObj?.time})</strong> — <strong>Trống tiết</strong>.`;
       bannerAct.innerHTML = `<button class="btn-outline" onclick="toggleTkbEditMode()">Gán tiết cho ô này</button>`;
     } else {
-      bannerText.innerHTML = `Đang chọn nổi bật: <strong>${days[Number(cIdx)]} · ${ses} ${slotObj?.label} (${slotObj?.time})</strong> — <strong>${parsed.subject}</strong> · Lớp <strong>${parsed.cls}</strong> (${dateStr}).`;
+      bannerText.innerHTML = `${realTimeHtml} <br>Đang chọn nổi bật: <strong>${days[Number(cIdx)]} · ${ses} ${slotObj?.label} (${slotObj?.time})</strong> — <strong>${parsed.subject}</strong> · Lớp <strong>${parsed.cls}</strong>.`;
       bannerAct.innerHTML = `<button class="btn" onclick="openClassFromSlot('${parsed.cls}','${parsed.subject}')">Mở lớp ${parsed.cls} – ${parsed.subject}</button>`;
     }
-  } else if (liveKey) {
-    const [ses, per, cIdx] = liveKey.split("-");
-    const parsed = parseRawCell((state.grid[`${ses}-${per}`] || [])[Number(cIdx)]);
-    const slotObj = TIME_SLOTS.find(s => s.session === ses && String(s.period) === per);
-    bannerText.innerHTML = `Theo <strong>${dateStr} · ${timeStr}</strong>: Anh đang dạy <strong>${parsed.subject}</strong> lớp <strong>${parsed.cls}</strong> (${ses} ${slotObj?.label}, ${slotObj?.time}).`;
-    bannerAct.innerHTML = `<button class="btn" onclick="openClassFromSlot('${parsed.cls}','${parsed.subject}')">Mở lớp ${parsed.cls}</button>`;
   } else {
-    bannerText.innerHTML = `Thời điểm <strong>${dateStr} · ${timeStr}</strong>: Bấm vào bất kỳ ô tiết nào để đổi màu nổi bật.`;
-    bannerAct.innerHTML = ``;
+    bannerText.innerHTML = realTimeHtml;
+    bannerAct.innerHTML = realTimeAction || `<button class="btn" onclick="openClassFromSlot('${currentClass}','${currentSubject}')">Mở lớp ${currentClass} – ${currentSubject}</button>`;
   }
+
+  renderQuickClassJumpBar();
 }
 
 function onSelectEmptyOrSlot(cellKey, hasClass, rowKey, cIdx, cls, subject) {
@@ -1708,6 +2199,13 @@ function onSelectEmptyOrSlot(cellKey, hasClass, rowKey, cIdx, cls, subject) {
     syncEditFormFromGrid();
   }
   renderTimetable();
+}
+
+
+function scrollToTimetableSection() {
+  switchTab("overview", document.querySelectorAll(".nav-btn")[0]);
+  const el = document.getElementById("tkbTable");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function jumpToCurrentOrSelected() {
@@ -1834,6 +2332,26 @@ function saveSingleStudentExplicit(stuId, stuName) {
   document.getElementById("studentSaveStatus").textContent =
     `✅ Đã lưu nhận xét & điểm của em ${stuName} (Ngày ${activeDate}) lúc ${nowStr}.`;
   showToast(`Đã lưu nhận xét em ${stuName} (${activeDate})!`);
+}
+
+
+function saveAttendanceExplicit() {
+  const activeDate = document.getElementById("assessmentDateInput")?.value || todayIsoStr();
+  const list = state.students[currentClass] || [];
+  let presentCnt = 0;
+  let absentNames = [];
+  list.forEach(s => {
+    const rec = getGradeRecord(s[1]);
+    rec.date = activeDate;
+    if (rec.present) presentCnt++;
+    else absentNames.push(s[2]);
+  });
+  saveState(true);
+  const nowStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const absentNote = absentNames.length ? ` · Vắng (${absentNames.length}): ${absentNames.join(", ")}` : " · Đủ sĩ số";
+  document.getElementById("studentSaveStatus").textContent =
+    `✅ Đã lưu điểm danh Lớp ${currentClass} (${currentSubject} · Ngày ${activeDate}): Có mặt ${presentCnt}/${list.length} HS${absentNote} (${nowStr}).`;
+  showToast(`Đã lưu điểm danh lớp ${currentClass}: ${presentCnt}/${list.length} HS!`);
 }
 
 function saveStudentAssessmentsExplicit() {
