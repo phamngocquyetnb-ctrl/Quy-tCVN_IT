@@ -472,6 +472,53 @@
     .chart-grid-2, .task-kpi-strip { grid-template-columns: 1fr; }
   }
 
+
+  .tt27-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .tt27-stat-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+  .tt27-stat-lbl {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.2px;
+  }
+  .tt27-stat-val {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+  .task-summary-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .vbar-seg-h {
+    background: var(--blue);
+    transition: height 0.25s ease;
+  }
+  .vbar-seg-d {
+    background: #0ea5e9;
+    transition: height 0.25s ease;
+  }
+  .vbar-seg-c {
+    background: var(--orange);
+    transition: height 0.25s ease;
+  }
+  @media (max-width: 960px) {
+    .tt27-summary-grid, .task-summary-grid-4 { grid-template-columns: 1fr; }
+  }
+
   .hidden { display: none !important; }
   @media (max-width: 960px) {
     .hero-grid, .three-col, .four-col, .form-grid-2 { grid-template-columns: 1fr; }
@@ -719,6 +766,25 @@
         </div>
       </div>
 
+      <div class="tt27-summary-grid" id="tt27SubjectSummaryGrid">
+        <div class="tt27-stat-card">
+          <div class="tt27-stat-lbl" id="tt27LblT">HOÀN THÀNH TỐT (T) · <span class="js-cur-subj-lbl">TIN HỌC</span></div>
+          <div class="tt27-stat-val" id="tt27ValT" style="color:var(--green);">0 HS</div>
+        </div>
+        <div class="tt27-stat-card">
+          <div class="tt27-stat-lbl" id="tt27LblH">HOÀN THÀNH (H) · <span class="js-cur-subj-lbl">TIN HỌC</span></div>
+          <div class="tt27-stat-val" id="tt27ValH" style="color:var(--blue);">0 HS</div>
+        </div>
+        <div class="tt27-stat-card">
+          <div class="tt27-stat-lbl" id="tt27LblD">ĐẠT (Đ) · <span class="js-cur-subj-lbl">TIN HỌC</span></div>
+          <div class="tt27-stat-val" id="tt27ValD" style="color:var(--orange-dark);">0 HS</div>
+        </div>
+        <div class="tt27-stat-card">
+          <div class="tt27-stat-lbl" id="tt27LblC">CHƯA HOÀN THÀNH (C) · <span class="js-cur-subj-lbl">TIN HỌC</span></div>
+          <div class="tt27-stat-val" id="tt27ValC" style="color:var(--red);">0 HS</div>
+        </div>
+      </div>
+
       <div class="save-bar">
         <span id="studentSaveStatus" style="font-size:13px; font-weight:600; color:#15803d;">
           ✅ Sẵn sàng quản lý biến động học sinh, điểm số & nhận xét riêng theo môn.
@@ -830,6 +896,25 @@
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn" onclick="openAddTaskModal()">+ Thêm việc mới</button>
           <button class="btn-green" onclick="saveAllTasksExplicit()">💾 Lưu công việc</button>
+        </div>
+      </div>
+
+      <div class="task-summary-grid-4" id="plansTaskSummaryGrid">
+        <div class="tt27-stat-card">
+          <div class="tt27-stat-lbl">TỔNG SỐ NHIỆM VỤ</div>
+          <div class="tt27-stat-val" id="plansSumTotal" style="color:var(--text);">0 nhiệm vụ</div>
+        </div>
+        <div class="tt27-stat-card">
+          <div class="tt27-stat-lbl">ĐÃ HOÀN THÀNH</div>
+          <div class="tt27-stat-val" id="plansSumDone" style="color:var(--green);">0 hoàn thành</div>
+        </div>
+        <div class="tt27-stat-card">
+          <div class="tt27-stat-lbl">ĐANG THỰC HIỆN</div>
+          <div class="tt27-stat-val" id="plansSumDoing" style="color:var(--blue);">0 đang làm</div>
+        </div>
+        <div class="tt27-stat-card">
+          <div class="tt27-stat-lbl">CHƯA HOÀN THÀNH</div>
+          <div class="tt27-stat-val" id="plansSumNotDone" style="color:var(--orange-dark);">0 chưa xong</div>
         </div>
       </div>
 
@@ -981,8 +1066,10 @@
           </div>
           <div class="vbar-group" id="stuCompletionChartBars"></div>
           <div class="chart-legend">
-            <span><i class="legend-dot" style="background:var(--green);"></i>Hoàn thành (mức T/H/Đ hoặc điểm ≥ 5)</span>
-            <span><i class="legend-dot" style="background:var(--orange);"></i>Chưa hoàn thành (mức C hoặc chưa đạt/chưa có đánh giá)</span>
+            <span><i class="legend-dot" style="background:var(--green);"></i>Hoàn thành tốt (T)</span>
+            <span><i class="legend-dot" style="background:var(--blue);"></i>Hoàn thành (H)</span>
+            <span><i class="legend-dot" style="background:#0ea5e9;"></i>Đạt (Đ)</span>
+            <span><i class="legend-dot" style="background:var(--orange);"></i>Chưa hoàn thành (C / chưa đánh giá)</span>
           </div>
         </div>
 
@@ -2226,6 +2313,7 @@ function deleteTask(id) {
 }
 
 function renderTasks() {
+  renderTaskCompletionCards();
   document.getElementById("taskTableBody").innerHTML = state.tasks.map(t => {
     const isDone = Number(t.progress || 0) >= 100;
     const prioCls = t.priority === "Khẩn cấp" ? "badge-urg" : (isDone ? "badge-ok" : "badge-adv");
@@ -2595,6 +2683,7 @@ function updateGradeField(stuId, field, value) {
     rec.date = activeDate;
   }
   saveState(false);
+  if (field === "tt27") renderTt27SubjectSummary();
 }
 
 function upsertAssessmentLog(stuObj, rec) {
@@ -2717,6 +2806,7 @@ function renderStudentTable() {
     .map((s, idx) => ({ s, idx }))
     .filter(({ s }) => !q || s[2].toLowerCase().includes(q) || String(s[1]).toLowerCase().includes(q));
 
+  renderTt27SubjectSummary();
   document.getElementById("studentTableBody").innerHTML = rowsWithIdx.map(({ s, idx }) => {
     const [stt, code, name, dob] = s;
     const rec = getGradeRecord(code);
@@ -2854,6 +2944,100 @@ function getFilteredTasksForReport() {
 }
 
 
+
+function renderTt27SubjectSummary() {
+  const list = state.students[currentClass] || [];
+  const subjUpper = (currentSubject || "Tin học").toUpperCase();
+  document.querySelectorAll(".js-cur-subj-lbl").forEach(el => { el.textContent = subjUpper; });
+
+  let cT = 0, cH = 0, cD = 0, cC = 0;
+  list.forEach(s => {
+    const rec = getGradeRecord(s[1]);
+    const code = (rec && rec.tt27) ? rec.tt27 : "Đ";
+    if (code === "T") cT++;
+    else if (code === "H") cH++;
+    else if (code === "C") cC++;
+    else cD++;
+  });
+
+  const elT = document.getElementById("tt27ValT");
+  const elH = document.getElementById("tt27ValH");
+  const elD = document.getElementById("tt27ValD");
+  const elC = document.getElementById("tt27ValC");
+  if (elT) elT.textContent = `${cT} HS`;
+  if (elH) elH.textContent = `${cH} HS`;
+  if (elD) elD.textContent = `${cD} HS`;
+  if (elC) elC.textContent = `${cC} HS`;
+}
+
+function renderTaskCompletionCards() {
+  const tasks = Array.isArray(state.tasks) ? state.tasks : [];
+  const total = tasks.length;
+  const doneCnt = tasks.filter(t => Number(t.progress || 0) >= 100).length;
+  const doingCnt = tasks.filter(t => {
+    const p = Number(t.progress || 0);
+    return p > 0 && p < 100;
+  }).length;
+  const notDoneCnt = tasks.filter(t => Number(t.progress || 0) < 100).length;
+
+  const elTot = document.getElementById("plansSumTotal");
+  const elDone = document.getElementById("plansSumDone");
+  const elDoing = document.getElementById("plansSumDoing");
+  const elNotDone = document.getElementById("plansSumNotDone");
+
+  if (elTot) elTot.textContent = `${total} nhiệm vụ`;
+  if (elDone) elDone.textContent = `${doneCnt} hoàn thành`;
+  if (elDoing) elDoing.textContent = `${doingCnt} đang làm`;
+  if (elNotDone) elNotDone.textContent = `${notDoneCnt} chưa xong`;
+}
+
+function getSubjectRemarkBuckets() {
+  const allCls = getClassesList();
+  const clsFilter = document.getElementById("rptClassFilter")?.value || "ALL";
+  const subjFilter = document.getElementById("rptSubjFilter")?.value || "ALL";
+  const targetClasses = allCls.filter(c => clsFilter === "ALL" || c === clsFilter);
+
+  // Collect all unique subjects across target classes or default 3 subjects
+  const subjSet = new Set(["Tin học", "Tin học Quốc tế", "Công nghệ"]);
+  targetClasses.forEach(c => getSubjectsForClass(c).forEach(s => subjSet.add(s)));
+  const subjects = Array.from(subjSet).filter(s => subjFilter === "ALL" || s === subjFilter);
+
+  return subjects.map(subj => {
+    let total = 0, T = 0, H = 0, D = 0, C = 0, remarkCount = 0;
+    targetClasses.forEach(cls => {
+      if (!getSubjectsForClass(cls).includes(subj)) return;
+      const stuList = state.students[cls] || [];
+      stuList.forEach(s => {
+        const key = `${cls}_${subj}_${s[1]}`;
+        const rec = state.grades ? state.grades[key] : null;
+        total++;
+        const code = (rec && rec.tt27) ? rec.tt27 : "Đ";
+        if (code === "T") T++;
+        else if (code === "H") H++;
+        else if (code === "C") C++;
+        else D++;
+        if (rec && rec.note && rec.note.trim() !== "") remarkCount++;
+      });
+    });
+    const completed = T + H + D;
+    const pctDone = total ? Math.round(completed * 100 / total) : 0;
+    return {
+      key: subj,
+      label: subj === "Tin học Quốc tế" ? "TH Quốc tế" : subj,
+      subLabel: `${remarkCount} nhận xét`,
+      total,
+      T,
+      H,
+      D,
+      C,
+      completed,
+      notDone: C,
+      pctDone,
+      remarkCount
+    };
+  });
+}
+
 function isStudentRecordCompleted(rec, stuId) {
   if (!rec) return false;
   if (rec.tt27 === "C") return false;
@@ -2926,6 +3110,38 @@ function renderStudentCompletionChart() {
   if (!barWrap || !headline) return;
 
   const dim = document.getElementById("stuChartDimension")?.value || "class";
+  if (dim === "subject") {
+    const sRows = getSubjectRemarkBuckets();
+    const totalRemarks = sRows.reduce((a, b) => a + b.remarkCount, 0);
+    const totalT = sRows.reduce((a, b) => a + b.T, 0);
+    const totalH = sRows.reduce((a, b) => a + b.H, 0);
+    const totalD = sRows.reduce((a, b) => a + b.D, 0);
+    const totalC = sRows.reduce((a, b) => a + b.C, 0);
+    const grandTotal = totalT + totalH + totalD + totalC;
+    const donePct = grandTotal ? Math.round((totalT + totalH + totalD) * 100 / grandTotal) : 0;
+
+    headline.innerHTML = `Nhận xét & đánh giá theo Môn: <strong>${totalRemarks} lời nhận xét</strong> · Tỉ lệ hoàn thành: <strong>${donePct}%</strong> (T:${totalT} · H:${totalH} · Đ:${totalD} · C:${totalC})`;
+
+    barWrap.innerHTML = sRows.map(r => {
+      const pT = r.total ? Math.round(r.T * 100 / r.total) : 0;
+      const pH = r.total ? Math.round(r.H * 100 / r.total) : 0;
+      const pD = r.total ? Math.round(r.D * 100 / r.total) : 0;
+      const pC = r.total ? Math.max(0, 100 - pT - pH - pD) : 0;
+      return `<div class="vbar-col" title="${r.key}: ${r.remarkCount} lời nhận xét · T:${r.T}, H:${r.H}, Đ:${r.D}, C:${r.C} / ${r.total} lượt">
+        <div class="vbar-pct-label">${r.pctDone}% · ${r.remarkCount} NX</div>
+        <div class="vbar-stack">
+          <div class="vbar-seg-done" style="height:${pT}%;"></div>
+          <div class="vbar-seg-h" style="height:${pH}%;"></div>
+          <div class="vbar-seg-d" style="height:${pD}%;"></div>
+          <div class="vbar-seg-c" style="height:${pC}%;"></div>
+        </div>
+        <div class="vbar-axis-label">${r.label}</div>
+        <div class="vbar-sub-label">T:${r.T} H:${r.H} Đ:${r.D} C:${r.C}</div>
+      </div>`;
+    }).join("");
+    return;
+  }
+
   const rows = getStudentCompletionBuckets(dim);
 
   const grandDone = rows.reduce((a, b) => a + b.done, 0);
@@ -2934,7 +3150,7 @@ function renderStudentCompletionChart() {
   const donePct = grandTotal ? Math.round(grandDone * 100 / grandTotal) : 0;
   const notDonePct = grandTotal ? (100 - donePct) : 0;
 
-  const dimTitle = dim === "subject" ? "theo Môn học" : (dim === "grade" ? "theo Khối" : "theo Lớp");
+  const dimTitle = dim === "grade" ? "theo Khối" : "theo Lớp";
   headline.innerHTML = `Tổng ${dimTitle}: <strong>${donePct}% Hoàn thành</strong> (${grandDone} lượt) · <strong>${notDonePct}% Chưa hoàn thành</strong> (${grandNotDone} lượt) / ${grandTotal} lượt`;
 
   barWrap.innerHTML = rows.map(r => {
