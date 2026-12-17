@@ -502,7 +502,7 @@
   <!-- TOPBAR -->
   <div class="topbar">
     <div class="brand">
-      <div class="brand-badge">Q_IT</div>
+      <div class="brand-badge" style="cursor:pointer;" title="Chạm để xem thông tin cá nhân & các nhiệm vụ đang làm" onclick="openProfileModal()">Q_IT</div>
       <div>
         <div class="brand-title">SỔ TAY CÔNG VIỆC – QUYẾT IT</div>
         <div class="brand-sub">Phạm Ngọc Quyết · TH Cao Văn Ngọc (Đặc khu Côn Đảo) · 11 Lớp · 32 Tiết/Tuần</div>
@@ -1310,6 +1310,48 @@
   </div>
 </div>
 
+
+<!-- MODAL: THÔNG TIN CÁ NHÂN & CÁC NHIỆM VỤ ĐANG LÀM -->
+<div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfileModal()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 style="font-size:17px; font-weight:800;">👤 Thông Tin Cá Nhân & Nhiệm Vụ – QUYẾT IT</h3>
+      <button class="btn-outline btn-sm" onclick="closeProfileModal()">✕ Đóng</button>
+    </div>
+
+    <div style="background:#fff7ed; border:1px solid var(--orange-border); border-radius:14px; padding:14px; margin-bottom:14px;">
+      <div style="font-size:15px; font-weight:800; color:var(--orange-dark); margin-bottom:6px;">Phạm Ngọc Quyết (Mr Quyết)</div>
+      <div style="font-size:13px; line-height:1.6; color:var(--text);">
+        • <strong>Đơn vị:</strong> Trường Tiểu học Cao Văn Ngọc, Đặc khu Côn Đảo, TP. Hồ Chí Minh<br>
+        • <strong>Chuyên môn giảng dạy:</strong> Giáo viên Tin học, Công nghệ & Tin học Quốc tế (IC3 Spark)<br>
+        • <strong>Khối lượng giảng dạy:</strong> 32 tiết/tuần trên 11 lớp (<span id="profileTotalStudents">332 HS</span>)<br>
+        • <strong>Địa bàn / Cơ sở:</strong> Giảng dạy & phối hợp các cơ sở tại Côn Đảo
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <div style="font-size:14px; font-weight:800; color:var(--text); margin-bottom:8px;">📌 Các nhiệm vụ trọng tâm đang thực hiện</div>
+      <ul style="list-style:none; font-size:13px; display:flex; flex-direction:column; gap:8px; background:#f8fafc; border:1px solid var(--border); border-radius:14px; padding:12px;">
+        <li>📚 <strong>Giảng dạy 32 tiết/tuần (11 lớp):</strong> Dạy Tin học, Công nghệ và Tin học Quốc tế (IC3 Spark) cho học sinh khối 3, 4, 5.</li>
+        <li>🛠️ <strong>Quản trị hệ thống giáo dục:</strong> Quản trị & cập nhật CSDL Ngành, VTSMAS, EDOC, Học bạ số, EDUI tại trường.</li>
+        <li>📅 <strong>Kế hoạch & hồ sơ chuyên môn:</strong> Nộp Kế hoạch dạy học định kỳ và Lịch báo giảng chu kỳ 4 tuần.</li>
+        <li>🏆 <strong>Bồi dưỡng học sinh năng khiếu:</strong> Ôn luyện Tin học trẻ (Scratch, PictoBlox, thuật toán) & sản phẩm STEAM ("Giải cứu đại dương xanh", "Ngôi nhà thông minh tuần hoàn nước sạch").</li>
+        <li>🎙️ <strong>Hoạt động & sự kiện nhà trường:</strong> Tham gia xây dựng kịch bản, dẫn chương trình các buổi lễ, chuyên đề và hội thi học sinh.</li>
+      </ul>
+    </div>
+
+    <div id="profileActiveTasksBox" style="margin-bottom:14px;">
+      <div style="font-size:13px; font-weight:800; color:var(--orange-dark); margin-bottom:6px;">⚡ Việc đang theo dõi trong Sổ tay công việc</div>
+      <div id="profileTasksList" style="font-size:12px; display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+      <button class="btn-outline" onclick="closeProfileModal(); switchTab('plans', document.querySelectorAll('.nav-btn')[2]);">Mở tab Kế hoạch & Việc đột xuất</button>
+      <button class="btn-green" onclick="closeProfileModal()">Đóng</button>
+    </div>
+  </div>
+</div>
+
 <!-- TOAST NOTIFICATION -->
 <div id="toastBox" class="toast hidden">
   <span>🔔</span>
@@ -1427,6 +1469,33 @@ function playBellSound() {
       osc.stop(now + offset + 0.19);
     });
   } catch (e) {}
+}
+
+
+function openProfileModal() {
+  let totalStu = 0;
+  getClassesList().forEach(c => { totalStu += (state.students[c] || []).length; });
+  const stuEl = document.getElementById("profileTotalStudents");
+  if (stuEl) stuEl.textContent = `${totalStu} HS`;
+
+  const listEl = document.getElementById("profileTasksList");
+  if (listEl) {
+    const tList = Array.isArray(state.tasks) ? state.tasks : [];
+    listEl.innerHTML = tList.length
+      ? tList.map(t => {
+          const isDone = Number(t.progress || 0) >= 100;
+          return `<div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span><strong>${t.title}</strong> · Hạn: <code>${t.due || "—"}</code></span>
+            <span class="badge ${isDone ? "badge-ok" : "badge-adv"}">${isDone ? "Hoàn thành" : (Number(t.progress || 0) + "%")}</span>
+          </div>`;
+        }).join("")
+      : `<div style="color:var(--muted);">Chưa có công việc nào trong danh sách.</div>`;
+  }
+  document.getElementById("profileModal").classList.remove("hidden");
+}
+
+function closeProfileModal() {
+  document.getElementById("profileModal").classList.add("hidden");
 }
 
 function showToast(msg) {
