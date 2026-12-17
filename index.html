@@ -364,6 +364,114 @@
     padding: 0 2px;
   }
 
+
+  .chart-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .chart-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .vbar-group {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 195px;
+    padding: 12px 10px 6px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow-x: auto;
+  }
+  .vbar-col {
+    flex: 1;
+    min-width: 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .vbar-pct-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 4px;
+    white-space: nowrap;
+  }
+  .vbar-stack {
+    width: 100%;
+    max-width: 44px;
+    height: 138px;
+    background: #e2e8f0;
+    border-radius: 8px 8px 4px 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .vbar-seg-done {
+    background: var(--green);
+    transition: height 0.25s ease;
+  }
+  .vbar-seg-todo {
+    background: var(--orange);
+    transition: height 0.25s ease;
+  }
+  .vbar-axis-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 6px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .vbar-sub-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    margin-right: 5px;
+  }
+  .task-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .task-mini-kpi {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .task-mini-kpi .lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .task-mini-kpi .num { font-size: 19px; font-weight: 800; color: var(--text); margin-top: 2px; }
+  .task-mini-kpi .sub { font-size: 11px; color: var(--orange-dark); font-weight: 600; margin-top: 2px; }
+  @media (max-width: 960px) {
+    .chart-grid-2, .task-kpi-strip { grid-template-columns: 1fr; }
+  }
+
   .hidden { display: none !important; }
   @media (max-width: 960px) {
     .hero-grid, .three-col, .four-col, .form-grid-2 { grid-template-columns: 1fr; }
@@ -819,33 +927,129 @@
         </div>
       </div>
 
-      <!-- KPI THỐNG KÊ NHANH TRONG KHOẢNG THỜI GIAN -->
+      <!-- KPI THỐNG KÊ NHANH TRONG KHOẢNG THỜI GIAN (CÓ THỂ CHẠM ĐỂ XEM CHI TIẾT) -->
       <div class="four-col">
-        <div class="kpi-card">
+        <div class="kpi-card clickable-card" title="Chạm để xem chi tiết Công việc" onclick="document.getElementById('rptSecTasks')?.scrollIntoView({behavior:'smooth', block:'start'})">
           <div class="kpi-head"><span>CÔNG VIỆC TRONG KỲ</span><span id="rptTaskRateBadge">0%</span></div>
           <div class="kpi-val" id="rptTaskTotalVal">0 việc</div>
           <div class="kpi-foot" id="rptTaskSplitFoot">Hoàn thành: 0 · Chưa xong: 0</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card clickable-card" title="Chạm để xem chi tiết Nhận xét & Điểm học sinh" onclick="document.getElementById('rptSecStudentComments')?.scrollIntoView({behavior:'smooth', block:'start'})">
           <div class="kpi-head"><span>LƯỢT NHẬN XÉT / ĐIỂM HS</span><span id="rptSubjBadge">3 môn</span></div>
           <div class="kpi-val" id="rptStuRecordsVal">0 lượt</div>
           <div class="kpi-foot" id="rptStuScoreAvgFoot">Điểm TB: -- · Có nhận xét: 0</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-head"><span>ĐÁNH GIÁ THÔNG TƯ 27</span><span>T / H / Đ / C</span></div>
-          <div class="kpi-val" id="rptTt27SummaryVal">T: 0 · H: 0</div>
-          <div class="kpi-foot" id="rptTt27SubFoot">Đ: 0 · C: 0</div>
+        <div class="kpi-card clickable-card" title="Chạm để xem chi tiết Học sinh vắng theo tiết" onclick="document.getElementById('rptSecAbsences')?.scrollIntoView({behavior:'smooth', block:'start'})">
+          <div class="kpi-head"><span>HỌC SINH VẮNG (THEO TIẾT)</span><span id="rptAbsentCountBadge">0 lượt</span></div>
+          <div class="kpi-val" id="rptAbsentTotalVal">0 lượt</div>
+          <div class="kpi-foot" id="rptAbsentSubFoot">Chạm để xem chi tiết tiết học vắng</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-head"><span>THỜI ĐIỂM NHẬN XÉT</span><span>THEO THÁNG</span></div>
-          <div class="kpi-val" id="rptMonthCountVal">0 tháng</div>
+        <div class="kpi-card clickable-card" title="Chạm để xem chi tiết Lớp & Môn giảng dạy" onclick="document.getElementById('rptSecPersonalClasses')?.scrollIntoView({behavior:'smooth', block:'start'})">
+          <div class="kpi-head"><span>CÁC LỚP & MÔN DẠY</span><span id="rptMonthCountVal">0 tháng</span></div>
+          <div class="kpi-val" id="rptClassesCountVal">11 lớp</div>
           <div class="kpi-foot" id="rptLatestDateFoot">Gần nhất: Chưa có dữ liệu</div>
         </div>
       </div>
     </div>
 
+
+    <!-- KHU VỰC BIỂU ĐỒ TRỰC QUAN HỌC SINH & CÔNG VIỆC -->
+    <div class="card" id="rptSecVisualCharts">
+      <div class="card-title">
+        <span>📈 Biểu Đồ Trực Quan Tỉ Lệ Hoàn Thành / Chưa Hoàn Thành (Học Sinh & Công Việc)</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-outline btn-sm" onclick="exportCompletionSummaryCSV()">⬇️ Xuất CSV Biểu đồ (Lớp/Môn/Khối)</button>
+        </div>
+      </div>
+
+      <div class="chart-grid-2">
+        <!-- Biểu đồ 1: Tỉ lệ học sinh hoàn thành / chưa hoàn thành theo Lớp, Môn, Khối -->
+        <div class="chart-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <strong style="font-size:14px;">🎓 Tỉ lệ Học sinh Hoàn thành / Chưa hoàn thành</strong>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <select id="stuChartDimension" style="width:auto; padding:5px 9px; font-size:12px;" onchange="renderStudentCompletionChart()">
+                <option value="class">Theo Lớp</option>
+                <option value="subject">Theo Môn học</option>
+                <option value="grade">Theo Khối (3, 4, 5)</option>
+              </select>
+              <button class="btn-outline btn-sm" onclick="exportStudentDimensionChartCSV()">⬇️ CSV</button>
+            </div>
+          </div>
+          <div id="stuCompletionHeadline" style="font-size:13px; margin-bottom:10px; font-weight:700; color:var(--orange-dark);">
+            Đang tính tỉ lệ hoàn thành của học sinh...
+          </div>
+          <div class="vbar-group" id="stuCompletionChartBars"></div>
+          <div class="chart-legend">
+            <span><i class="legend-dot" style="background:var(--green);"></i>Hoàn thành (mức T/H/Đ hoặc điểm ≥ 5)</span>
+            <span><i class="legend-dot" style="background:var(--orange);"></i>Chưa hoàn thành (mức C hoặc chưa đạt/chưa có đánh giá)</span>
+          </div>
+        </div>
+
+        <!-- Biểu đồ 2: Tổng quan công việc, tỉ lệ hoàn thành & hoàn thành đúng hạn -->
+        <div class="chart-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <strong style="font-size:14px;">⚡ Biểu Đồ Công Việc: Tổng Số, Tỉ Lệ Hoàn Thành & Đúng Hạn</strong>
+            <button class="btn-outline btn-sm" onclick="exportTaskReportCSV()">⬇️ CSV Công việc</button>
+          </div>
+          <div class="task-kpi-strip">
+            <div class="task-mini-kpi">
+              <div class="lbl">TỔNG CÔNG VIỆC</div>
+              <div class="num" id="taskChartTotalNum">0</div>
+              <div class="sub" id="taskChartTotalSub">0 hoàn thành · 0 chưa xong</div>
+            </div>
+            <div class="task-mini-kpi">
+              <div class="lbl">TỈ LỆ HOÀN THÀNH</div>
+              <div class="num" id="taskChartRateNum" style="color:var(--green);">0%</div>
+              <div class="sub" id="taskChartRateSub">Mức hoàn thành chung</div>
+            </div>
+            <div class="task-mini-kpi">
+              <div class="lbl">HOÀN THÀNH ĐÚNG HẠN</div>
+              <div class="num" id="taskChartOnTimeNum" style="color:var(--blue);">0</div>
+              <div class="sub" id="taskChartOnTimeRate">Đúng hạn: 0%</div>
+            </div>
+            <div class="task-mini-kpi">
+              <div class="lbl">TRỄ HẠN / QUÁ HẠN</div>
+              <div class="num" id="taskChartLateNum" style="color:var(--red);">0</div>
+              <div class="sub" id="taskChartLateSub">Cần lưu ý xử lý</div>
+            </div>
+          </div>
+          <div class="vbar-group" id="taskBreakdownChartBars"></div>
+          <div class="chart-legend">
+            <span><i class="legend-dot" style="background:var(--green);"></i>Hoàn thành đúng hạn</span>
+            <span><i class="legend-dot" style="background:var(--blue);"></i>Hoàn thành (trễ hạn / không hạn)</span>
+            <span><i class="legend-dot" style="background:var(--orange);"></i>Chưa hoàn thành</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN 0: BÁO CÁO CÁ NHÂN – CÁC LỚP & CÁC MÔN ĐANG GIẢNG DẠY -->
+    <div class="card" id="rptSecPersonalClasses">
+      <div class="card-title">
+        <span>👩‍🏫 0. Báo Cáo Cá Nhân: Các Lớp & Các Môn Đang Giảng Dạy</span>
+        <button class="btn-outline btn-sm" onclick="exportPersonalClassesCSV()">⬇️ Xuất CSV Lớp & Môn</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Lớp</th>
+              <th>Sĩ số hiện tại</th>
+              <th>Các môn đang giảng dạy</th>
+              <th>Số tiết/tuần</th>
+              <th>Số lượt đã nhận xét/chấm điểm (trong kỳ)</th>
+              <th>Số lượt HS vắng (trong kỳ)</th>
+              <th>Thao tác nhanh</th>
+            </tr>
+          </thead>
+          <tbody id="rptPersonalClassesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
     <!-- PHẦN 1: BÁO CÁO TÌNH TRẠNG CÔNG VIỆC -->
-    <div class="card">
+    <div class="card" id="rptSecTasks">
       <div class="card-title">
         <span>📋 1. Báo Cáo Tình Trạng Công Việc & Kế Hoạch Cá Nhân</span>
         <button class="btn-green btn-sm" onclick="exportTaskReportCSV()">⬇️ Xuất CSV Công việc</button>
@@ -897,7 +1101,7 @@
         </table>
       </div>
 
-      <div class="card-title">
+      <div class="card-title" id="rptSecStudentComments">
         <span>🎓 3. Chi Tiết Nhận Xét, Đánh Giá & Điểm Học Sinh (Theo Thời Điểm Nhận Xét)</span>
         <button class="btn-blue btn-sm" onclick="exportStudentReportCSV()">⬇️ Xuất CSV Học sinh</button>
       </div>
@@ -917,6 +1121,30 @@
             </tr>
           </thead>
           <tbody id="rptStudentDetailBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PHẦN 4: BÁO CÁO HỌC SINH VẮNG THEO TIẾT HỌC -->
+    <div class="card" id="rptSecAbsences">
+      <div class="card-title">
+        <span>🚫 4. Báo Cáo Học Sinh Vắng Trong Tiết Học</span>
+        <button class="btn-red btn-sm" onclick="exportAbsenceReportCSV()">⬇️ Xuất CSV Học sinh vắng</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Ngày</th>
+              <th>Lớp</th>
+              <th>Môn học</th>
+              <th>Tiết / Buổi</th>
+              <th>Mã định danh</th>
+              <th>Họ và tên học sinh</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody id="rptAbsenceTableBody"></tbody>
         </table>
       </div>
     </div>
@@ -1804,6 +2032,7 @@ function setTaskCompletionStatus(taskId, isDone) {
   const t = state.tasks.find(x => x.id === taskId);
   if (!t) return;
   t.progress = isDone ? 100 : (t.progress >= 100 ? 50 : (Number(t.progress) || 0));
+  if (isDone && !t.completedDate) t.completedDate = todayIsoStr();
   activeStatusPickerTaskId = null;
   saveState();
   renderTasks();
@@ -2335,16 +2564,50 @@ function saveSingleStudentExplicit(stuId, stuName) {
 }
 
 
+function getCurrentActivePeriodLabel(dt) {
+  const liveKey = getLiveSlotKey(dt || getActiveDateObj());
+  if (liveKey) {
+    const [ses, per] = liveKey.split("-");
+    const sObj = TIME_SLOTS.find(s => s.session === ses && String(s.period) === per);
+    return `${ses} ${sObj ? sObj.label + " (" + sObj.time + ")" : "Tiết " + per}`;
+  }
+  if (selectedSlotKey) {
+    const [ses, per] = selectedSlotKey.split("-");
+    const sObj = TIME_SLOTS.find(s => s.session === ses && String(s.period) === per);
+    return `${ses} ${sObj ? sObj.label + " (" + sObj.time + ")" : "Tiết " + per}`;
+  }
+  return "Chưa chọn tiết cụ thể";
+}
+
 function saveAttendanceExplicit() {
   const activeDate = document.getElementById("assessmentDateInput")?.value || todayIsoStr();
   const list = state.students[currentClass] || [];
+  const periodLabel = getCurrentActivePeriodLabel(getActiveDateObj());
+  if (!Array.isArray(state.absenceLogs)) state.absenceLogs = [];
+  // Clear previous absence entries for same date + class + subject so updates stay accurate
+  state.absenceLogs = state.absenceLogs.filter(
+    x => !(x.date === activeDate && x.cls === currentClass && x.subject === currentSubject)
+  );
   let presentCnt = 0;
   let absentNames = [];
   list.forEach(s => {
     const rec = getGradeRecord(s[1]);
     rec.date = activeDate;
     if (rec.present) presentCnt++;
-    else absentNames.push(s[2]);
+    else {
+      absentNames.push(s[2]);
+      state.absenceLogs.unshift({
+        id: `${activeDate}_${currentClass}_${currentSubject}_${String(s[1]).replace(/\.0$/, "")}`,
+        date: activeDate,
+        month: activeDate.slice(0, 7),
+        cls: currentClass,
+        subject: currentSubject,
+        period: periodLabel,
+        stuId: String(s[1]).replace(/\.0$/, ""),
+        stuName: s[2],
+        note: (rec.note || "").trim()
+      });
+    }
   });
   saveState(true);
   const nowStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -2518,6 +2781,206 @@ function getFilteredTasksForReport() {
     });
 }
 
+
+function isStudentRecordCompleted(rec, stuId) {
+  if (!rec) return false;
+  if (rec.tt27 === "C") return false;
+  if (rec.tt27 === "T" || rec.tt27 === "H" || rec.tt27 === "Đ") {
+    if (rec.score !== "" && rec.score !== null && !isNaN(Number(rec.score))) {
+      return Number(rec.score) >= 5;
+    }
+    return true;
+  }
+  if (rec.score !== "" && rec.score !== null && !isNaN(Number(rec.score))) {
+    return Number(rec.score) >= 5;
+  }
+  return false;
+}
+
+function getStudentCompletionBuckets(dimension) {
+  const allCls = getClassesList();
+  const subjFilter = document.getElementById("rptSubjFilter")?.value || "ALL";
+  const clsFilter = document.getElementById("rptClassFilter")?.value || "ALL";
+
+  const targetClasses = allCls.filter(c => clsFilter === "ALL" || c === clsFilter);
+  const buckets = new Map();
+
+  const ensureBucket = (key, label, subLabel) => {
+    if (!buckets.has(key)) buckets.set(key, { key, label, subLabel, done: 0, notDone: 0, total: 0 });
+    return buckets.get(key);
+  };
+
+  targetClasses.forEach(cls => {
+    const stuList = state.students[cls] || [];
+    const subsForCls = getSubjectsForClass(cls).filter(s => subjFilter === "ALL" || s === subjFilter);
+    const activeSubs = subsForCls.length ? subsForCls : ["Tin học"];
+
+    stuList.forEach(s => {
+      const code = s[1];
+      activeSubs.forEach(subj => {
+        const recKey = `${cls}_${subj}_${code}`;
+        const rec = state.grades ? state.grades[recKey] : null;
+        const isDone = isStudentRecordCompleted(rec, code);
+
+        let bKey = cls;
+        let bLabel = `Lớp ${cls}`;
+        let bSub = `${stuList.length} HS`;
+
+        if (dimension === "subject") {
+          bKey = subj;
+          bLabel = subj === "Tin học Quốc tế" ? "TH Quốc tế" : subj;
+          bSub = subj;
+        } else if (dimension === "grade") {
+          const gMatch = cls.match(/^(\d)/);
+          bKey = gMatch ? `Khối ${gMatch[1]}` : "Khác";
+          bLabel = bKey;
+          bSub = "Tổng hợp";
+        }
+
+        const b = ensureBucket(bKey, bLabel, bSub);
+        b.total++;
+        if (isDone) b.done++;
+        else b.notDone++;
+      });
+    });
+  });
+
+  return Array.from(buckets.values());
+}
+
+function renderStudentCompletionChart() {
+  const barWrap = document.getElementById("stuCompletionChartBars");
+  const headline = document.getElementById("stuCompletionHeadline");
+  if (!barWrap || !headline) return;
+
+  const dim = document.getElementById("stuChartDimension")?.value || "class";
+  const rows = getStudentCompletionBuckets(dim);
+
+  const grandDone = rows.reduce((a, b) => a + b.done, 0);
+  const grandNotDone = rows.reduce((a, b) => a + b.notDone, 0);
+  const grandTotal = grandDone + grandNotDone;
+  const donePct = grandTotal ? Math.round(grandDone * 100 / grandTotal) : 0;
+  const notDonePct = grandTotal ? (100 - donePct) : 0;
+
+  const dimTitle = dim === "subject" ? "theo Môn học" : (dim === "grade" ? "theo Khối" : "theo Lớp");
+  headline.innerHTML = `Tổng ${dimTitle}: <strong>${donePct}% Hoàn thành</strong> (${grandDone} lượt) · <strong>${notDonePct}% Chưa hoàn thành</strong> (${grandNotDone} lượt) / ${grandTotal} lượt`;
+
+  barWrap.innerHTML = rows.map(r => {
+    const pDone = r.total ? Math.round(r.done * 100 / r.total) : 0;
+    const pTodo = r.total ? (100 - pDone) : 0;
+    return `<div class="vbar-col" title="${r.label}: Hoàn thành ${pDone}% (${r.done}/${r.total}), Chưa hoàn thành ${pTodo}% (${r.notDone}/${r.total})">
+      <div class="vbar-pct-label">${pDone}% / ${pTodo}%</div>
+      <div class="vbar-stack">
+        <div class="vbar-seg-done" style="height:${pDone}%;"></div>
+        <div class="vbar-seg-todo" style="height:${pTodo}%;"></div>
+      </div>
+      <div class="vbar-axis-label">${r.label}</div>
+      <div class="vbar-sub-label">HT:${r.done} · C:${r.notDone}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderTaskVisualChart() {
+  const barWrap = document.getElementById("taskBreakdownChartBars");
+  if (!barWrap) return;
+
+  const tasks = getFilteredTasksForReport();
+  const total = tasks.length;
+  const completedTasks = tasks.filter(t => Number(t.progress || 0) >= 100);
+  const doneCnt = completedTasks.length;
+  const notDoneCnt = total - doneCnt;
+
+  const onTimeCnt = completedTasks.filter(t => {
+    if (!t.due) return true;
+    const doneDate = t.completedDate || todayIsoStr();
+    return doneDate <= t.due;
+  }).length;
+  const lateCompletedCnt = doneCnt - onTimeCnt;
+
+  const ratePct = total ? Math.round(doneCnt * 100 / total) : 0;
+  const onTimePct = doneCnt ? Math.round(onTimeCnt * 100 / doneCnt) : 0;
+  const latePct = total ? Math.round(notDoneCnt * 100 / total) : 0;
+
+  document.getElementById("taskChartTotalNum").textContent = `${total} việc`;
+  document.getElementById("taskChartTotalSub").textContent = `${doneCnt} hoàn thành · ${notDoneCnt} chưa xong`;
+  document.getElementById("taskChartRateNum").textContent = `${ratePct}%`;
+  document.getElementById("taskChartRateSub").textContent = `${doneCnt}/${total} công việc xong`;
+  document.getElementById("taskChartOnTimeNum").textContent = `${onTimeCnt} việc`;
+  document.getElementById("taskChartOnTimeRate").textContent = `Đúng hạn: ${onTimePct}%`;
+  document.getElementById("taskChartLateNum").textContent = `${notDoneCnt} việc`;
+  document.getElementById("taskChartLateSub").textContent = `Trễ/chưa xong: ${latePct}%`;
+
+  const groups = [
+    { label: "Tổng việc", total: total, onTime: onTimeCnt, lateDone: lateCompletedCnt, todo: notDoneCnt },
+    { label: "Đúng hạn", total: doneCnt || 1, onTime: onTimeCnt, lateDone: 0, todo: 0 },
+    { label: "Chưa xong", total: total || 1, onTime: 0, lateDone: 0, todo: notDoneCnt }
+  ];
+
+  // Group by task group category as well so bars show real distribution
+  const byCat = new Map();
+  tasks.forEach(t => {
+    const shortCat = (t.group || "Khác").split("(")[0].replace(/^[^a-zA-ZÀ-ỹ0-9]+/, "").trim().slice(0, 12);
+    if (!byCat.has(shortCat)) byCat.set(shortCat, { label: shortCat, total: 0, onTime: 0, lateDone: 0, todo: 0 });
+    const g = byCat.get(shortCat);
+    g.total++;
+    if (Number(t.progress || 0) >= 100) {
+      const doneDate = t.completedDate || todayIsoStr();
+      if (!t.due || doneDate <= t.due) g.onTime++;
+      else g.lateDone++;
+    } else {
+      g.todo++;
+    }
+  });
+
+  const cols = byCat.size ? Array.from(byCat.values()) : groups;
+  barWrap.innerHTML = cols.map(c => {
+    const pOnTime = c.total ? Math.round(c.onTime * 100 / c.total) : 0;
+    const pLateDone = c.total ? Math.round(c.lateDone * 100 / c.total) : 0;
+    const pTodo = c.total ? Math.max(0, 100 - pOnTime - pLateDone) : 0;
+    const pDoneAll = pOnTime + pLateDone;
+    return `<div class="vbar-col" title="${c.label}: Hoàn thành ${pDoneAll}% (Đúng hạn ${c.onTime}), Chưa xong ${c.todo}">
+      <div class="vbar-pct-label">${pDoneAll}% HT</div>
+      <div class="vbar-stack">
+        <div class="vbar-seg-done" style="height:${pOnTime}%;"></div>
+        <div style="height:${pLateDone}%;background:var(--blue);"></div>
+        <div class="vbar-seg-todo" style="height:${pTodo}%;"></div>
+      </div>
+      <div class="vbar-axis-label">${c.label}</div>
+      <div class="vbar-sub-label">ĐH:${c.onTime} · C:${c.todo}</div>
+    </div>`;
+  }).join("");
+}
+
+function exportStudentDimensionChartCSV() {
+  const dim = document.getElementById("stuChartDimension")?.value || "class";
+  const rows = getStudentCompletionBuckets(dim);
+  const csvRows = [["NhomThongKe","TongLuot","HoanThanh","TyLeHoanThanh(%)","ChuaHoanThanh","TyLeChuaHoanThanh(%)"]];
+  rows.forEach(r => {
+    const pDone = r.total ? Math.round(r.done * 100 / r.total) : 0;
+    const pTodo = r.total ? (100 - pDone) : 0;
+    csvRows.push([r.label, r.total, r.done, pDone, r.notDone, pTodo]);
+  });
+  downloadCSVFile(`Bieu_do_hoc_sinh_${dim}_QUYET_IT_${todayIsoStr()}.csv`, csvRows);
+  showToast("⬇️ Đã xuất dữ liệu biểu đồ học sinh!");
+}
+
+function exportCompletionSummaryCSV() {
+  const byCls = getStudentCompletionBuckets("class");
+  const bySub = getStudentCompletionBuckets("subject");
+  const byGrd = getStudentCompletionBuckets("grade");
+  const csvRows = [["PhanLoai","DoiTuong","TongLuot","HoanThanh","TyLeHoanThanh(%)","ChuaHoanThanh","TyLeChuaHoanThanh(%)"]];
+  const pushSet = (tag, arr) => arr.forEach(r => {
+    const pDone = r.total ? Math.round(r.done * 100 / r.total) : 0;
+    const pTodo = r.total ? (100 - pDone) : 0;
+    csvRows.push([tag, r.label, r.total, r.done, pDone, r.notDone, pTodo]);
+  });
+  pushSet("Lop", byCls);
+  pushSet("MonHoc", bySub);
+  pushSet("Khoi", byGrd);
+  downloadCSVFile(`Bao_cao_bieu_do_lop_mon_khoi_QUYET_IT_${todayIsoStr()}.csv`, csvRows);
+  showToast("⬇️ Đã xuất báo cáo & biểu đồ theo Lớp, Môn, Khối!");
+}
+
 function renderReports() {
   // 1. Task report
   const filteredTasks = getFilteredTasksForReport();
@@ -2623,6 +3086,105 @@ function renderReports() {
         <td>${r.note || "<span style='color:var(--muted);'>(Chỉ chấm điểm / mức TT27)</span>"}</td>
       </tr>`).join("")
     : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:16px;">Hãy nhập điểm hoặc nhận xét ở tab <strong>11 Lớp & 3 Môn</strong> và bấm <strong>💾 Lưu</strong> để hiện tại đây.</td></tr>`;
+
+  // 3. Absence report
+  const clsFilter = document.getElementById("rptClassFilter").value;
+  const subjFilter = document.getElementById("rptSubjFilter").value;
+  const absLogs = (state.absenceLogs || [])
+    .filter(a => matchesReportDate(a.date))
+    .filter(a => clsFilter === "ALL" || a.cls === clsFilter)
+    .filter(a => subjFilter === "ALL" || a.subject === subjFilter)
+    .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+  const absCountEl = document.getElementById("rptAbsentTotalVal");
+  const absBadgeEl = document.getElementById("rptAbsentCountBadge");
+  if (absCountEl) absCountEl.textContent = `${absLogs.length} lượt`;
+  if (absBadgeEl) absBadgeEl.textContent = `${absLogs.length} lượt`;
+
+  const absBody = document.getElementById("rptAbsenceTableBody");
+  if (absBody) {
+    absBody.innerHTML = absLogs.length
+      ? absLogs.map(a => `<tr>
+          <td><strong>${a.date}</strong></td>
+          <td><span class="badge badge-adv">${a.cls}</span></td>
+          <td>${a.subject}</td>
+          <td>${a.period || "—"}</td>
+          <td>${a.stuId}</td>
+          <td><strong>${a.stuName}</strong></td>
+          <td>${a.note || "Vắng"}</td>
+        </tr>`).join("")
+      : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:14px;">Chưa có học sinh vắng nào được ghi nhận trong kỳ (bỏ tích điểm danh và bấm <strong>✅ Lưu điểm danh</strong> ở tab 11 Lớp).</td></tr>`;
+  }
+
+  renderStudentCompletionChart();
+  renderTaskVisualChart();
+
+  // 4. Personal Classes & Subjects summary
+  const allCls = getClassesList();
+  const classesCountEl = document.getElementById("rptClassesCountVal");
+  if (classesCountEl) classesCountEl.textContent = `${allCls.length} lớp`;
+
+  const periodsByClass = {};
+  Object.values(state.grid || {}).forEach(arr => (arr || []).forEach(cell => {
+    const p = parseRawCell(cell);
+    if (p) periodsByClass[p.cls] = (periodsByClass[p.cls] || 0) + 1;
+  }));
+
+  const pBody = document.getElementById("rptPersonalClassesBody");
+  if (pBody) {
+    pBody.innerHTML = allCls.map(c => {
+      const stuCount = (state.students[c] || []).length;
+      const subs = getSubjectsForClass(c);
+      const cLogs = stuRows.filter(r => r.cls === c).length;
+      const cAbs = absLogs.filter(a => a.cls === c).length;
+      const defSub = subs[0] || "Tin học";
+      return `<tr>
+        <td><strong>Lớp ${c}</strong></td>
+        <td>${stuCount} HS</td>
+        <td>${subs.join(" · ")}</td>
+        <td>${periodsByClass[c] || 0} tiết/tuần</td>
+        <td>${cLogs} lượt</td>
+        <td>${cAbs > 0 ? `<span class="badge badge-urg">${cAbs} vắng</span>` : "0"}</td>
+        <td><button class="btn-outline btn-sm" onclick="openClassFromSlot('${c}', '${defSub}')">Mở lớp ${c}</button></td>
+      </tr>`;
+    }).join("");
+  }
+}
+
+function exportPersonalClassesCSV() {
+  const stuRows = getAllStudentAssessmentRows();
+  const absLogs = (state.absenceLogs || []).filter(a => matchesReportDate(a.date));
+  const periodsByClass = {};
+  Object.values(state.grid || {}).forEach(arr => (arr || []).forEach(cell => {
+    const p = parseRawCell(cell);
+    if (p) periodsByClass[p.cls] = (periodsByClass[p.cls] || 0) + 1;
+  }));
+  const rows = [["Lop","SiSo","CacMonDangGiangDay","SoTietTuan","SoLuotNhanXet","SoLuotVang"]];
+  getClassesList().forEach(c => {
+    rows.push([
+      c,
+      (state.students[c] || []).length,
+      getSubjectsForClass(c).join(" | "),
+      periodsByClass[c] || 0,
+      stuRows.filter(r => r.cls === c).length,
+      absLogs.filter(a => a.cls === c).length
+    ]);
+  });
+  downloadCSVFile(`Bao_cao_lop_va_mon_QUYET_IT_${todayIsoStr()}.csv`, rows);
+  showToast("⬇️ Đã xuất báo cáo các lớp & môn đang giảng dạy!");
+}
+
+function exportAbsenceReportCSV() {
+  const clsFilter = document.getElementById("rptClassFilter").value;
+  const subjFilter = document.getElementById("rptSubjFilter").value;
+  const absLogs = (state.absenceLogs || [])
+    .filter(a => matchesReportDate(a.date))
+    .filter(a => clsFilter === "ALL" || a.cls === clsFilter)
+    .filter(a => subjFilter === "ALL" || a.subject === subjFilter);
+  const rows = [["Ngay","Lop","MonHoc","TietBuoi","MaDinhDanh","HoTenHocSinh","GhiChu"]];
+  absLogs.forEach(a => rows.push([a.date, a.cls, a.subject, a.period || "", a.stuId, a.stuName, a.note || ""]));
+  downloadCSVFile(`Bao_cao_hoc_sinh_vang_QUYET_IT_${todayIsoStr()}.csv`, rows);
+  showToast("⬇️ Đã xuất báo cáo học sinh vắng theo tiết!");
 }
 
 function downloadCSVFile(filename, rows) {
@@ -2735,6 +3297,7 @@ async function pushToFirebaseSilent(showMsg = false) {
         grid: state.grid,
         grades: cleanGrades,
         assessmentLogs: cleanLogs,
+        absenceLogs: state.absenceLogs || [],
         subjectComments: state.subjectComments,
         tasks: state.tasks,
         updatedAt: new Date().toISOString()
@@ -2774,6 +3337,7 @@ async function pullFromFirebase() {
       if (d.grid) state.grid = d.grid;
       if (d.grades) state.grades = d.grades;
       if (d.assessmentLogs) state.assessmentLogs = d.assessmentLogs;
+      if (d.absenceLogs) state.absenceLogs = d.absenceLogs;
       if (d.subjectComments) state.subjectComments = d.subjectComments;
       if (d.tasks) state.tasks = d.tasks;
       saveState(false);
